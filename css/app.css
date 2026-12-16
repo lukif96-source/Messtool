@@ -2316,11 +2316,6 @@ body:not(.sun-mode) .bulk-dropdown-menu { background: rgba(28,32,52,0.92) !impor
   }
   .kpi-strip-item.is-crit .kpi-strip-val { color: var(--crit); }
 
-  .matrix-actions { display: none; }
-  .matrix-actions.open { display: flex; flex-direction: column; gap: 8px; }
-  .matrix-actions.open .filter-toggle-btn { width: 100%; }
-  .actions-toggle { display: inline-flex !important; width: 100%; }
-
   table.mt thead th { top: 46px; }
   html { scroll-padding-top: 114px; }
 

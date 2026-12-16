@@ -319,7 +319,7 @@ html body.pp table.mt th, html body.pp table.mt td { padding: 0 6px !important; 
 html body.pp table.mt thead th {
   position: sticky; top: 0; z-index: 3;
   background: var(--pa3) !important; color: var(--mute) !important;
-  font-family: var(--f) !important; font-size: .72rem !important; font-weight: 500 !important;
+  font-family: var(--f) !important; font-size: .875rem !important; font-weight: 600 !important;
   letter-spacing: 0 !important; text-transform: none !important;
   border-bottom: 1px solid var(--line) !important; justify-content: flex-end;
 }
@@ -668,15 +668,16 @@ html body.pp table.mt tbody.mppt-gruppe tr[data-string-id]:last-child { border-b
   html body.pp table.mt thead tr,
   html body.pp table.mt tbody tr[data-string-id] {
     grid-template-columns:
-      minmax(70px, 1fr) minmax(78px, 1fr) minmax(92px, 1fr) 54px 50px
-      minmax(72px, 1fr) minmax(66px, 1fr) minmax(66px, 1fr) minmax(92px, 1.4fr) !important;
+      minmax(65px, 1fr) minmax(67px, 1fr) minmax(76px, 1fr) 45px 40px
+      minmax(59px, 1fr) minmax(56px, 1fr) minmax(68px, 1fr) minmax(90px, 1.4fr) !important;
   }
   html body.pp table.mt tbody tr[data-string-id] > td { padding: 6px 3px !important; }
   html body.pp table.mt tbody tr[data-string-id] > td:first-child { padding-left: 12px !important; }
   html body.pp table.mt tbody tr[data-string-id] > td:last-child { padding-right: 10px !important; }
   html body.pp table.mt tbody tr[data-string-id] .sp-inp { padding: 0 6px !important; font-size: .85rem !important; }
-  html body.pp table.mt thead th { font-size: .68rem !important; padding: 0 3px !important; }
-  html body.pp table.mt thead th:first-child { padding-left: 12px !important; }
+  html body.pp table.mt tbody tr[data-string-id] .sp-inp-gak { padding-inline: 4px !important; }
+  html body.pp table.mt thead th { padding: 0 3px !important; }
+  html body.pp table.mt thead th:first-child { padding-left: 8px !important; }
   html body.pp .tog { padding: 0 2px !important; font-size: .74rem !important; }
   html body.pp .dashboard { gap: 10px !important; }
   html body.pp .kpi-card { padding: 12px 14px !important; }
@@ -805,13 +806,17 @@ html body.pp .main-content { display: flex !important; flex-direction: column; }
 html body.pp .main-content > .main-tabs { order: -1; }
 html body.pp .main-content > .dashboard { margin-bottom: 16px !important; }
 
-/* 2) Matrix-Werkzeugleiste: Filter oben, Aktionen als ruhige Leiste darunter.
-      Links: Ansicht (aktive Strings, Eingabe-Richtung, Versionen)
-      Rechts: Bearbeiten (WR hinzufuegen, sperren, unterschreiben) */
-html body.pp .view-bar-wrap { display: block !important; margin-bottom: 14px !important; }
-html body.pp .wr-filter-bar { width: 100%; padding: 2px 0 10px !important; min-width: 0 !important; }
+/* 2) Wechselrichterfilter und aufklappbare Aktionen */
+html body.pp .view-bar-wrap {
+  display: grid !important; grid-template-columns: minmax(0, 1fr) auto; align-items: center;
+  gap: 8px; margin-bottom: 10px !important;
+}
+html body.pp .wr-filter-bar { margin: 0; padding: 2px 0 !important; min-width: 0 !important; }
 html body.pp .wr-filter-bar .wr-tab { flex: none; white-space: nowrap; }
+html body.pp .view-bar-wrap .actions-toggle { display: inline-flex !important; width: auto; min-height: 40px; }
+html body.pp .matrix-actions[hidden] { display: none !important; }
 html body.pp .matrix-actions {
+  grid-column: 1 / -1;
   display: flex !important; flex-wrap: wrap; align-items: center; gap: 4px !important;
   padding: 6px !important; background: var(--pa2); border: 1px solid var(--line); border-radius: var(--r);
   box-shadow: var(--sh);
@@ -863,12 +868,9 @@ html body.pp .sidebar-btn { padding: 6px 10px !important; min-height: 34px; }
 
 /* 8) Handy: Aktionsleiste als Raster, gut tippbar */
 @media screen and (max-width: 900px) {
-  html body.pp .matrix-actions { grid-template-columns: 1fr 1fr; }
-  html body.pp .matrix-actions:not(.open) { display: none !important; }
-  html body.pp .matrix-actions.open { display: grid !important; }
+  html body.pp .matrix-actions { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)); }
   html body.pp .matrix-actions .filter-toggle-btn { justify-content: flex-start; min-height: 42px; border-color: var(--line) !important; }
   html body.pp #btn-history { margin-right: 0 !important; }
-  html body.pp .actions-toggle { width: 100%; justify-content: center; }
 }
 
 /* Name unter dem Logo */
@@ -1344,9 +1346,17 @@ html body.pp .pc-stamm span { flex: 1; min-width: 0; overflow: hidden; text-over
 html body.pp .pc-stamm a { display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px; border-radius: var(--r-sm);
   color: var(--brand-text); border: 1px solid var(--line); background: var(--pa2); flex: 0 0 auto; }
 html body.pp .pc-stamm a:hover { border-color: var(--brand); }
-html body.pp .projekt-info { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
-  background: var(--pa2); border: 1px solid var(--line); border-left: 4px solid var(--brand); border-radius: var(--r); padding: 10px 14px; margin: 0 0 12px; }
+html body.pp .projekt-info { display: flex; align-items: center; gap: 6px 10px; flex-wrap: wrap;
+  background: var(--pa2); border: 1px solid var(--line); border-left: 4px solid var(--brand); border-radius: var(--r); padding: 8px 12px; margin: 0 0 10px; }
 html body.pp .projekt-info[hidden] { display: none; }
+.pi-messung { display: flex; flex: 1 1 180px; align-items: baseline; flex-wrap: wrap; gap: 2px 12px; min-width: 0; }
+.pi-messung strong { font-size: 1.06rem; overflow-wrap: anywhere; }
+.pi-messung span { color: var(--mute); font-size: .875rem; }
+.pi-details[open] { flex: 1 0 100%; }
+html body.pp .pi-details summary { display: inline-flex; gap: 4px; min-height: 40px; cursor: pointer; list-style: none; }
+.pi-details summary::-webkit-details-marker { display: none; }
+.pi-details[open] summary .ico { transform: rotate(90deg); }
+.pi-inhalt { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; padding-top: 8px; }
 html body.pp .pi-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; font-size: .88rem; }
 html body.pp .pi-text span { color: var(--ink2); }
 html body.pp .pi-text em { font-style: normal; color: var(--mute); font-size: .82rem; }
@@ -1371,7 +1381,6 @@ html body.pp .s-nr .ico { width: 15px; height: 15px; }
 html body.pp .s-fertig .s-nr { background: var(--brand); border-color: var(--brand); color: var(--brand-ink); }
 html body.pp .s-arbeit .s-nr { background: color-mix(in srgb, var(--c-amber) 20%, transparent); border-color: var(--c-amber); color: var(--ink); }
 html body.pp .s-gesperrt { opacity: .6; }
-html body.pp .projekt-info { flex-wrap: wrap; }
 
 /* ══ Pflichtfotos ══════════════════════════════════════════════════════ */
 html body.pp .foto-viewer { z-index: 9500; }
@@ -1422,12 +1431,13 @@ html body.pp .sich-projekte { max-height: 50vh; overflow: auto; }
 .sb-einfach, .einfach-leiste { display: none; }
 body.einfach .sb-einfach { display: block; }
 body.einfach .main-tabs, body.einfach .dashboard, body.einfach #bereich-chip { display: none !important; }
-body.einfach .sidebar > :not(.sidebar-header):not(.user-badge):not(.sb-theme):not(.sb-einfach):not(.sb-ansicht):not(.sb-bleibt) { display: none !important; }
+body.einfach .sidebar > :not(.sidebar-header):not(.user-badge):not(.sb-design):not(.sb-einfach):not(.sb-ansicht):not(.sb-bleibt) { display: none !important; }
 body.einfach:not(.tab-baustelle) .einfach-leiste { display: flex; }
 html body.pp .sb-ansicht[hidden] { display: none !important; }
 html body.pp .einfach-leiste { align-items: center; gap: 10px; margin: 0 0 12px; padding: 0 0 8px; border-bottom: 1px solid var(--line); }
 html body.pp .einfach-leiste .btn { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; font-weight: 600; flex: 0 0 auto; }
 html body.pp #einfach-projekt { color: var(--mute); font-size: .85rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+body.einfach.tab-matrix #einfach-projekt { display: none; }
 
 html body.pp .bs-seite { max-width: 720px; margin: 0 auto; padding: 4px 0 40px; }
 html body.pp .bs-hallo h1, html body.pp .bs-kopf h1 { font-size: 1.45rem; font-weight: 700; margin: 4px 0 2px; letter-spacing: -.01em; }

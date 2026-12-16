@@ -64,23 +64,15 @@ const ICON = (() => {
     sun:     svg('<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>')
   };
 })();
-// Dieselbe Auswahl auf der Anmeldung, im Bereichswechsel und in beiden Kopfzeilen.
 const DESIGNS = { glas: 'Alpenglas', polar: 'Polarlicht', studio: 'Studio' };
-document.querySelectorAll('.design-switch').forEach(box => {
-  box.innerHTML = `<select aria-label="Design wählen" title="Design wählen">
-    ${Object.entries(DESIGNS).map(([id, name]) => `<option value="${id}">${name}</option>`).join('')}
-  </select>
-  <button type="button" aria-label="Dunkelmodus" aria-pressed="false">
-    <span data-icon="moon"></span><span data-icon="sun"></span>
-  </button>`;
-  box.querySelector('select').addEventListener('change', e => setDesign(e.target.value));
-  box.querySelector('button').addEventListener('click', toggleSunMode);
-});
+const designSelect = g('design-select');
+designSelect.innerHTML = Object.entries(DESIGNS).map(([id, name]) => `<option value="${id}">${name}</option>`).join('');
+designSelect.addEventListener('change', e => setDesign(e.target.value));
 
 function setDesign(id){
   if(!Object.prototype.hasOwnProperty.call(DESIGNS, id)) id = 'glas';
   document.body.dataset.design = id;
-  document.querySelectorAll('.design-switch select').forEach(el => { el.value = id; });
+  designSelect.value = id;
   try { localStorage.setItem('pv_design', id); } catch(_){}
 }
 
@@ -275,11 +267,7 @@ function setTheme(mode, silent = false){
   if(!meta){ meta = document.createElement('meta'); meta.name = 'theme-color'; document.head.appendChild(meta); }
   meta.setAttribute('content', isSun ? '#eef4f5' : '#081820');
 
-  const sunBtn = g('theme-btn-sun'), darkBtn = g('theme-btn-dark');
-  if(sunBtn) sunBtn.classList.toggle('active', isSun);
-  if(darkBtn) darkBtn.classList.toggle('active', !isSun);
-
-  document.querySelectorAll('.design-switch button').forEach(btn => {
+  document.querySelectorAll('.theme-toggle').forEach(btn => {
     btn.setAttribute('aria-pressed', String(!isSun));
     btn.title = isSun ? 'Dunkelmodus einschalten' : 'Hellmodus einschalten';
   });
@@ -288,7 +276,6 @@ function setTheme(mode, silent = false){
   if(!silent) toast(isSun ? 'Heller Modus' : 'Dunkler Modus');
 }
 
-// Bestehender Aufruf aus der Sidebar bleibt funktionsfaehig
 function toggleSunMode(){
   setTheme(document.body.classList.contains('sun-mode') ? 'dark' : 'sun');
 }
@@ -309,10 +296,8 @@ function toggleSunMode(){
 
 function toggleMatrixActions(){
   const box = g('matrix-actions');
-  const txt = g('actions-toggle-text');
-  if(!box) return;
-  const open = box.classList.toggle('open');
-  if(txt) txt.textContent = open ? 'Aktionen ausblenden' : 'Aktionen anzeigen';
+  box.hidden = !box.hidden;
+  g('actions-toggle').setAttribute('aria-expanded', String(!box.hidden));
 }
 
 function toggleHighContrast(){
@@ -399,7 +384,7 @@ function buildFilterBar(){
   const plan = getCurrentPlan();
   const wrKeys = Object.keys(plan).map(k => parseInt(k)).filter(n => !isNaN(n)).sort((a,b) => a-b);
   if(wrKeys.length === 0){ bar.innerHTML = ''; return; }
-  let html = `<button class="wr-tab active" data-wr="0" onclick="filterInverter(0, this)">Alle WRs (1–${wrKeys.length})</button>`;
+  let html = `<button class="wr-tab active" data-wr="0" onclick="filterInverter(0, this)">Alle WR</button>`;
   wrKeys.forEach(wr => { 
     const name = getCurrentPlan()[wr].name || `WR ${wr}`;
     html += `<button class="wr-tab" data-wr="${wr}" onclick="filterInverter(${wr}, this)">${esc(name)}</button>`; 
@@ -2041,9 +2026,9 @@ function updateRoleHint(){
   if(currentUserRole === 'site'){
     banner.style.display = 'flex';
     g('role-hint-text').textContent = isProtocolLocked()
-      ? 'Protokoll gesperrt — keine Änderungen möglich.'
-      : nurAdminAenderbar() ? 'Unterschriebenes Protokoll — Änderungen nur noch durch den Admin.'
-      : 'Bauleitungs-Modus: Du kannst nur Messwerte (Uoc/Isc/Riso) und Bemerkungen eintragen. Hardware ist read-only.';
+      ? 'Protokoll gesperrt.'
+      : nurAdminAenderbar() ? 'Unterschrieben. Änderungen nur durch den Admin.'
+      : 'Messwerte und Bemerkungen editierbar.';
   } else {
     banner.style.display = 'none';
   }
@@ -4320,7 +4305,7 @@ function druckKopf(projekt, typ, datum){
 }
 
 function druckAnsicht(win, titel, inhalt, quer = false){
-  const css = new URL('css/druck.css?v=dc75', document.baseURI);
+  const css = new URL('css/druck.css?v=dc77', document.baseURI);
   win.document.write(`<!doctype html>
 <html lang="de"><head>
 <meta charset="utf-8">
@@ -5470,7 +5455,7 @@ function druckePruefprotokoll(optionen = {}){
     if(status[0] === 'krit') sw.krit++;
     const f = k => ev.fields[k] ? ` class="z ${ev.fields[k]}"` : ' class="z"';
     (proWr[wr] = proWr[wr] || []).push(`<tr>
-      <td class="id">${esc(id)}</td><td>${esc(it.planName || '—')}</td><td>${esc(it.gak || '—')}</td>
+      <td class="id">${esc(id)}</td><td>${esc(it.planName || '—')}</td>
       <td class="z">${zahl(it.mod)}</td><td${f('uoc')}>${zahl(it.uoc)}</td><td${f('isc')}>${zahl(it.isc)}</td><td${f('riso')}>${zahl(it.riso)}</td>
       <td><span class="st ${status[0]}">${status[1]}</span></td><td class="note">${esc(it.note || '')}</td></tr>`);
   });
@@ -5489,27 +5474,32 @@ function druckePruefprotokoll(optionen = {}){
   const standort = [kunde.kunde, stammAdresse(kunde)].filter(Boolean).join(' · ');
   const geraet = messungGeraetText({ messung: { geraet: messgeraet } });
   const fortschritt = aktiv ? Math.round(fertig * 100 / aktiv) : 0;
-  // Der Tabellenkopf wiederholt die Zuordnung auch auf Folgeseiten langer Messreihen.
-  const wrHtml = Object.keys(proWr).map(Number).sort((a, b) => a - b).map(wr => {
-    const name = plan[wr]?.name || 'Wechselrichter';
-    const s = wrSumme[wr];
+  // Auch Wechselrichter ohne aktive Strings erhalten eine eigene Seite.
+  // Auf Folgeseiten langer Messreihen wird der Tabellenkopf wiederholt.
+  const wechselrichter = [...new Set([...Object.keys(plan), ...Object.keys(proWr)])]
+    .sort((a, b) => Number(a) - Number(b));
+  const wrHtml = wechselrichter.map(wr => {
+    const kennung = `WR ${wr}`;
+    const name = plan[wr]?.name;
+    const titel = name && name !== kennung ? `<span class="nummer">${esc(kennung)}</span>${esc(name)}` : esc(kennung);
+    const s = wrSumme[wr] || { n: 0, fertig: 0, offen: 0, krit: 0, module: 0 };
+    const zeilen = proWr[wr]?.join('') || '<tr><td colspan="8">Keine aktiven Strings.</td></tr>';
     return `<section class="wr"><table>
-      <colgroup><col style="width:9%"><col style="width:13%"><col style="width:11%">
-        <col style="width:9%"><col style="width:10%"><col style="width:9%"><col style="width:11%">
-        <col style="width:12%"><col></colgroup>
+      <colgroup><col style="width:10%"><col style="width:15%"><col style="width:9%">
+        <col style="width:10%"><col style="width:9%"><col style="width:11%"><col style="width:12%"><col></colgroup>
       <thead>
-        <tr><td class="kopf" colspan="9">
+        <tr><td class="kopf" colspan="8">
           ${kopf}
-          <h2><span class="nummer">WR ${wr}</span>${esc(name)}</h2>
+          <h2>${titel}</h2>
           <div class="wr-summe">
             <span><b>${s.n}</b> Strings</span><span><b>${s.module}</b> Module</span>
             <span><b>${leistung(s.module)}</b> kWp</span><span class="ok"><b>${s.fertig}</b> gemessen</span>
             <span class="offen"><b>${s.offen}</b> offen</span><span class="krit"><b>${s.krit}</b> auffällig</span>
           </div>
         </td></tr>
-        <tr><th>Klemme</th><th>Plan-String</th><th>GAK</th><th class="z">Module</th><th class="z">Uoc (V)</th>
+        <tr><th>Klemme</th><th>Plan-String</th><th class="z">Module</th><th class="z">Uoc (V)</th>
           <th class="z">Isc (A)</th><th class="z">Riso (MΩ)</th><th>Status</th><th>Bemerkung</th></tr>
-      </thead><tbody>${proWr[wr].join('')}</tbody></table></section>`;
+      </thead><tbody>${zeilen}</tbody></table></section>`;
   }).join('');
   const auffHtml = auffaellig.length
     ? `<section class="auff"><h2>Auffälligkeiten (${auffaellig.length})</h2><ul>${auffaellig.map(a =>
@@ -7396,9 +7386,14 @@ function projektInfoZeigen(){
   const karte = stammKartenLink(st), tel = stammTelLink(st && st.telefon);
   el.hidden = false;
   const pfS = pflichtStand(p);
-  const leiste = `<div class="pi-messung"><strong>${esc(p.name)}</strong><span>DC-Messung · ${esc(dcStatus(p).info)}</span></div>` + (pfS && pfS.gesamt ? `<button type="button" class="btn btn-ghost pf-knopf${pfS.fertig === pfS.gesamt ? ' pf-komplett' : ''}" onclick="pflichtfotosOeffnen()">${ICON.camera2} Pflichtfotos ${pfS.fertig}/${pfS.gesamt}</button>` : '');
-  if(!st && !darfEdit){ el.innerHTML = leiste; return; }
-  el.innerHTML = leiste + (st ? `<div class="pi-text">
+  const messung = `<div class="pi-messung"><strong>${esc(p.name)}</strong><span>${esc(dcStatus(p).info)}</span></div>`;
+  const foto = pfS && pfS.gesamt
+    ? `<button type="button" class="btn btn-ghost pf-knopf${pfS.fertig === pfS.gesamt ? ' pf-komplett' : ''}" onclick="pflichtfotosOeffnen()">${ICON.camera2} Pflichtfotos ${pfS.fertig}/${pfS.gesamt}</button>`
+    : '';
+  if(!st && !darfEdit){ el.innerHTML = messung + foto; return; }
+  const offen = el.dataset.projekt === p.id && el.querySelector('.pi-details')?.open;
+  el.dataset.projekt = p.id;
+  const inhalt = st ? `<div class="pi-text">
       <strong>${esc([st.nr, st.kunde].filter(Boolean).join(' · ') || p.name)}</strong>
       <span>${esc(stammAdresse(st) || 'Keine Adresse hinterlegt')}${st.ansprechpartner ? ` · ${esc(st.ansprechpartner)}` : ''}</span>
       ${st.hinweis ? `<em>${esc(st.hinweis)}</em>` : ''}</div>
@@ -7408,7 +7403,11 @@ function projektInfoZeigen(){
       ${darfEdit ? `<button type="button" class="btn btn-ghost" onclick="projektdatenDialog('${p.id}')">${ICON.pencil} Bearbeiten</button>` : ''}
     </div>`
     : `<div class="pi-text"><span>Für dieses Projekt sind noch keine Adresse und kein Kontakt hinterlegt.</span></div>
-    <div class="pi-knoepfe"><button type="button" class="btn btn-ghost" onclick="projektdatenDialog('${p.id}')">${ICON.pencil} Projektdaten eintragen</button></div>`);
+    <div class="pi-knoepfe"><button type="button" class="btn btn-ghost" onclick="projektdatenDialog('${p.id}')">${ICON.pencil} Projektdaten eintragen</button></div>`;
+  el.innerHTML = messung + foto + `<details class="pi-details"${offen ? ' open' : ''}>
+    <summary class="btn btn-ghost">Projektdaten ${ICON.chevR}</summary>
+    <div class="pi-inhalt">${inhalt}</div>
+  </details>`;
 }
 async function projektdatenDialog(id, event){
   if(event) event.stopPropagation();

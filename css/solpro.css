@@ -199,9 +199,14 @@ html body.pp .sidebar-subtitle .tool-name { color: var(--ink); font-size: 1.06re
 html body.pp .sidebar-subtitle .tool-by { display: block; font-size: .64rem; letter-spacing: 0; color: var(--mute); }
 html body.pp .user-badge, html body.pp .bereich-chip { margin: 0 2px 6px; border-radius: 11px !important; }
 html body.pp .bereich-chip { width: auto; background: var(--brand-soft) !important; border: 1px solid var(--brand-line) !important; }
-.sb-theme { margin: 2px 2px 8px; }
-html body.pp .theme-switch button { display: inline-flex; align-items: center; gap: 7px; }
-html body.pp .theme-switch [data-icon] .ico { width: 16px; height: 16px; }
+.sb-design {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  margin: 2px 2px 8px; padding-left: 12px; color: var(--ink2); font-size: .875rem; font-weight: 600;
+}
+.sb-design select {
+  max-width: 70%; min-height: 42px; padding: 0 8px; border: 1px solid var(--line);
+  border-radius: var(--r-sm); background: var(--pa2); color: var(--ink); font: inherit; cursor: pointer;
+}
 html body.pp .sidebar-btn .icon { color: var(--mute) !important; }
 html body.pp .sidebar-btn .label { font-weight: 520; font-size: .84rem; }
 html body.pp .sidebar-btn:hover .icon { color: var(--brand-text) !important; }
@@ -353,10 +358,21 @@ html body.pp .home-empty { border: 1px solid var(--line); background: var(--pa2)
 html body.pp .projects-heading h2 { font-size: 1.65rem !important; letter-spacing: -.04em !important; }
 html body.pp .project-grid .project-card:not(.active) { box-shadow: var(--sh) !important; }
 html body.pp .project-grid .project-card:hover { border-color: var(--brand) !important; }
-html body.pp .projekt-info { padding: 16px 18px; background: var(--pa2); border-radius: var(--r); }
-.pi-messung { display: flex; align-items: center; gap: 10px 18px; width: 100%; flex-wrap: wrap; }
-.pi-messung strong { font-size: 1.12rem; overflow-wrap: anywhere; }
-.pi-messung span { color: var(--mute); font-size: .88rem; }
+html body.pp .role-hint-banner {
+  padding: 0 2px; margin-bottom: 8px; border: 0 !important; background: transparent; color: var(--ink2);
+}
+@media screen and (min-width: 901px) {
+  html body.pp.tab-matrix .dashboard .kpi-card { padding: 7px 12px !important; }
+  html body.pp.tab-matrix .dashboard .kpi-card .kpi-value { margin: 2px 0 0; font-size: 1.375rem !important; line-height: 1.15; }
+  html body.pp #matrix-view tr[data-string-id] input[inputmode="decimal"] { font-size: 1rem !important; }
+}
+@media screen and (max-width: 600px) {
+  html body.pp #matrix-view .kpi-strip-item { padding: 7px 4px; }
+  html body.pp #matrix-view .kpi-strip-val { font-size: 1rem !important; line-height: 1.15; }
+  html body.pp .projekt-info { display: grid; grid-template-columns: minmax(0, 1fr) auto; }
+  .pi-messung { display: contents; }
+  .pi-messung strong, .pi-details[open], .projekt-info:has(> .pf-knopf) .pi-messung span { grid-column: 1 / -1; }
+}
 html body.pp .wr-block .wr-head { box-shadow: none !important; padding: 16px; }
 html body.pp .matrix-actions { gap: 7px; }
 html body.pp .matrix-actions .filter-toggle-btn { padding: 8px 12px !important; }
@@ -612,7 +628,7 @@ html body.pp:not(.sun-mode) .hpw-track > span { background: linear-gradient(100d
   @keyframes aufsteigen { from { opacity: 0; transform: translateY(9px); } to { opacity: 1; transform: none; } }
 }
 
-/* Unabhängige Auswahl von Design und Helligkeit */
+/* Hell/Dunkel bleibt direkt in der Kopfzeile erreichbar. */
 .design-header {
   order: -1;
   display: flex;
@@ -623,54 +639,28 @@ html body.pp:not(.sun-mode) .hpw-track > span { background: linear-gradient(100d
   margin-bottom: 20px;
 }
 html body.pp .design-header .main-tabs { margin: 0 !important; }
-.design-switch {
-  display: flex;
-  align-items: center;
-  padding: 3px;
-  background: var(--pa2);
-  border: 1px solid var(--line);
-  border-radius: 30px;
-  box-shadow: var(--tiefe);
-  margin-left: auto;
-  color: var(--ink);
-  z-index: 1;
+.theme-toggle {
+  display: grid; place-items: center; flex: none; width: 44px; height: 44px; margin-left: auto;
+  border: 1px solid var(--line); border-radius: 50%; background: var(--brand-soft);
+  color: var(--brand-text); cursor: pointer; z-index: 1;
 }
-html body.pp .design-switch :is(select,button) {
-  background: transparent !important;
-  color: var(--ink) !important;
-  border: 0 !important;
-  border-radius: 24px !important;
-  height: 40px;
-  cursor: pointer;
-  font: 600 14px var(--f);
-}
-html body.pp .design-switch select { padding: 0 6px 0 12px; width: auto; appearance: auto; }
-.design-switch option { background: var(--pa2); color: var(--ink); }
-html body.pp .design-switch button {
-  display: grid;
-  place-items: center;
-  width: 40px;
-  background: var(--brand-soft) !important;
-  color: var(--brand-text) !important;
-}
-html body.pp .design-switch button:hover { background: var(--pa3-hover) !important; }
-.auth-panel .design-switch, .bg-inner .design-switch { position: absolute; top: 12px; right: 12px; }
+.theme-toggle:hover { background: var(--pa3-hover); }
+.theme-toggle:focus-visible, .sb-design select:focus-visible { outline: 2px solid var(--brand-text); outline-offset: 2px; }
+.auth-panel .theme-toggle, .bg-inner .theme-toggle { position: absolute; top: 12px; right: 12px; }
 @media (min-width: 761px) {
   .auth-panel { padding: 72px 0; }
-  .auth-panel .design-switch { right: 0; top: 0; }
+  .auth-panel .theme-toggle { right: 0; top: 0; }
 }
 @media (max-width: 900px) {
-  .design-header .design-switch, body.einfach .design-header { display: none; }
+  .design-header .theme-toggle, body.einfach .design-header { display: none; }
   .design-header { margin-bottom: 14px; }
-  .top-bar-mobile { gap: 6px; }
+  .top-bar-mobile { gap: 8px; }
 }
 @media (max-width: 600px) {
-  .top-bar-logo strong { display: none; }
   .top-bar-logo .save-indicator { padding: 0; font-size: 0; gap: 0; }
-  .top-bar-mobile .design-switch select { font-size: 13px !important; }
 }
 @media (max-width: 760px) {
-  .auth-panel .design-switch { top: 24px; right: max(20px, calc(50% - 222px)); }
+  .auth-panel .theme-toggle { top: 24px; right: max(20px, calc(50% - 222px)); }
 }
 
 /* Polarlicht */

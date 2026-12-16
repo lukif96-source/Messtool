@@ -18,6 +18,15 @@
     margin-bottom: 5mm;
   }
 }
+/* Eigene Seitenzahlen im Protokoll und leere Browser-Randfelder. */
+@page protokoll {
+  @top-left { content: ""; }
+  @top-center { content: ""; }
+  @top-right { content: ""; }
+  @bottom-left { content: ""; border: 0; }
+  @bottom-center { content: ""; }
+  @bottom-right { border: 0; }
+}
 :root {
   --gruen: #a8c436;
   --tinte: #193138;
@@ -35,7 +44,7 @@ body {
   -webkit-print-color-adjust: exact;
   print-color-adjust: exact;
 }
-.hoch { font-size: 11pt; }
+.hoch { page: protokoll; font-size: 11pt; }
 nav { display: none; }
 main > section + section { break-before: page; }
 header {
@@ -51,31 +60,24 @@ header {
 header img { height: 15mm; }
 header strong { display: block; font-size: 10pt; font-weight: 650; }
 header span { display: block; margin-top: 1mm; color: var(--grau); font-size: 8.5pt; }
-.titel {
-  background:
-    repeating-radial-gradient(ellipse 75% 175% at 108% -50%, transparent 0 3mm, #c2e34538 3.1mm 3.3mm, transparent 3.4mm 4mm),
-    linear-gradient(110deg, #10262e 25%, #1b4244 70%, #577441);
-  color: white;
-  border-radius: 4mm;
-  padding: 6mm 7mm;
-}
-.rubrik { color: #cfeb69; font-size: 8.5pt; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
-h1 { margin: 1.5mm 0 2mm; font-size: 29pt; letter-spacing: -.042em; line-height: 1.12; }
-.projektname { font-size: 13pt; font-weight: 500; }
-.standort { display: flex; align-items: center; gap: 2mm; margin: 4mm 0; font-weight: 600; }
-.standort svg { flex: none; color: #647d16; }
-.meta { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 3mm 4mm; margin: 4mm 0; }
-.meta > div { border-top: .25mm solid var(--linie); padding-top: 2mm; break-inside: avoid; }
-.meta span, .klein, figcaption { display: block; font-size: 8pt; color: var(--grau); }
+.protokoll-kopf, .seitenkopf { text-align: left; }
+.protokoll-kopf { padding-bottom: 4mm; margin-bottom: 6mm; }
+.protokoll-kopf img { height: 17mm; flex: none; }
+.protokoll-kopf p { margin: 0; font-size: 10pt; font-weight: 600; color: var(--grau); }
+h1 { margin: 1mm 0 0; font-size: 29pt; letter-spacing: -.035em; line-height: 1.1; }
+.anlage { margin: 0 0 5mm; }
+.anlage p { margin: 0; }
+.anlage .projektname { font-size: 19pt; font-weight: 700; line-height: 1.2; margin-bottom: 1mm; }
+.anlage p + p { color: var(--grau); }
+.meta { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 3mm 6mm; margin: 0 0 6mm; }
+.meta > div { border-top: .25mm solid var(--linie); padding-top: 1.8mm; break-inside: avoid; }
+.meta span, figcaption { display: block; font-size: 9pt; color: var(--grau); }
 .meta strong { font-weight: 600; display: block; margin-top: .6mm; }
-.breit { grid-column: 1 / -1; }
 h2 { font-size: 13pt; margin: 0 0 3mm; letter-spacing: -.02em; break-after: avoid; }
-.messstand { padding: 4mm 6mm; border-radius: 3mm; background: var(--fein); break-inside: avoid; }
-.messstand h2 { display: flex; justify-content: space-between; margin-bottom: 2.5mm; }
-.spur { height: 2mm; border-radius: 2mm; overflow: hidden; background: #dfe6e7; }
-.spur div { height: 100%; background: var(--gruen); border-radius: inherit; }
-.zahlen { display: grid; grid-template-columns: repeat(5,1fr); margin-top: 4mm; font-size: 8.5pt; }
-.zahlen > div + div { border-left: .3mm solid var(--linie); padding-left: 5mm; }
+.messstand { padding: 3.5mm 4mm; border: .25mm solid var(--linie); border-radius: 2mm; break-inside: avoid; }
+.messstand h2 { margin-bottom: 2.5mm; }
+.zahlen { display: grid; grid-template-columns: repeat(5,1fr); gap: 3mm; font-size: 9.5pt; }
+.zahlen > div + div { border-left: .25mm solid var(--linie); padding-left: 3mm; }
 .zahlen b { display: block; font-size: 16pt; line-height: 1.2; margin-bottom: .8mm; }
 .ok { color: #4a6915; }
 .offen { color: #935101; }
@@ -95,14 +97,19 @@ figcaption { margin-top: 1.5mm; }
 .projekt figure img { max-height: 41mm; }
 .foto-raster { display: grid; grid-template-columns: 1fr 1fr; gap: 5mm; }
 .foto-raster img { height: 62mm; }
-.unterschriften { display: grid; grid-template-columns: 1fr 1fr; gap: 13mm; margin-top: 4mm; break-inside: avoid; }
-.sig img, .sig-leer { height: 13mm; max-width: 100%; object-fit: contain; display: block; }
-.sig-l, .sig-line { border-bottom: .3mm solid var(--grau); margin-bottom: 2mm; }
-.sig-line { height: 10mm; }
+.unterschriften { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 11mm; margin-top: 6mm; break-inside: avoid; }
+.sig { font-size: 10pt; }
+.sig span { display: block; font-weight: 700; }
+.sig-flaeche { display: flex; align-items: flex-end; height: 18mm; border-bottom: .25mm solid var(--linie); margin-bottom: 1mm; }
+.sig img { width: auto; height: auto; max-width: 100%; max-height: 17mm; object-fit: contain; }
+.sig-line { height: 10mm; border-bottom: .3mm solid var(--grau); margin-bottom: 2mm; }
 .sig-box { text-align: center; font-size: 9pt; }
-.nummer { display: inline-block; font-size: 10pt; background: var(--gruen); border-radius: 2mm; padding: 1.6mm 3mm; margin-right: 3mm; vertical-align: 1pt; }
-.wr h2 { font-size: 18pt; }
-.wr-summe, .blatt-daten { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 2mm 3mm; font-size: 10pt; margin-bottom: 5mm; }
+.seitenkopf { gap: 5mm; padding-bottom: 2.5mm; margin-bottom: 2.5mm; }
+.seitenkopf > div { min-width: 0; }
+.seitenkopf h2 { font-size: 17pt; margin: 1mm 0 0; }
+.seitenkopf p { margin: 0; font-size: 9.5pt; color: var(--grau); }
+.seitenkopf img { height: 11mm; flex: none; }
+.wr-summe, .blatt-daten { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 2mm 3mm; font-size: 10pt; margin-bottom: 3mm; }
 table { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: 8.5pt; }
 thead { display: table-header-group; }
 tr { break-inside: avoid; }
@@ -121,12 +128,11 @@ td.warn { color: #975100; font-weight: 600; }
 .st.ok { background: #e8f2d5; }
 .st.offen { background: #fff1d2; }
 .st.krit { background: #ffe6e3; }
-.hoch header strong { font-size: 11pt; }
-.hoch header span, .hoch .meta span, .hoch .klein, .hoch figcaption { font-size: 9pt; }
-.hoch .zahlen, .hoch .projekt-text p, .hoch .auff ul, .hoch .sig-box { font-size: 10pt; }
+.hoch .projekt-text p, .hoch .auff ul { font-size: 10pt; }
 .wr table { font-size: 10.5pt; }
-.wr th { font-size: 10pt; }
-.wr .st, .wr .note { font-size: 9.5pt; }
+.wr th { background: var(--fein); color: var(--tinte); font-size: 10pt; border-bottom-width: .4mm; }
+.wr .note, .wr .st { font-size: 9.5pt; }
+.wr .st { background: none; padding: 0; }
 .quer header { margin-bottom: 3mm; padding-bottom: 2mm; }
 .quer header img { height: 12mm; }
 .blatt-daten { margin-bottom: 3mm; font-size: 10pt; }
@@ -150,7 +156,8 @@ td.warn { color: #975100; font-weight: 600; }
     .wr, .sheet { overflow-x: auto; }
     table { min-width: 184mm; }
     .zahlen { grid-template-columns: repeat(3, 1fr); gap: 3mm; }
-    .zahlen > div + div { padding-left: 2mm; }
+    .zahlen > div + div { padding-left: 0; border-left: 0; }
+    .meta { grid-template-columns: repeat(2, minmax(0,1fr)); }
     .projekt { flex-direction: column; }
     .projekt figure { width: 100%; }
   }

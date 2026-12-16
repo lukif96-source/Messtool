@@ -4295,17 +4295,20 @@ function doExcel(){
   toast('Prüfprotokoll exportiert');
 }
 
-// Gemeinsame Druckansicht für das Messblatt und das vollständige DC-Protokoll.
-function druckKopf(projekt, typ, datum){
+function druckLogo(){
   const logo = document.querySelector('#auth-gate .brand-logo--light').src;
+  return `<img src="${esc(logo)}" alt="SOLPRO">`;
+}
+
+function druckKopf(projekt, typ, datum){
   return `<header>
-    <img src="${esc(logo)}" alt="SOLPRO">
+    ${druckLogo()}
     <div><strong>${esc(typ)}</strong><span>${esc(projekt.name)} · ${datum}</span></div>
   </header>`;
 }
 
 function druckAnsicht(win, titel, inhalt, quer = false){
-  const css = new URL('css/druck.css?v=dc77', document.baseURI);
+  const css = new URL('css/druck.css?v=dc79', document.baseURI);
   win.document.write(`<!doctype html>
 <html lang="de"><head>
 <meta charset="utf-8">
@@ -5432,7 +5435,6 @@ function druckePruefprotokoll(optionen = {}){
   const messgeraet = optionen.messgeraet || (proj.messung && proj.messung.geraet) || {};
   const plan = getCurrentPlan();
   const wp = getCurrentWp();
-  const zeit = iso => iso ? new Date(iso).toLocaleString('de-AT', { dateStyle: 'medium', timeStyle: 'short' }) : '—';
   const zahl = v => (v === undefined || v === null || String(v).trim() === '') ? '<span class="leer">—</span>' : esc(String(v));
 
   let aktiv = 0, fertig = 0, offen = 0, krit = 0, module = 0;
@@ -5464,16 +5466,19 @@ function druckePruefprotokoll(optionen = {}){
   });
   const statusText = proj.abnahme ? 'Abgenommen' : (proj.locked ? 'Freigegeben (gesperrt)' : 'In Bearbeitung');
   const bereich = BEREICHE[projektBereich(proj)] ? BEREICHE[projektBereich(proj)].name : '—';
-  const pruefer = (proj.signature && proj.signature.name) || anzeigeName() || '—';
-  const unterschrift = (sig, rolle) => (sig && sig.dataUrl)
-    ? `<div class="sig"><img src="${esc(sig.dataUrl)}" alt="Unterschrift ${rolle}"><div class="sig-l"></div><div><strong>${esc(sig.name || '')}</strong> · ${rolle}</div><div class="klein">digital unterschrieben am ${zeit(sig.at)}</div></div>`
-    : `<div class="sig"><div class="sig-leer"></div><div class="sig-l"></div><div>${rolle}</div><div class="klein">Ort, Datum, Unterschrift</div></div>`;
-  const heute = new Date().toLocaleDateString('de-AT', { day: '2-digit', month: '2-digit', year: 'numeric' });
-  const kopf = druckKopf(proj, 'Prüfprotokoll · DC-Strangmessung', heute);
+  const unterschrift = (sig, rolle) => `<div class="sig">
+    <span>${rolle}</span>
+    <div class="sig-flaeche">${sig?.dataUrl ? `<img src="${esc(sig.dataUrl)}" alt="Unterschrift ${rolle}">` : ''}</div>
+    ${sig?.dataUrl && sig.name ? `<strong>${esc(sig.name)}</strong>` : ''}
+  </div>`;
   const kunde = proj.stamm || {};
-  const standort = [kunde.kunde, stammAdresse(kunde)].filter(Boolean).join(' · ');
+  const projektname = esc([kunde.nr, proj.name].filter(Boolean).join(' · '));
+  const logo = druckLogo();
+  const seitenkopf = titel => `<header class="seitenkopf">
+    <div><p>${projektname}</p><h2>${esc(titel)}</h2></div>
+    ${logo}
+  </header>`;
   const geraet = messungGeraetText({ messung: { geraet: messgeraet } });
-  const fortschritt = aktiv ? Math.round(fertig * 100 / aktiv) : 0;
   // Auch Wechselrichter ohne aktive Strings erhalten eine eigene Seite.
   // Auf Folgeseiten langer Messreihen wird der Tabellenkopf wiederholt.
   const wechselrichter = [...new Set([...Object.keys(plan), ...Object.keys(proWr)])]
@@ -5481,7 +5486,7 @@ function druckePruefprotokoll(optionen = {}){
   const wrHtml = wechselrichter.map(wr => {
     const kennung = `WR ${wr}`;
     const name = plan[wr]?.name;
-    const titel = name && name !== kennung ? `<span class="nummer">${esc(kennung)}</span>${esc(name)}` : esc(kennung);
+    const titel = name && name !== kennung ? `${kennung} · ${name}` : kennung;
     const s = wrSumme[wr] || { n: 0, fertig: 0, offen: 0, krit: 0, module: 0 };
     const zeilen = proWr[wr]?.join('') || '<tr><td colspan="8">Keine aktiven Strings.</td></tr>';
     return `<section class="wr"><table>
@@ -5489,8 +5494,7 @@ function druckePruefprotokoll(optionen = {}){
         <col style="width:10%"><col style="width:9%"><col style="width:11%"><col style="width:12%"><col></colgroup>
       <thead>
         <tr><td class="kopf" colspan="8">
-          ${kopf}
-          <h2>${titel}</h2>
+          ${seitenkopf(titel)}
           <div class="wr-summe">
             <span><b>${s.n}</b> Strings</span><span><b>${s.module}</b> Module</span>
             <span><b>${leistung(s.module)}</b> kWp</span><span class="ok"><b>${s.fertig}</b> gemessen</span>
@@ -5507,41 +5511,39 @@ function druckePruefprotokoll(optionen = {}){
     : '';
 
   const deckblatt = `<section class="uebersicht">
-    ${druckKopf(proj, 'Inbetriebnahme · ' + bereich, heute)}
-    <div class="titel">
-      <div class="rubrik">DC-Strangmessung</div>
-      <h1>Prüfprotokoll</h1>
-      <div class="projektname">${esc([kunde.nr, proj.name].filter(Boolean).join(' · '))}</div>
+    <header class="protokoll-kopf">
+      <div><p>DC-Strangmessung</p><h1>Prüfprotokoll</h1></div>
+      ${logo}
+    </header>
+    <div class="anlage">
+      <p class="projektname">${projektname}</p>
+      ${kunde.kunde ? `<p>${esc(kunde.kunde)}</p>` : ''}
     </div>
-    ${standort ? `<div class="standort">${ICON.pin} ${esc(standort)}</div>` : ''}
     <div class="meta">
-      <div><span>Projektgruppe</span><strong>${esc(proj.group || '—')}</strong></div>
-      <div><span>Prüfer</span><strong>${esc(pruefer)}</strong></div>
       <div><span>Status</span><strong>${statusText}</strong></div>
-      <div><span>Modulleistung</span><strong>${esc(wp)} Wp</strong></div>
+      <div><span>Bereich</span><strong>${esc([bereich, proj.group].filter(Boolean).join(' · '))}</strong></div>
       <div><span>Anlagenleistung aktiv</span><strong>${leistung(module)} kWp</strong></div>
+      <div><span>Messgerät</span><strong>${esc(geraet || '—')}</strong></div>
       <div><span>Prüfspannung Riso</span><strong>${proj.messung?.upruef ? esc(proj.messung.upruef) + ' V' : '—'}</strong></div>
-      <div class="breit"><span>Messgerät</span><strong>${esc(geraet || '—')}</strong></div>
+      <div><span>Modulleistung</span><strong>${esc(wp)} Wp</strong></div>
     </div>
     <div class="messstand">
-      <h2>Messfortschritt <span>${fortschritt} %</span></h2>
-      <div class="spur"><div style="width:${fortschritt}%"></div></div>
+      <h2>Messstand</h2>
       <div class="zahlen">
-        <div><b>${aktiv}</b>Strings aktiv</div><div><b>${module}</b>Module</div>
+        <div><b>${aktiv}</b>Aktive Strings</div><div><b>${module}</b>Module</div>
         <div class="ok"><b>${fertig}</b>Gemessen</div>
         <div class="offen"><b>${offen}</b>Offen</div><div class="krit"><b>${krit}</b>Auffällig</div>
       </div>
     </div>
-    ${aktiv ? '' : '<p>Keine aktiven Strings.</p>'}
-    ${auffHtml}
     ${(beschreibung || fotoUrl) ? `<div class="projekt">
       ${beschreibung ? `<div class="projekt-text"><h2>Projektbeschreibung</h2><p>${esc(beschreibung)}</p></div>` : ''}
       ${fotoUrl ? `<figure><img src="${esc(fotoUrl)}" alt="Anlagenfoto"><figcaption>Anlagenfoto</figcaption></figure>` : ''}
     </div>` : ''}
     <div class="unterschriften">${unterschrift(proj.signature, 'Prüfer')}${unterschrift(proj.abnahme, 'Abnahme')}</div>
+    ${auffHtml}
   </section>`;
   const fotos = wrFotos.length ? `<section class="fotos">
-    ${kopf}<h2>Fotodokumentation</h2>
+    ${seitenkopf('Fotodokumentation')}
     <div class="foto-raster">${wrFotos.map(f => `<figure><img src="${esc(f.url)}" alt="">
       <figcaption>WR ${esc(f.wr)} · ${esc(f.name)}</figcaption></figure>`).join('')}</div>
   </section>` : '';

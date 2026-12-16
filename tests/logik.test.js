@@ -3,7 +3,7 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const {
-  esc, normaliseNumber, toNum, querschnittRechnen, stringBewerten, ppkKennzahlen
+  esc, normaliseNumber, toNum, querschnittRechnen, stringBewerten, messStatus
 } = require('../js/logik.js');
 
 const nahe = (ist, soll, text) => assert.ok(Math.abs(ist - soll) < 1e-6, `${text}: ${ist} statt ${soll}`);
@@ -165,31 +165,21 @@ test('esc entschaerft alle HTML-Sonderzeichen', () => {
   assert.equal(esc(sig), sig);
 });
 
-// ── PPK: Kennzahlen aus der DC-Messung ──────────────────────────────────────
-test('PPK: Module je String, Systemspannung, kWp und Gesamtstrom', () => {
-  const k = ppkKennzahlen([
-    { mod: '18', uoc: '712,4', isc: '10,2' },
-    { mod: '18', uoc: '715,6', isc: '10,1' },
-    { mod: '20', uoc: '791', isc: '10' }
-  ], 400);
-  assert.equal(k.mod_strang, '18');                 // haeufigste Modulanzahl
-  assert.equal(k.u_system, '791');                  // hoechste gemessene Uoc, gerundet
-  assert.equal(k.kwp, '22,40');                     // 56 Module · 400 Wp
-  assert.equal(k.i_gesamt, '30,30');                // 10,2 + 10,1 + 10,0 A
+test('Messstand unterscheidet inaktive, offene und ungültige Strings', () => {
+  const it = { stat: 'JA', mod: 18, uoc: '740,5', isc: 10, riso: 120 };
+  assert.equal(messStatus(it), 'COMPLETE');
+  assert.equal(messStatus({ ...it, stat: 'NEIN' }), 'NEIN');
+  for(const key of ['mod', 'uoc', 'isc', 'riso']){
+    assert.equal(messStatus({ ...it, [key]: '' }), 'INCOMPLETE');
+    assert.equal(messStatus({ ...it, [key]: '0' }), 'INCOMPLETE');
+  }
+  for(const [key, wert] of Object.entries({ uoc: 2001, isc: 101, riso: 10001 })){
+    assert.equal(messStatus({ ...it, [key]: wert }), 'ERROR');
+  }
 });
 
-test('PPK: bei Gleichstand gewinnt die kleinere Modulanzahl', () => {
-  assert.equal(ppkKennzahlen([{ mod: '20' }, { mod: '18' }], 400).mod_strang, '18');
-});
-
-test('PPK: Strings ohne Module zaehlen nicht zum Gesamtstrom', () => {
-  const k = ppkKennzahlen([{ mod: '18', uoc: '700', isc: '10' }, { mod: '0', uoc: '800', isc: '9' }], 400);
-  assert.equal(k.i_gesamt, '10,00');
-  assert.equal(k.u_system, '800');                  // Uoc wird trotzdem beruecksichtigt
-  assert.equal(k.kwp, '7,20');
-});
-
-test('PPK: ohne Messwerte bleiben alle Felder leer', () => {
-  assert.deepEqual(ppkKennzahlen([], 400), { mod_strang: '', u_system: '', kwp: '', i_gesamt: '' });
-  assert.deepEqual(ppkKennzahlen([{ mod: '', uoc: '', isc: '' }], 400), { mod_strang: '', u_system: '', kwp: '', i_gesamt: '' });
+test('Vollständig gemessene Strings können gleichzeitig auffällig sein', () => {
+  const it = { stat: 'JA', mod: 18, uoc: '740,5', isc: '10', riso: '0,75' };
+  assert.equal(messStatus(it), 'COMPLETE');
+  assert.equal(stringBewerten(it).level, 'crit');
 });

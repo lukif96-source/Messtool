@@ -130,6 +130,16 @@ function toNum(v){
   return Number.isFinite(n) ? n : null;
 }
 
+// Gemeinsamer Messstand für Projektliste, Matrix und Druckansicht.
+// Plausibilitätswarnungen bleiben davon unabhängig sichtbar.
+function messStatus(it){
+  if(!it || it.stat !== 'JA') return 'NEIN';
+  const u = toNum(it.uoc), i = toNum(it.isc), r = toNum(it.riso);
+  if(!(toNum(it.mod) > 0 && u > 0 && i > 0 && r > 0)) return 'INCOMPLETE';
+  if(u > 2000 || i > 100 || r > 10000) return 'ERROR';
+  return 'COMPLETE';
+}
+
 // Bewertet einen String (ein Eintrag aus APP_STATE). Rueckgabe: { level:'ok'|'crit', fields:{}, msgs:[] }
 function stringBewerten(it){
   const res = { level: 'ok', fields: {}, msgs: [] };
@@ -163,34 +173,11 @@ function stringBewerten(it){
   return res;
 }
 
-/* ══════════════════════════════════════════════════════════════════════════
-   PPK – Kennzahlen aus der DC-Messung, die ins AC-Prüfprotokoll wandern
-   ══════════════════════════════════════════════════════════════════════════ */
-// strings: die aktiven Strings (Eintraege aus APP_STATE mit stat 'JA'),
-// wp: Modulleistung in Wp. Alle Werte als Text fuers Formular, '' = unbekannt.
-function ppkKennzahlen(strings, wp){
-  const mods = strings.map(it => Number(it.mod) || 0).filter(Boolean);
-  // Haeufigste Modulanzahl je String; bei Gleichstand die kleinere
-  const zaehl = {}; mods.forEach(m => { zaehl[m] = (zaehl[m] || 0) + 1; });
-  const haeufig = Object.keys(zaehl).sort((a, b) => zaehl[b] - zaehl[a])[0] || '';
-  const summe = mods.reduce((a, b) => a + b, 0);
-  const uocs = strings.map(it => toNum(it.uoc)).filter(v => v !== null);
-  // Solargenerator-Gesamtstrom: Summe der gemessenen Strangstroeme (Isc)
-  const iscs = strings.filter(it => Number(it.mod) > 0).map(it => toNum(it.isc)).filter(v => v !== null);
-  return {
-    mod_strang: haeufig,
-    u_system: uocs.length ? String(Math.round(Math.max(...uocs))) : '',
-    kwp: summe ? (summe * wp / 1000).toFixed(2).replace('.', ',') : '',
-    i_gesamt: iscs.length ? iscs.reduce((a, b) => a + b, 0).toFixed(2).replace('.', ',') : ''
-  };
-}
-
 // Fuer die automatischen Tests (Node); im Browser gibt es kein "module"
 if(typeof module !== 'undefined' && module.exports){
   module.exports = {
     esc, normaliseNumber, validationMessage, toNum,
     QS_KAPPA, QS_NORM, QS_AC, querschnittRechnen,
-    LIMIT_RISO_MIN, UOC_PRO_MODUL_MIN, UOC_PRO_MODUL_MAX, stringBewerten,
-    ppkKennzahlen
+    LIMIT_RISO_MIN, UOC_PRO_MODUL_MIN, UOC_PRO_MODUL_MAX, stringBewerten, messStatus
   };
 }

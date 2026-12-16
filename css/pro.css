@@ -1053,19 +1053,12 @@ html body.pp .recht.abweichend span::after { content: ' · angepasst'; font-weig
 html body.pp .rechte-admin { font-size: .8rem; color: var(--mute); }
 html body.pp .rechte-reset { margin-top: 8px; }
 
-/* ══ Anlagenbuch ══════════════════════════════════════════════════════════ */
-.anlagenbuch-view { display: none; }
-.anlagenbuch-view.active { display: block; }
-html body.pp.tab-anlagenbuch .dashboard { display: none !important; }
 html body.pp .ab-leer { padding: 32px 8px; color: var(--mute); }
 html body.pp .ab-leer h2 { margin-bottom: 8px; }
 html body.pp .ab-leer .btn { margin-top: 14px; }
 html body.pp .ab-kopf { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin: 4px 0 16px; }
 html body.pp .ab-kopf h1 { font-size: 1.6rem !important; margin: 0; }
 html body.pp .ab-kopf p { color: var(--mute); font-size: .88rem; margin-top: 2px; }
-html body.pp .ab-info { background: var(--warn-soft); border: 1px solid color-mix(in srgb, var(--warn) 40%, transparent); color: var(--ink); border-radius: var(--r); padding: 10px 12px; font-size: .86rem; margin-bottom: 12px; }
-html body.pp .ab-status { background: var(--brand-soft); border: 1px solid var(--brand-line); color: var(--ink); border-radius: var(--r); padding: 10px 12px; font-size: .86rem; margin-bottom: 12px; }
-html body.pp .ab-status[hidden] { display: none; }
 html body.pp .ab-kapitel { background: var(--pa2); border: 1px solid var(--line); border-radius: var(--r); box-shadow: var(--sh); margin-bottom: 10px; overflow: hidden; }
 html body.pp .ab-kapitel > summary { cursor: pointer; list-style: none; display: flex; align-items: center; gap: 10px; padding: 14px 16px; font-weight: 600; font-size: .95rem; }
 html body.pp .ab-kapitel > summary::-webkit-details-marker { display: none; }
@@ -1101,15 +1094,10 @@ html body.pp .ab-mini { padding: 4px 10px !important; min-height: 30px; font-siz
 html body.pp .ab-gefahr { color: var(--krit) !important; }
 html body.pp .ab-ok { color: var(--brand-text); font-size: .78rem; font-weight: 600; }
 html body.pp .ab-fehlt { color: var(--warn); font-size: .78rem; }
-html body.pp .ab-fuss { display: flex; justify-content: flex-end; margin: 16px 0 40px; }
 html body.pp .ab-dialog { max-width: 560px; max-height: calc(100vh - 32px); overflow: auto; }
 @media screen and (max-width: 900px) {
   html body.pp .ab-raster { grid-template-columns: 1fr; padding: 12px; }
   html body.pp .ab-liste li { flex-direction: column; align-items: flex-start; }
-  html body.pp .ab-kopf .ab-erstellen { width: 100%; justify-content: center; }
-  /* Sechs Reiter am Handy: Anleitung steht zusaetzlich im Menue */
-  html body.pp #tab-anleitung { display: none !important; }
-  html body.pp .ab-wr { overflow-x: auto; }
 }
 
 /* Handy: Reiterleiste seitlich wischbar statt gequetscht */
@@ -1119,53 +1107,22 @@ html body.pp .ab-dialog { max-width: 560px; max-height: calc(100vh - 32px); over
   html body.pp .main-tab { flex: none !important; min-width: auto !important; padding: 11px 13px !important; font-size: .84rem !important; white-space: nowrap; }
 }
 
-/* Reiter Komponenten + Firmendaten-Uebersicht im Anlagenbuch */
 .komponenten-view { display: none; }
 .komponenten-view.active { display: block; }
 html body.pp.tab-komponenten .dashboard { display: none !important; }
 html body.pp .ab-sum-info { font-weight: 400; font-size: .8rem; color: var(--mute); margin-left: 6px; }
 html body.pp .komp-stempel { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
 html body.pp .komp-stempel img { max-height: 90px; max-width: 220px; border: 1px solid var(--line); border-radius: var(--r-sm); background: #fff; padding: 4px; }
-html body.pp .ab-firma dl { display: grid; grid-template-columns: max-content 1fr; gap: 6px 16px; margin: 8px 0 0; font-size: .88rem; }
-html body.pp .ab-firma dt { color: var(--mute); }
-html body.pp .ab-firma dd { margin: 0; white-space: pre-line; }
-html body.pp .ab-klein a, html body.pp .ab-firma a { color: var(--brand-text); font-weight: 600; }
+html body.pp .ab-klein a { color: var(--brand-text); font-weight: 600; }
 
 /* Anleitung und Querschnitt nur im Menü links, nicht in der Reiterleiste */
 html body.pp #tab-anleitung, html body.pp #tab-querschnitt { display: none !important; }
 
-/* ══ PPK – AC-Pruefprotokoll ══════════════════════════════════════════════ */
-.ppk-view { display: none; }
-.ppk-view.active { display: block; }
-html body.pp.tab-ppk .dashboard { display: none !important; }
-html body.pp .ppk-teil h2 { display: flex; align-items: center; gap: 10px; font-size: 1.05rem !important; margin: 22px 0 10px; }
-html body.pp .ppk-teil h2 span { display: inline-flex; width: 30px; height: 30px; align-items: center; justify-content: center; border-radius: 8px;
-  background: var(--pri-bg); color: var(--pri-fg); font-size: .9rem; }
-html body.pp .ppk-kopf-rechts { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
-html body.pp .ppk-status { font-size: .8rem; color: var(--mute); }
-html body.pp .ppk-seg { display: flex; flex-wrap: wrap; gap: 3px; background: var(--pa3); border: 1px solid var(--line); border-radius: var(--r-sm); padding: 3px; }
-html body.pp .ppk-seg button { flex: 1 1 auto; min-height: 38px; padding: 6px 10px; border: 0; background: transparent; border-radius: 5px;
+html body.pp .segment-wahl { display: flex; flex-wrap: wrap; gap: 3px; background: var(--pa3); border: 1px solid var(--line); border-radius: var(--r-sm); padding: 3px; }
+html body.pp .segment-wahl button { flex: 1 1 auto; min-height: 38px; padding: 6px 10px; border: 0; background: transparent; border-radius: 5px;
   font: inherit; font-size: .84rem; color: var(--ink2); cursor: pointer; }
-html body.pp .ppk-seg button:hover:not(:disabled) { background: var(--pa2); }
-html body.pp .ppk-seg button.an { background: var(--brand); color: var(--brand-ink); font-weight: 600; }
-html body.pp .ppk-chips { display: flex; flex-wrap: wrap; gap: 6px; }
-html body.pp .ppk-chips button { border: 1px solid var(--line2); background: var(--pa2); border-radius: 999px; padding: 7px 12px; font: inherit; font-size: .84rem; color: var(--ink2); cursor: pointer; min-height: 36px; }
-html body.pp .ppk-chips button.an { background: var(--brand-soft); border-color: var(--brand-line); color: var(--brand-text); font-weight: 600; }
-html body.pp .ppk-matrix { overflow-x: auto; }
-html body.pp .ppk-matrix td:not(:first-child), html body.pp .ppk-matrix th:not(:first-child) { text-align: center; }
-html body.pp .ppk-haken { width: 36px; height: 36px; border: 1.5px solid var(--line2); border-radius: 6px; background: var(--pa2); font-weight: 700; font-size: 1rem; color: var(--brand-ink); cursor: pointer; }
-html body.pp .ppk-haken.an { background: var(--brand); border-color: var(--brand); }
-html body.pp .ppk-auto { font-style: normal; font-size: .68rem; font-weight: 500; color: var(--mute); background: var(--pa3); border: 1px solid var(--line); border-radius: 999px; padding: 0 6px; margin-left: 4px; }
-html body.pp .ppk-auto-feld { background: var(--pa3) !important; color: var(--ink2) !important; }
-html body.pp .ppk-sig canvas { display: block; width: 100%; max-width: 600px; height: 160px; margin-top: 6px; border: 1px dashed var(--line2); border-radius: var(--r-sm); background: #fff; touch-action: none; }
-html body.pp .ppk-sig-knoepfe { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: 6px; max-width: 600px; }
-html body.pp .ppk-hinweis { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; background: var(--brand-soft); border: 1px solid var(--brand-line); border-radius: var(--r-sm); padding: 10px 12px; font-size: .86rem; }
-
-/* Startbildschirm: Arbeitsbereiche */
-html body.pp .bg-trenner { grid-column: 1 / -1; font-size: .8rem; font-weight: 600; color: var(--mute); margin: 12px 0 -4px; text-align: left; }
-html body.pp .bg-arbeit[data-arbeit="ppk"] { --c: var(--c-green); }
-html body.pp .bg-arbeit[data-arbeit="anlagenbuch"] { --c: var(--c-teal); }
-/* Projektauswahl in PPK / Anlagenbuch */
+html body.pp .segment-wahl button:hover:not(:disabled) { background: var(--pa2); }
+html body.pp .segment-wahl button.an { background: var(--brand); color: var(--brand-ink); font-weight: 600; }
 html body.pp .pa-suche { text-align: left !important; min-height: 42px !important; max-width: 520px; margin: 10px 0; }
 html body.pp .pa-liste { display: grid; gap: 8px; max-width: 520px; }
 html body.pp .pa-projekt { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; text-align: left; padding: 12px 14px;
@@ -1174,13 +1131,6 @@ html body.pp .pa-projekt:hover { border-color: var(--brand); }
 html body.pp .pa-projekt span { font-size: .8rem; color: var(--mute); }
 html body.pp .pa-projekt[hidden] { display: none; }
 
-/* PPK: abgewaehlte Abschnitte, Komponenten-Auswahl */
-html body.pp .ppk-aus > summary { color: var(--mute); }
-html body.pp .ppk-aus > summary .ab-nr { opacity: .55; }
-html body.pp .ppk-aus .ab-sum-info { background: var(--pa3); border-radius: 999px; padding: 1px 8px; }
-html body.pp .ppk-vorh .ppk-seg { max-width: 360px; }
-html body.pp .ppk-komp { background: var(--brand-soft); border: 1px solid var(--brand-line); border-radius: var(--r-sm); padding: 10px 12px; }
-html body.pp .ppk-komp small { display: block; margin-top: 4px; }
 /* Raster-Zellen duerfen schrumpfen – breite Tabellen scrollen in sich statt abgeschnitten zu werden */
 html body.pp .ab-raster > * { min-width: 0; }
 
@@ -1189,7 +1139,7 @@ html body.pp #funktionen-box:not(:empty) { border: 1px solid var(--line); border
 html body.pp .fk-titel { font-weight: 600; margin-bottom: 2px; }
 html body.pp .fk-info { font-size: .8rem; color: var(--mute); margin: 0 0 10px; line-height: 1.4; }
 html body.pp .fk-zeile { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; padding: 6px 0; border-top: 1px solid var(--line); font-size: .88rem; }
-html body.pp .fk-zeile .ppk-seg { flex: 0 1 260px; }
+html body.pp .fk-zeile .segment-wahl { flex: 0 1 260px; }
 
 /* Modul-Auswahl (Matrix) */
 html body.pp .app-dialog .md-feld { display: flex; flex-direction: column; gap: 4px; margin: 0 0 12px; text-align: left; }
@@ -1203,11 +1153,6 @@ html body.pp .st-chip::before { content: ""; width: 6px; height: 6px; border-rad
 html body.pp .st-chip.st-ok { background: var(--brand-soft); border-color: var(--brand-line); color: var(--brand-text); }
 html body.pp .st-chip.st-ok::before { background: var(--brand); }
 html body.pp .st-chip.st-teil::before { background: var(--c-amber); }
-html body.pp .pa-projekt .st-chips { margin-top: 6px; }
-/* Im Projekt abgelegte PDFs */
-html body.pp .pdf-archiv { margin: 0 0 12px; font-size: .86rem; }
-html body.pp .pdf-archiv summary { cursor: pointer; color: var(--ink2); font-weight: 600; padding: 4px 0; }
-html body.pp .pdf-archiv ul { list-style: none; margin: 6px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
 /* Messgeraete in den Firmendaten */
 html body.pp .mg-zeile { display: grid; grid-template-columns: 1fr 1fr 1fr 150px auto; gap: 8px; align-items: end; padding: 8px 0; border-bottom: 1px solid var(--line); }
 html body.pp .mg-kal { display: flex; flex-direction: column; gap: 2px; font-size: .72rem; color: var(--mute); }
@@ -1225,7 +1170,7 @@ html body.pp .mg-kal { display: flex; flex-direction: column; gap: 2px; font-siz
   html body.pp select, html body.pp textarea { font-size: 16px !important; }
   html body.pp #proj-search, html body.pp .pa-suche, html body.pp #users-suche { text-align: left !important; }
   html body.pp .ab-mini { min-height: 38px; padding-left: 12px; padding-right: 12px; }
-  html body.pp .ppk-seg button, html body.pp .ppk-chips button { min-height: 42px; }
+  html body.pp .segment-wahl button { min-height: 42px; }
   html body.pp .wr-edit-btn, html body.pp .wr-foto-btn { min-width: 40px !important; min-height: 40px !important; }
   html body.pp .sidebar-btn, html body.pp .sb-proj-all-link, html body.pp .sb-proj-group-head { min-height: 42px; }
   html body.pp .bulk-dropdown-btn { min-height: 40px; }
@@ -1277,7 +1222,6 @@ html body.pp .sb-proj-group-head .sb-chevron { width: 14px; display: inline-flex
 html body.pp .sb-chevron .ico { width: 13px; height: 13px; }
 html body.pp .pc-menu-btn .ico { width: 18px; height: 18px; }
 html body.pp .project-card-title .ico, html body.pp .sb-proj-name .ico { width: 14px; height: 14px; vertical-align: -2px; color: var(--brand-text); }
-html body.pp .ppk-haken .ico { width: 18px; height: 18px; }
 html body.pp .btn .ico, html body.pp .hpw-alle .ico, html body.pp .ab-jump .ico, html body.pp .sb-proj-all-link .ico { vertical-align: -3px; }
 html body.pp #to-top .ico { width: 20px; height: 20px; }
 /* Dunkelmodus: "Aktuell:" steht dort auf hellem Grund – dunkleres Gruen */
@@ -1391,14 +1335,6 @@ html body.pp .eint-plus { min-width: 90px !important; background: transparent !i
   html body.pp .eint-we { margin-left: 0; }
 }
 
-/* PPK: Abschnitt ausfuellen / nicht benoetigt */
-html body.pp .ppk-vorh-klein > span { font-size: .8rem; color: var(--mute); }
-html body.pp .ppk-vorh-klein .ppk-seg { max-width: 300px; }
-html body.pp .ppk-vorh-klein .ppk-seg button { min-height: 34px; font-size: .8rem; }
-/* PPK: Zuweisung */
-html body.pp .ppk-zuweisung { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
-  font-size: .86rem; background: var(--pa3); border: 1px solid var(--line); border-radius: var(--r-sm); padding: 8px 12px; margin: 0 0 12px; }
-html body.pp .ppk-zuweisung[hidden] { display: none; }
 /* Zuweisen-Dialog: Rolle */
 html body.pp .ub-rolle { font-size: .72rem; color: var(--mute); background: var(--pa3); border-radius: 999px; padding: 1px 8px; margin-left: 4px; }
 
@@ -1429,41 +1365,13 @@ html body.pp .np-plzort { display: grid; grid-template-columns: 110px 1fr; gap: 
   html body.pp .pi-knoepfe .btn { flex: 1; justify-content: center; }
 }
 
-/* ══ Ablauf: Schrittleiste ═════════════════════════════════════════════ */
-html body.pp .schritte { display: flex; align-items: stretch; gap: 4px; margin: 0 0 14px; overflow-x: auto; }
-html body.pp .projekt-info .schritte { width: 100%; margin: 0 0 8px; }
-html body.pp .schritt { flex: 1 1 0; min-width: 150px; display: flex; align-items: center; gap: 10px; text-align: left; font: inherit; cursor: pointer;
-  background: var(--pa2); border: 1px solid var(--line); border-radius: var(--r-sm); padding: 8px 12px; color: var(--ink); }
-html body.pp .schritt:disabled { cursor: default; }
-html body.pp .schritt:not(:disabled):hover { border-color: var(--brand); }
-html body.pp .schritt.aktuell { border-color: var(--brand); box-shadow: 0 0 0 2px var(--brand-soft); }
 html body.pp .s-nr { width: 28px; height: 28px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; flex: 0 0 auto;
   font-weight: 700; font-size: .85rem; background: var(--pa3); color: var(--ink2); border: 1px solid var(--line2); }
 html body.pp .s-nr .ico { width: 15px; height: 15px; }
 html body.pp .s-fertig .s-nr { background: var(--brand); border-color: var(--brand); color: var(--brand-ink); }
 html body.pp .s-arbeit .s-nr { background: color-mix(in srgb, var(--c-amber) 20%, transparent); border-color: var(--c-amber); color: var(--ink); }
 html body.pp .s-gesperrt { opacity: .6; }
-html body.pp .s-text { display: flex; flex-direction: column; min-width: 0; }
-html body.pp .s-text b { font-size: .86rem; font-weight: 600; white-space: nowrap; }
-html body.pp .s-text small { font-size: .74rem; color: var(--mute); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-html body.pp .s-pfeil { display: inline-flex; align-items: center; color: var(--mute); }
 html body.pp .projekt-info { flex-wrap: wrap; }
-html body.pp .st-chip.st-wartet { opacity: .7; }
-html body.pp .st-chip.st-wartet::before { background: transparent; border: 1.5px solid var(--mute); width: 5px; height: 5px; }
-html body.pp .pa-wartet { opacity: .6; }
-html body.pp .pa-wartet em { font-style: normal; color: var(--c-amber); }
-html body.pp .pa-projekt:disabled { cursor: not-allowed; }
-html body.pp .schritt-wartet { text-align: center; }
-html body.pp .schritt-wartet > .ico { width: 34px; height: 34px; color: var(--mute); }
-html body.pp .schritt-knoepfe { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin-top: 12px; }
-html body.pp .ppk-fertig { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; background: var(--brand-soft); border: 1px solid var(--brand-line);
-  border-radius: var(--r-sm); padding: 10px 12px; margin: 0 0 12px; font-size: .88rem; }
-html body.pp .ppk-fertig > .ico { color: var(--brand-text); }
-html body.pp .ppk-fertig span { flex: 1; }
-@media (max-width: 600px) {
-  html body.pp .schritt { min-width: 128px; padding: 6px 8px; gap: 6px; }
-  html body.pp .s-pfeil { display: none; }
-}
 
 /* ══ Pflichtfotos ══════════════════════════════════════════════════════ */
 html body.pp .foto-viewer { z-index: 9500; }
@@ -1632,56 +1540,6 @@ html body.pp .bs-erledigt[open] summary::before { transform: rotate(45deg); }
 html body.pp .modal-card > .modal-head { background: var(--pa2) !important; z-index: 2; }
 html body.pp .nv-zuweisen input, html body.pp .bs-suche, html body.pp .nv-suche { text-align: left !important; }
 html body.pp .nv-profi .rechte-box summary small { margin: 0 4px; }
-
-/* ── PPK: Fortschritt und erledigte Abschnitte ──────────────────────────── */
-html body.pp .ppk-fortschritt { display: flex; align-items: center; gap: 10px 16px; flex-wrap: wrap; margin: 0 0 14px; padding: 12px 14px;
-  border: 1px solid var(--line); border-radius: var(--r); background: var(--pa2); }
-html body.pp .ppk-fs-text { font-size: .9rem; color: var(--ink2); }
-html body.pp .ppk-fs-text b { color: var(--ink); }
-html body.pp .ppk-fs-balken { flex: 1 1 160px; height: 8px; border-radius: 4px; background: var(--pa3); overflow: hidden; min-width: 120px; }
-html body.pp .ppk-fs-balken span { display: block; height: 100%; background: var(--brand); border-radius: 4px; }
-html body.pp .ppk-fs-filter { display: inline-flex; align-items: center; gap: 8px; font-size: .85rem; color: var(--ink2); cursor: pointer; min-height: 36px; }
-html body.pp .ab-kapitel.ppk-ok > summary { color: var(--mute); }
-html body.pp .ab-kapitel.ppk-ok > summary .ab-nr { background: var(--brand) !important; border-color: var(--brand) !important; color: var(--brand-ink) !important; }
-html body.pp .ab-kapitel.ppk-ok > summary .ab-nr .ico { width: 14px; height: 14px; }
-html body.pp .ab-kapitel.ppk-ok, html body.pp .ab-kapitel.ppk-aus { opacity: .72; }
-html body.pp .ab-kapitel.ppk-ok[open], html body.pp .ab-kapitel.ppk-aus[open] { opacity: 1; }
-html body.pp .ppk-ok-leiste { display: flex; align-items: center; justify-content: flex-end; gap: 10px; flex-wrap: wrap; padding-top: 12px; margin-top: 4px; border-top: 1px solid var(--line); }
-html body.pp .ppk-ok-leiste > span { display: inline-flex; align-items: center; gap: 6px; color: var(--brand-text); font-size: .85rem; font-weight: 600; }
-html body.pp .ppk-ok-knopf { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; }
-html body.pp #ppk-inhalt.nur-offen .ab-kapitel.ppk-ok, html body.pp #ppk-inhalt.nur-offen .ab-kapitel.ppk-aus,
-html body.pp #ppk-inhalt.nur-offen .ppk-teil.ppk-teil-fertig { display: none; }
-@media (max-width: 600px) { html body.pp .ppk-ok-knopf { width: 100%; justify-content: center; } }
-
-/* ── Anlagenbuch: Uebernahme aus dem PPK ───────────────────────────────── */
-html body.pp .ab-ppk-leiste { display: flex; align-items: center; justify-content: space-between; gap: 8px 12px; flex-wrap: wrap; margin: 0 0 12px;
-  padding: 10px 12px; border: 1px solid var(--brand-line); border-radius: var(--r-sm); background: var(--brand-soft); font-size: .85rem; }
-html body.pp .ab-ppk-leiste > span { display: inline-flex; align-items: center; gap: 6px; color: var(--ink2); }
-html body.pp .ab-ppk-leiste .btn { display: inline-flex; align-items: center; gap: 6px; }
-html body.pp .ab-ppk-dialog { max-width: 560px; width: calc(100vw - 24px); max-height: calc(100vh - 32px); display: flex; flex-direction: column; }
-html body.pp .ab-ppk-liste { overflow: auto; border: 1px solid var(--line); border-radius: var(--r-sm); margin: 4px 0 8px; }
-html body.pp .ab-ppk-zeile { display: flex; align-items: flex-start; gap: 10px; padding: 10px 12px; cursor: pointer; }
-html body.pp .ab-ppk-zeile + .ab-ppk-zeile { border-top: 1px solid var(--line); }
-html body.pp .ab-ppk-zeile input { margin-top: 3px; width: 18px; height: 18px; flex: 0 0 auto; }
-html body.pp .ab-ppk-zeile span { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
-html body.pp .ab-ppk-zeile small { color: var(--mute); font-size: .8rem; overflow-wrap: anywhere; }
-html body.pp .ab-ppk-zeile small.neu { color: var(--brand-text); font-weight: 600; }
-
-/* Anlagenbuch: Unterschrift der rechtlichen Bestaetigung */
-html body.pp .ab-sig { margin-top: 8px; }
-html body.pp .ab-sig-name { max-width: 600px; margin: 8px 0 0; }
-html body.pp .ab-sig .ppk-sig-knoepfe .ab-klein { display: inline-flex; align-items: center; gap: 6px; }
-
-/* Unterschriftsfeld deutlich erkennbar */
-html body.pp .ab-sig-flaeche { position: relative; max-width: 600px; }
-html body.pp .ab-sig-flaeche canvas { border: 2px dashed var(--brand) !important; }
-html body.pp .ab-sig-platzhalter { position: absolute; inset: 6px 0 0 0; display: flex; align-items: center; justify-content: center; gap: 8px;
-  color: #71717a; font-size: 1rem; font-weight: 600; pointer-events: none; }
-html body.pp .ab-sig-platzhalter .ico { width: 18px; height: 18px; }
-html body.pp .ab-sig-flaeche.hat-sig .ab-sig-platzhalter { display: none; }
-html body.pp .ab-sig-offen { display: flex; align-items: center; justify-content: space-between; gap: 8px 12px; flex-wrap: wrap; margin: 0 0 12px;
-  padding: 10px 12px; border: 1px solid var(--warn); border-radius: var(--r-sm); background: var(--warn-soft); font-size: .88rem; color: var(--ink); }
-html body.pp .ab-sig-offen > span { display: inline-flex; align-items: center; gap: 6px; }
 
 /* Hinweis: neue App-Version */
 html body.pp .neue-version { position: fixed; left: 50%; bottom: 16px; transform: translateX(-50%); z-index: 9000; display: flex; align-items: center; gap: 12px;

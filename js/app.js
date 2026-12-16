@@ -27,6 +27,23 @@ const g = id => document.getElementById(id);
 const ICON = (() => {
   const svg = d => `<svg class="ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
   return {
+    moon: svg('<path d="M20.9 13.35A9 9 0 0 1 10.65 3.1a9 9 0 1 0 10.25 10.25Z"/>'),
+    mail: svg('<rect x="2.5" y="4.5" width="19" height="15" rx="3"/><path d="m3 6 9 7 9-7"/>'),
+    eye: svg('<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/>'),
+    eyeOff: svg('<path d="m3 3 18 18M10 5.2A10 10 0 0 1 12 5c6.5 0 10 7 10 7a19 19 0 0 1-3 4M6 6.7a17 17 0 0 0-4 5.3s3.5 7 10 7c1.5 0 3-.4 4.2-1M10 10a3 3 0 0 0 4 4"/>'),
+    overview: svg('<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>'),
+    matrix: svg('<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M3 14.5h18M9 9v11m6-11v11"/>'),
+    folder: svg('<path d="M3 7V5a2 2 0 0 1 2-2h5l2 3h7a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2ZM3 10h18"/>'),
+    box: svg('<path d="m12 2 9 5v10l-9 5-9-5V7ZM3 7l9 5 9-5M12 12v10M7.5 4.5l9 5"/>'),
+    plus: svg('<path d="M5 12h14M12 5v14"/>'),
+    bolt: svg('<path d="m13 2-10 12h8l-1 8 11-13h-9z"/>'),
+    checkCircle: svg('<circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/>'),
+    search: svg('<circle cx="10.5" cy="10.5" r="6.8"/><path d="m16 16 5 5"/>'),
+    clock: svg('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'),
+    upload: svg('<path d="M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4M7 9l5-5 5 5m-5-5v11"/>'),
+    activity: svg('<path d="M2 12h5l3-9 4 18 3-9h5"/>'),
+    calculator: svg('<rect x="5" y="2" width="14" height="20" rx="2"/><path d="M9 6h6M9 11h.01M12 11h.01M15 11h.01M9 14h.01M12 14h.01M15 14v3M9 17h3"/>'),
+    book: svg('<path d="M12 6C9 4 5 4 2 4v14c3 0 7 0 10 2 3-2 7-2 10-2V4c-3 0-7 0-10 2Zm0 0v14"/>'),
     gear:    svg('<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>'),
     pencil:  svg('<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/>'),
     tag:     svg('<path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L2 12V2h10l8.6 8.6a2 2 0 0 1 0 2.8z"/><circle cx="7" cy="7" r="1.5"/>'),
@@ -47,6 +64,9 @@ const ICON = (() => {
     sun:     svg('<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>')
   };
 })();
+document.querySelectorAll('[data-icon]').forEach(el => {
+  el.innerHTML = ICON[el.dataset.icon];
+});
 
 // ══════════════════════════════════════════════════════════════════════════
 //   BENUTZERRECHTE
@@ -54,14 +74,13 @@ const ICON = (() => {
 //   gibt die Voreinstellung vor – genau so, wie die App sich bisher verhielt.
 //   Der Admin kann pro Person einzelne Rechte ein- oder ausschalten
 //   (gespeichert in profiles.rechte, nur Abweichungen vom Standard).
-//   Admin hat immer alle Rechte. Anlagenbuch und Katalog prueft zusaetzlich
+//   Admin hat immer alle Rechte. Das Katalogrecht prueft zusaetzlich
 //   die Datenbank (pv_hat_recht).
 // ══════════════════════════════════════════════════════════════════════════
 const RECHTE = [
   { k: 'reiter_uebersicht', g: 'Reiter',            l: 'Reiter Übersicht',                                  std: ['admin', 'planner', 'site'] },
   { k: 'reiter_matrix',     g: 'Reiter',            l: 'Reiter Matrix (DC-Messungen ansehen)',              std: ['admin', 'planner', 'site', 'elektriker'] },
   { k: 'reiter_projekte',   g: 'Reiter',            l: 'Reiter Projekte',                                   std: ['admin', 'planner', 'site'] },
-  { k: 'ppk',               g: 'Reiter',            l: 'Reiter PPK – AC-Prüfprotokoll (Förderung)',         std: ['admin', 'planner', 'elektriker'] },
   { k: 'projekt_anlegen',   g: 'Projekte',          l: 'Projekte anlegen und PVSOL-Import',                 std: ['admin', 'planner'] },
   { k: 'projekt_verwalten', g: 'Projekte',          l: 'Projekte umbenennen, Gruppe/Bereich, Personen zuweisen', std: ['admin', 'planner'] },
   { k: 'projekt_loeschen',  g: 'Projekte',          l: 'Projekte löschen',                                  std: ['admin', 'planner'] },
@@ -78,25 +97,25 @@ const RECHTE = [
   { k: 'querschnitt',       g: 'Export & Werkzeuge', l: 'Querschnittberechnung (Menü)',                      std: ['admin', 'planner', 'elektriker'] },
   { k: 'vorlagen',          g: 'Export & Werkzeuge', l: 'Projekt-Vorlagen',                                  std: ['admin', 'planner'] },
   { k: 'einteilung',        g: 'Export & Werkzeuge', l: 'Wochenübersicht der Busse (Bild/PDF für die Gruppe)', std: ['admin'] },
-  { k: 'anlagenbuch',       g: 'Anlagenbuch',       l: 'Reiter Anlagenbuch sehen und erstellen',            std: ['admin', 'buero'] },
-  { k: 'katalog',           g: 'Anlagenbuch',       l: 'Reiter Komponenten: Katalog und Firmendaten pflegen', std: ['admin'] }
+  { k: 'katalog',           g: 'Verwaltung',       l: 'Reiter Komponenten: Katalog und Firmendaten pflegen', std: ['admin'] }
 ];
 const ROLLEN = { admin: 'Admin', planner: 'Planer', site: 'Bauleitung', elektriker: 'Elektriker', buero: 'Büro' };
 
 // Welcher Reiter braucht welches Recht? Gesperrte Reiter leiten auf den
 // ersten erlaubten weiter (z. B. Elektriker landen direkt in der Matrix).
-const TAB_RECHT = { home: 'reiter_uebersicht', matrix: 'reiter_matrix', projects: 'reiter_projekte', ppk: 'ppk',
-  anlagenbuch: 'anlagenbuch', komponenten: 'katalog', querschnitt: 'querschnitt' };
-const TAB_REIHE = ['home', 'matrix', 'projects', 'ppk', 'anlagenbuch', 'komponenten', 'querschnitt', 'anleitung'];
-function tabErlaubt(t){ const r = TAB_RECHT[t]; return !r || darf(r); }
+const TAB_RECHT = { home: 'reiter_uebersicht', matrix: 'reiter_matrix', projects: 'reiter_projekte',
+  komponenten: 'katalog', querschnitt: 'querschnitt' };
+const TAB_REIHE = ['home', 'matrix', 'projects', 'komponenten', 'querschnitt', 'anleitung'];
+function tabErlaubt(t){
+  if(t === 'baustelle' || t === 'anleitung') return true;
+  return TAB_REIHE.includes(t) && darf(TAB_RECHT[t]);
+}
 let currentUserRechte = {};
 
 // Funktionen, die der Admin zentral freigibt. "In Arbeit" = nur Admins sehen
 // sie, fuer alle anderen gibt es sie nicht – egal welche Rechte sie haben.
 const FUNKTIONEN = [
-  { k: 'anlagenbuch', l: 'Anlagendokumentation (Anlagenbuch)', std: 'admin' },
   { k: 'katalog',     l: 'Komponenten (Katalog und Firmendaten)', std: 'admin' },
-  { k: 'ppk',         l: 'AC-Prüfprotokoll (PPK)', std: 'frei' }
 ];
 const FUNKTIONEN_CACHE = 'pv_funktionen_v1';
 let funktionStatus = (() => { try { return JSON.parse(localStorage.getItem(FUNKTIONEN_CACHE)) || {}; } catch(_){ return {}; } })();
@@ -119,7 +138,7 @@ function funktionenBoxZeichnen(){
   if(currentUserRole !== 'admin'){ box.innerHTML = ''; return; }
   box.innerHTML = `<div class="fk-titel">Funktionen freigeben</div>
     <p class="fk-info">„In Arbeit“ sehen nur Admins – für alle anderen ist die Funktion nicht vorhanden, egal welche Rechte sie haben.</p>
-    ${FUNKTIONEN.map(f => { const frei = funktionFrei(f.k); return `<div class="fk-zeile"><span>${esc(f.l)}</span><div class="ppk-seg">
+    ${FUNKTIONEN.map(f => { const frei = funktionFrei(f.k); return `<div class="fk-zeile"><span>${esc(f.l)}</span><div class="segment-wahl">
       <button type="button" class="${frei ? 'an' : ''}" onclick="funktionSetzen('${f.k}', 'frei')">Freigegeben</button>
       <button type="button" class="${frei ? '' : 'an'}" onclick="funktionSetzen('${f.k}', 'admin')">In Arbeit</button></div></div>`; }).join('')}`;
 }
@@ -234,14 +253,13 @@ function setTheme(mode, silent = false){
 
   let meta = document.querySelector('meta[name="theme-color"]:not([media])');
   if(!meta){ meta = document.createElement('meta'); meta.name = 'theme-color'; document.head.appendChild(meta); }
-  meta.setAttribute('content', isSun ? '#eef1ef' : '#060807');
+  meta.setAttribute('content', isSun ? '#eef4f5' : '#081820');
 
   const sunBtn = g('theme-btn-sun'), darkBtn = g('theme-btn-dark');
   if(sunBtn) sunBtn.classList.toggle('active', isSun);
   if(darkBtn) darkBtn.classList.toggle('active', !isSun);
 
-  const label = document.querySelector('#btn-sun .label');
-  if(label) label.textContent = isSun ? 'Dunkelmodus' : 'Hell-Modus';
+  document.querySelector('.auth-theme').setAttribute('aria-pressed', String(!isSun));
 
   try { localStorage.setItem('pv_theme', isSun ? 'sun' : 'dark'); } catch(_){}
   if(!silent) toast(isSun ? 'Heller Modus' : 'Dunkler Modus');
@@ -297,7 +315,7 @@ async function messgeraetAuswaehlen(){
   const proj = getCurrentProject();
   if(!proj) return toast('Bitte zuerst ein Projekt öffnen');
   if(!darf('messwerte')) return toast('Keine Berechtigung');
-  if(!abFirma && (darf('ppk') || darf('anlagenbuch') || darf('katalog'))){ try { await abFirmaLaden(); } catch(_){} }
+  if(!abFirma && (darf('messwerte') || darf('export') || darf('katalog'))){ try { await abFirmaLaden(); } catch(_){} }
   const mgListe = messgeraeteListe();
   const mgAkt = (proj.messung && proj.messung.geraet) || {};
 
@@ -368,21 +386,19 @@ function switchMainTab(tab){
   // Monteure sehen den Reiter nicht und landen sonst auf der Uebersicht.
   if(!tabErlaubt(tab)) tab = TAB_REIHE.find(tabErlaubt) || 'anleitung';
   document.querySelectorAll('.main-tab').forEach(t => t.classList.remove('active'));
-  document.querySelectorAll('.matrix-view, .projects-view, .home-view, .anleitung-view, .querschnitt-view, .anlagenbuch-view, .komponenten-view, .ppk-view, .baustelle-view').forEach(v => v.classList.remove('active'));
+  document.querySelectorAll('.matrix-view, .projects-view, .home-view, .anleitung-view, .querschnitt-view, .komponenten-view, .baustelle-view').forEach(v => v.classList.remove('active'));
   const tabEl = g(`tab-${tab}`);
   if(tabEl) tabEl.classList.add('active');
   // Am Handy ist die Reiterleiste wischbar: aktiven Reiter ins Bild holen
   if(tabEl && tabEl.scrollIntoView) tabEl.scrollIntoView({ block: 'nearest', inline: 'nearest' });
   const viewEl = g(`${tab}-view`);
   if(viewEl) viewEl.classList.add('active');
-  document.body.classList.remove('tab-home','tab-matrix','tab-projects','tab-anleitung','tab-querschnitt','tab-anlagenbuch','tab-komponenten','tab-ppk','tab-baustelle');
+  document.body.classList.remove('tab-home','tab-matrix','tab-projects','tab-anleitung','tab-querschnitt','tab-komponenten','tab-baustelle');
   document.body.classList.add('tab-' + tab);
   if(tab === 'projects') renderProjectGrid();
   if(tab === 'home') renderHomeView();
   if(tab === 'querschnitt') qsInit();
-  if(tab === 'anlagenbuch') anlagenbuchRendern();
   if(tab === 'komponenten') komponentenRendern();
-  if(tab === 'ppk') ppkRendern();
   if(tab === 'baustelle') baustelleZeichnen();
   bsLeisteZeigen();
   const context = g('scroll-context');
@@ -665,7 +681,7 @@ function renderProjectGrid(){
         <div class="project-card-header">
           <div class="project-card-title">${lockedIcon}${isActive ? ICON.check + ' ' : ''}${esc(proj.name)}</div>
           <div style="display:flex; align-items:center; gap:6px; flex-shrink:0;">
-            <div class="sync-status ${cloudProjectIds.has(id) ? 'synced' : 'pending'}" title="${cloudProjectIds.has(id) ? 'In der Cloud gespeichert' : 'Nur auf diesem Gerät – wird nach Anmeldung übertragen'}">${cloudProjectIds.has(id) ? '' : ''}</div>
+            <div class="sync-status ${cloudProjectIds.has(id) ? 'synced' : 'pending'}" title="${cloudProjectIds.has(id) ? 'In der Cloud gespeichert' : 'Nur auf diesem Gerät – wird nach Anmeldung übertragen'}">${cloudProjectIds.has(id) ? ICON.checkCircle : ICON.clock}</div>
             ${canManage ? `
             <div class="pc-menu-wrap">
               <button class="pc-menu-btn" title="Projekt-Aktionen" aria-label="Projekt-Aktionen" aria-haspopup="true" onclick="toggleProjectMenu('${id}', event)">${ICON.more}</button>
@@ -688,7 +704,7 @@ function renderProjectGrid(){
           ${proj.group ? `<span style="color:var(--accent); font-weight:700;">${esc(proj.group)}</span> &middot; ` : ''}${wrCount} Wechselrichter &middot; ${wp} Wp${proj.locked ? ' &middot; <span style="color:#ef4444;font-weight:700;">gesperrt</span>' : ''}
         </div>
         ${stammKarteHtml(proj)}
-        ${projektStatusHtml(proj, prog)}
+        ${projektStatusHtml(proj)}
         <div class="pc-prog">
           <div class="pc-prog-track" role="progressbar" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100" aria-label="Messfortschritt">
             <div class="pc-prog-fill ${prog.crit ? 'crit' : ''}" style="width:${pct}%;"></div>
@@ -727,7 +743,8 @@ function buildProjectConfig(proj, fallbackEmail){
     : { locked: false };
   if(proj.group) cfg._group = proj.group;
   if(proj.beschreibung) cfg._beschreibung = proj.beschreibung;
-  if(proj.anlagenbuch) cfg._anlagenbuch = proj.anlagenbuch;
+  // Historische Projektdaten beim Speichern unverändert durchreichen.
+  if(proj.anlagenbuch != null) cfg._anlagenbuch = proj.anlagenbuch;
   if(proj.modul_komp) cfg._modul = proj.modul_komp;
   if(proj.archiviert) cfg._archiviert = proj.archiviert;
   if(proj.papierkorb) cfg._papierkorb = proj.papierkorb;
@@ -747,7 +764,7 @@ function buildProjectConfig(proj, fallbackEmail){
 // Fuer das gerade geoeffnete Projekt wird der Live-Zustand genommen,
 // damit die Karte nicht hinterherhinkt.
 function getProjectProgress(proj){
-  const out = { done: 0, total: 0, crit: 0 };
+  const out = { done: 0, total: 0, crit: 0, modules: 0 };
   if(!proj) return out;
   const state = (proj.id === CURRENT_PROJECT_ID && APP_STATE && Object.keys(APP_STATE).length)
     ? APP_STATE : proj.measurements;
@@ -757,11 +774,10 @@ function getProjectProgress(proj){
     const it = state[sid];
     if(!it || it.stat !== 'JA') return;
     out.total++;
-    const u = toNum(it.uoc), i = toNum(it.isc), r = toNum(it.riso);
-    if(u !== null && u > 0 && i !== null && i > 0 && r !== null && r > 0){
-      out.done++;
-      if(r < LIMIT_RISO_MIN) out.crit++;
-    }
+    out.modules += Math.max(0, Number(it.mod) || 0);
+    const status = messStatus(it);
+    if(status === 'COMPLETE') out.done++;
+    if(status === 'ERROR' || stringBewerten(it).level === 'crit') out.crit++;
   });
   return out;
 }
@@ -837,11 +853,11 @@ function zeigeBereichsWahl(){
   const erlaubt = erlaubteBereiche();
   const name = anzeigeName();
   const sub = g('bg-sub');
-  if(sub) sub.textContent = erlaubt.length ? `${name ? 'Hallo ' + name + ' – ' : ''}in welchem Bereich arbeitest du?` : '';
+  if(sub) sub.textContent = erlaubt.length ? `${name ? 'Hallo ' + name + '! ' : ''}In welchem Bereich arbeitest du?` : '';
   const karten = g('bg-karten');
   if(karten){
     if(!erlaubt.length){
-      karten.innerHTML = '<div class="bg-leer">Dir ist noch kein Bereich freigeschaltet.<br>Bitte melde dich beim Admin.</div>' + arbeitsbereichKartenHtml();
+      karten.innerHTML = '<div class="bg-leer">Dir ist noch kein Bereich freigeschaltet.<br>Bitte melde dich beim Admin.</div>';
     } else {
       const anzahl = b => Object.keys(PROJECTS).filter(id => projektBereich(PROJECTS[id]) === b).length;
       karten.innerHTML = erlaubt.map(b => {
@@ -850,9 +866,9 @@ function zeigeBereichsWahl(){
           <span class="bg-icon" aria-hidden="true">${x.icon}</span>
           <span class="bg-name">${x.name}</span>
           <span class="bg-info">${x.info}</span>
-          <span class="bg-zahl">${n === 1 ? '1 Projekt' : n + ' Projekte'}</span>
+          <span class="bg-zahl">${n === 1 ? '1 Projekt' : n + ' Projekte'} ${ICON.arrowR}</span>
         </button>`;
-      }).join('') + arbeitsbereichKartenHtml();
+      }).join('');
     }
   }
   const nutzer = g('bg-nutzer');
@@ -875,7 +891,6 @@ async function waehleBereich(b){
     } catch(e){}
   }
   CURRENT_BEREICH = b;
-  delete document.body.dataset.arbeit;
   CURRENT_PROJECT_ID = null;
   APP_STATE = {};
   currentProjectGroupFilter = '__all__';
@@ -893,13 +908,10 @@ async function waehleBereich(b){
 function aktualisiereBereichsAnzeige(){
   const chip = g('bereich-chip');
   if(chip){
-    chip.hidden = !CURRENT_BEREICH && !document.body.dataset.arbeit;
+    chip.hidden = !CURRENT_BEREICH;
     if(CURRENT_BEREICH){
       g('bereich-chip-icon').innerHTML = BEREICHE[CURRENT_BEREICH].icon;
       g('bereich-chip-name').textContent = BEREICHE[CURRENT_BEREICH].name;
-    } else if(document.body.dataset.arbeit){
-      g('bereich-chip-icon').innerHTML = '';
-      g('bereich-chip-name').textContent = 'Alle Bereiche';
     }
   }
   document.body.dataset.bereich = CURRENT_BEREICH || '';
@@ -910,17 +922,28 @@ function renderHomeProjektwahl(ids){
   const box = g('home-projektwahl');
   const btn = g('home-active-open-btn');
   const offen = !!getCurrentProject();
-  if(btn) btn.style.display = offen ? '' : 'none';
+  if(btn) btn.hidden = !offen;
   if(!box) return;
   if(offen || !ids.length){ box.hidden = true; box.innerHTML = ''; return; }
   const zeit = p => Date.parse(p.updated_at || 0) || 0;
-  const liste = ids.map(id => PROJECTS[id]).sort((a, b) => zeit(b) - zeit(a)).slice(0, 6);
+  const liste = ids.map(id => PROJECTS[id]).sort((a, b) => zeit(b) - zeit(a));
+  const alle = darf('reiter_projekte');
   box.innerHTML = `
-    <div class="hpw-kopf"><span class="hpw-titel">Projekt öffnen</span>${ids.length > liste.length ? `<button type="button" class="hpw-alle" onclick="switchMainTab('projects')">Alle ${ids.length} Projekte ${ICON.arrowR}</button>` : ''}</div>
-    <div class="hpw-liste">${liste.map(p => {
+    <div class="hpw-kopf"><h2 class="hpw-titel">Zuletzt bearbeitet</h2>
+      ${alle ? `<button type="button" class="hpw-alle" onclick="switchMainTab('projects')">Alle Projekte ${ICON.arrowR}</button>` : ''}
+    </div>
+    <div class="hpw-liste">${liste.slice(0, alle ? 6 : liste.length).map(p => {
       const prog = getProjectProgress(p);
-      const meta = [p.group, prog.total ? `${prog.done} von ${prog.total} gemessen` : null, p.locked ? 'gesperrt' : null].filter(Boolean).join(' · ');
-      return `<button type="button" class="hpw-karte" onclick="selectSbProject('${esc(p.id).replace(/'/g, "\\&#39;")}')"><span class="hpw-name">${esc(p.name || 'Unbenannt')}</span><span class="hpw-meta">${esc(meta || 'Noch keine Messwerte')}</span></button>`;
+      const ort = p.stamm && p.stamm.ort;
+      const meta = [p.group, ort].filter(Boolean).join(' · ');
+      const percent = prog.total ? Math.round(100 * prog.done / prog.total) : 0;
+      return `<button type="button" class="hpw-karte" data-project="${esc(p.id)}" onclick="selectSbProject(this.dataset.project)">
+        <span class="hpw-icon">${BEREICHE[projektBereich(p)].icon}</span>
+        <span class="hpw-ident"><span class="hpw-name">${p.locked ? ICON.lock : ''}${esc(p.name || 'Unbenannt')}</span>
+          ${meta ? `<span class="hpw-meta">${esc(meta)}</span>` : ''}</span>
+        <span class="hpw-stand">${prog.total ? `${prog.done} / ${prog.total} Strings` : 'Keine Strings'}
+          <span class="hpw-track"><span style="width:${percent}%"></span></span></span>
+        ${ICON.chevR}</button>`;
     }).join('')}</div>`;
   box.hidden = false;
 }
@@ -1469,6 +1492,9 @@ async function selectSbProject(id){
 
 function renderHomeView(){
   const empty = g('home-empty');
+  empty.querySelector('p').textContent = darf('projekt_anlegen')
+    ? 'Lege ein neues Projekt an oder importiere einen Stringplan aus PV*SOL.'
+    : 'In diesem Bereich sind dir noch keine Projekte zugewiesen.';
   const active = g('home-active');
   const activeName = g('home-active-name');
   const activeMeta = g('home-active-meta');
@@ -1483,63 +1509,48 @@ function renderHomeView(){
     subtitle.textContent = CURRENT_BEREICH ? `Bereich ${BEREICHE[CURRENT_BEREICH].name} · ${datum}` : datum;
   }
 
-  const ids = bereichProjektIds();
-  const hasProjects = ids.length > 0;
-  if(empty) empty.style.display = hasProjects ? 'none' : 'block';
-  if(active) active.style.display = hasProjects ? 'block' : 'none';
+  const ids = bereichProjektIds().filter(id => !PROJECTS[id].archiviert);
+  const current = getCurrentProject();
+  empty.style.display = ids.length || current ? 'none' : 'block';
+  active.style.display = current ? 'block' : 'none';
+  g('home-projektwahl').parentElement.hidden = !current && !ids.length;
+  document.querySelector('.home-stats').hidden = !ids.length;
 
-  // Live-Kennzahlen für das Dashboard berechnen (aus dem aktuell geladenen Projekt)
-  let done = 0, open = 0, kwp = 0;
-  const wp = getCurrentWp();
-  Object.keys(APP_STATE).forEach(id => {
-    const st = getStringStatus(id);
-    if(st === 'COMPLETE'){ done++; const it = APP_STATE[id]; if(it && it.mod>0) kwp += (it.mod*wp)/1000; }
-    else if(st === 'INCOMPLETE'){ open++; const it = APP_STATE[id]; if(it && it.mod>0) kwp += (it.mod*wp)/1000; }
-  });
-  const setTxt = (elId, val) => { const el = g(elId); if(el) el.textContent = val; };
-  setTxt('home-stat-projects', ids.length);
-  const kwpEl = g('home-stat-kwp');
-  if(kwpEl) kwpEl.innerHTML = `${kwp.toFixed(1)}<span class="home-stat-unit">kWp</span>`;
-  setTxt('home-stat-done', done);
-  setTxt('home-stat-open', open);
-
-  // Hero-Status-Badge
-  const badge = g('home-hero-badge');
-  const badgeText = g('home-hero-badge-text');
-  if(badge && badgeText){
-    if(!hasProjects){ badge.dataset.state='idle'; badgeText.textContent='Kein Projekt'; }
-    else if(open === 0 && done > 0){ badge.dataset.state='done'; badgeText.textContent='Alles gemessen'; }
-    else if(open > 0){ badge.dataset.state='progress'; badgeText.textContent=`${open} offen`; }
-    else { badge.dataset.state='ready'; badgeText.textContent='Bereit'; }
+  // Die Kennzahlen gelten für den gesamten Bereich, auch vor der Projektauswahl.
+  let gemessen = 0, offen = 0, leistung = 0;
+  for(const id of ids){
+    const p = PROJECTS[id];
+    const fortschritt = getProjectProgress(p);
+    gemessen += fortschritt.done;
+    offen += fortschritt.total - fortschritt.done;
+    leistung += fortschritt.modules * (p.model_wp || 465) / 1000;
   }
+  g('home-stat-projects').textContent = ids.length;
+  const kwp = leistung.toLocaleString('de-AT', { maximumFractionDigits: 1 });
+  g('home-stat-kwp').innerHTML = `${kwp}<span class="home-stat-unit">kWp</span>`;
+  g('home-stat-done').textContent = gemessen;
+  g('home-stat-open').textContent = offen;
 
-  if(hasProjects){
-    const current = getCurrentProject();
-    if(current){
-      if(activeName) activeName.textContent = current.name || '—';
-      if(activeMeta){
-        const wrCount = Object.keys(current.plan || {}).filter(k => !isNaN(parseInt(k))).length;
-        const meta = [];
-        if(current.group) meta.push(current.group);
-        meta.push(`${wrCount} WR`);
-        meta.push(`${current.model_wp || 465} Wp`);
-        if(current.locked) meta.push('gesperrt');
-        activeMeta.textContent = meta.join(' · ');
-      }
-      // Fortschrittsbalken im "Aktuell geöffnet"-Kärtchen
-      const total = done + open;
-      const pct = total > 0 ? Math.round((done / total) * 100) : 0;
-      const fill = g('home-active-progress-fill');
-      const ptext = g('home-active-progress-text');
-      const pwrap = g('home-active-progress');
-      if(pwrap) pwrap.style.display = total > 0 ? 'block' : 'none';
-      if(fill) fill.style.width = pct + '%';
-      if(ptext) ptext.textContent = total > 0 ? `${done} von ${total} Strings fertig · ${pct}%` : '';
-    } else if(activeName){
-      activeName.textContent = 'Kein Projekt geöffnet';
-      if(activeMeta) activeMeta.textContent = 'Wähle unten ein Projekt oder lege ein neues an.';
-      const pwrap = g('home-active-progress'); if(pwrap) pwrap.style.display = 'none';
+  if(current){
+    const { total, done } = getProjectProgress(current);
+    if(activeName) activeName.textContent = current.name || '—';
+    if(activeMeta){
+      const wrCount = Object.keys(current.plan || {}).filter(k => !isNaN(parseInt(k))).length;
+      const meta = [];
+      if(current.group) meta.push(current.group);
+      meta.push(`${wrCount} WR`);
+      meta.push(`${current.model_wp || 465} Wp`);
+      if(current.locked) meta.push('gesperrt');
+      activeMeta.textContent = meta.join(' · ');
     }
+    // Fortschrittsbalken im "Aktuell geöffnet"-Kärtchen
+    const pct = total > 0 ? Math.round((done / total) * 100) : 0;
+    const fill = g('home-active-progress-fill');
+    const ptext = g('home-active-progress-text');
+    const pwrap = g('home-active-progress');
+    if(pwrap) pwrap.style.display = total > 0 ? 'block' : 'none';
+    if(fill) fill.style.width = pct + '%';
+    if(ptext) ptext.textContent = total > 0 ? `${done} von ${total} Strings fertig · ${pct}%` : '';
   }
   renderHomeProjektwahl(ids);
 }
@@ -2256,7 +2267,7 @@ function updateScrollContext(){
   const imBild = rows.filter(({ rect }) => rect.bottom <= window.innerHeight);
   const active = (amEnde && imBild.length ? imBild[imBild.length - 1] : null)
     || rows.find(({ rect }) => rect.bottom >= anchor) || rows[rows.length - 1];
-  if(!active){ context.hidden = true; return; }
+  if(!active || active.rect.top >= window.innerHeight || active.rect.bottom <= 0){ context.hidden = true; return; }
   const { wr, mppt, string, stringId } = active.row.dataset;
   label.textContent = `WR ${wr} · MPPT ${mppt} · String ${string} (${stringId})`;
   context.hidden = false;
@@ -2309,7 +2320,7 @@ function generateWrProgress(wrId, mppts, inputs){
     for(let s = 1; s <= inputs; s++){
       const status = getStringStatus(`${wrId}.${m}.${s}`);
       if(status === 'COMPLETE') complete++;
-      else if(status === 'INCOMPLETE') incomplete++;
+      else if(status === 'INCOMPLETE' || status === 'ERROR') incomplete++;
       else inactive++;
     }
   }
@@ -2334,26 +2345,7 @@ function generateMiniMap(wrId, mppts, inputs){ return generateWrProgress(wrId, m
 
 // String-Status: 'NEIN' = inaktiv, 'INCOMPLETE' = aktiv aber Messwerte fehlen,
 // 'COMPLETE' = aktiv + Mod > 0 + Uoc/Isc/Riso alle gefüllt, 'ERROR' = ungültige Werte
-function getStringStatus(id){
-  const it = APP_STATE[id];
-  if(!it) return 'NEIN';
-  if(it.stat !== 'JA') return 'NEIN';
-  if(!it.mod || it.mod <= 0) return 'INCOMPLETE';
-  
-  // Validierung der Messwerte
-  const uocValid = it.uoc && !isNaN(parseFloat(it.uoc.replace(',', '.'))) && parseFloat(it.uoc.replace(',', '.')) > 0;
-  const iscValid = it.isc && !isNaN(parseFloat(it.isc.replace(',', '.'))) && parseFloat(it.isc.replace(',', '.')) > 0;
-  const risoValid = it.riso && !isNaN(parseFloat(it.riso.replace(',', '.'))) && parseFloat(it.riso.replace(',', '.')) > 0;
-  
-  if(!uocValid || !iscValid || !risoValid) return 'INCOMPLETE';
-  
-  // Zusätzliche Validierung für ungültige Werte
-  if(uocValid && (parseFloat(it.uoc.replace(',', '.')) > 2000)) return 'ERROR';
-  if(iscValid && (parseFloat(it.isc.replace(',', '.')) > 100)) return 'ERROR';
-  if(risoValid && (parseFloat(it.riso.replace(',', '.')) > 10000)) return 'ERROR';
-  
-  return 'COMPLETE';
-}
+function getStringStatus(id){ return messStatus(APP_STATE[id]); }
 
 // Bewertet einen String der Matrix – die Regeln stehen in js/logik.js (stringBewerten)
 function evaluateString(id){ return stringBewerten(APP_STATE[id]); }
@@ -3623,7 +3615,7 @@ function updateKPIs(){
       totComplete++;
       totActive++;
       if(it.mod > 0) { totMods += it.mod; totPwr += (it.mod * wp) / 1000; }
-    } else if(status === 'INCOMPLETE') {
+    } else if(status === 'INCOMPLETE' || status === 'ERROR') {
       totIncomplete++;
       totActive++;
       if(it.mod > 0) { totMods += it.mod; totPwr += (it.mod * wp) / 1000; }
@@ -3645,6 +3637,8 @@ function updateKPIs(){
   if(ksOpen) ksOpen.textContent = totIncomplete;
   // Progress-Bar kWp vs Ziel (PVSOL-Plan, falls vorhanden)
   const proj = getCurrentProject();
+  const messstand = document.querySelector('.pi-messung span');
+  if(proj && messstand) messstand.textContent = 'DC-Messung · ' + dcStatus(proj, { done: totComplete, total: totActive }).info;
   const planPwr = (proj && proj.plan_pwr) ? proj.plan_pwr : 0;
   const pwrBar = g('d-pwr-bar');
   if(pwrBar){
@@ -3925,7 +3919,7 @@ async function debugCloudProjects(){
 // sichern, bevor CURRENT_PROJECT_ID sich ändert.
 async function flushPendingProjectEdits(){
   clearTimeout(cloudSyncTimeout);
-  if(CURRENT_PROJECT_ID && supabaseClient && currentUser && sollAutoSpeichern()){
+  if(CURRENT_PROJECT_ID && supabaseClient && currentUser && darfDcSchreiben()){
     try { await saveProjectToCloud(CURRENT_PROJECT_ID); } catch(e){}
   }
 }
@@ -3955,8 +3949,6 @@ async function selectProject(id){
   if(supabaseClient && currentUser) await fetchCloudDataManually();
   if(g('projects-view').classList.contains('active')) switchMainTab('matrix');
   renderProjectUI();
-  if(document.body.classList.contains('tab-anlagenbuch')) anlagenbuchRendern();
-  if(document.body.classList.contains('tab-ppk')) ppkRendern();
   toast('Projekt geladen');
 }
 
@@ -4292,6 +4284,37 @@ function doExcel(){
   toast('Prüfprotokoll exportiert');
 }
 
+// Gemeinsame Druckansicht für das Messblatt und das vollständige DC-Protokoll.
+function druckKopf(projekt, typ, datum){
+  const logo = document.querySelector('#auth-gate .brand-logo--light').src;
+  return `<header>
+    <img src="${esc(logo)}" alt="SOLPRO">
+    <div><strong>${esc(typ)}</strong><span>${esc(projekt.name)} · ${datum}</span></div>
+  </header>`;
+}
+
+function druckAnsicht(win, titel, inhalt, quer = false){
+  const css = new URL('css/druck.css?v=dc74', document.baseURI);
+  win.document.write(`<!doctype html>
+<html lang="de"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${esc(titel)}</title>
+<link rel="stylesheet" href="${esc(css.href)}">
+<style>@page { size: A4 ${quer ? 'landscape' : 'portrait'}; }</style>
+</head><body class="${quer ? 'quer' : 'hoch'}">
+  <nav><span>Im Druckdialog „Als PDF speichern“ wählen</span><button onclick="window.print()">Drucken / PDF</button></nav>
+  <main>${inhalt}</main>
+  <script>
+    window.addEventListener('load', async () => {
+      if(document.fonts) await document.fonts.ready;
+      window.print();
+    });
+  <\/script>
+</body></html>`);
+  win.document.close();
+}
+
 function printBlankMeasurementSheet(){
   if(!darf('export')) return toast('Keine Berechtigung für Exporte');
   const proj = getCurrentProject();
@@ -4300,9 +4323,10 @@ function printBlankMeasurementSheet(){
   const isLocked = isProtocolLocked();
   const lockedBy = proj.locked_by || 'Admin';
   const lockedAt = proj.locked_at ? new Date(proj.locked_at).toLocaleString('de-AT', { dateStyle: 'medium', timeStyle: 'short' }) : '—';
-  const lockStampHtml = isLocked ? 
-    `<div style="margin-top:24px;padding:14px 16px;border:3px solid #b91c1c;border-radius:8px;text-align:center;color:#b91c1c;font-weight:800;font-size:11pt;background:#fef2f2;">MESSPROTOKOLL GESPERRT &middot; Freigegeben durch <strong>${esc(lockedBy)}</strong> am <strong>${esc(lockedAt)}</strong></div>` : '';
-  
+  const lockStampHtml = isLocked
+    ? `<p class="sperre">Messprotokoll gesperrt · Freigegeben durch ${esc(lockedBy)} am ${esc(lockedAt)}</p>`
+    : '';
+
   const valOrLine = (val, width) => {
     const v = (val ?? '').toString().trim();
     return v ? `<strong>${esc(v)}</strong>` : `<div class="write-line" style="width:${width};"></div>`;
@@ -4325,7 +4349,6 @@ function printBlankMeasurementSheet(){
   }
   const wrKeys = Object.keys(proj.plan || {}).map(Number).filter(n => !isNaN(n)).sort((a,b)=>a-b);
 
-  // Erst alle Seiten mit Inhalt sammeln, damit wir "Seite X von Y" kennen bevor wir rendern.
   const pageEntries = [];
   wrKeys.forEach(wr => {
     let rowsHtml = '';
@@ -4334,7 +4357,7 @@ function printBlankMeasurementSheet(){
       const item = APP_STATE[id];
       if(item.stat !== 'JA') return;
       rowsHtml += `<tr>
-        <td style="font-weight:700; font-family:'JetBrains Mono', monospace; font-size:12pt; color:#16a34a;">${id}</td>
+        <td class="id">${esc(id)}</td>
         <td style="font-size:10pt;">${esc(item.gak || '')}</td>
         <td style="font-weight:700;">${esc(item.mod || '')}</td>
         <td>${valOrLine(item.uoc, '85%')}</td>
@@ -4346,18 +4369,28 @@ function printBlankMeasurementSheet(){
     if(rowsHtml !== '') pageEntries.push({ wr, rowsHtml });
   });
 
-  let pagesHtml = '';
-  pageEntries.forEach((entry, idx) => {
-    const { wr, rowsHtml } = entry;
-    const pageNumHtml = pageEntries.length > 1
-      ? `<div style="text-align:right;font-size:8pt;color:#a1a1aa;margin-top:4px;">Seite ${idx + 1} von ${pageEntries.length}</div>`
-      : '';
-    pagesHtml += `<div class="sheet"><div class="header"><div><div class="brand">SOLPRO</div><div class="title">DC-Strangmessung / Inbetriebnahme</div></div><div class="meta"><div class="meta-row"><span>Projekt:</span> <strong>${proj.name}</strong></div><div class="meta-row"><span>Datum:</span> <strong>${dateStr}</strong></div><div class="meta-row"><span>Wechselrichter:</span> <strong>WR ${wr}</strong></div><div class="meta-row"><span>Prüfer:</span> <strong>${prueferName}</strong></div></div></div><div class="env-zone"><div class="env-box"><div class="env-label">Eingesetztes Messgerät (Typ / S/N)</div><div class="env-wert">${esc(messungGeraetText(proj))}</div></div></div><table><thead><tr><th style="width:10%;">Klemme</th><th style="width:14%;">GAK</th><th style="width:7%;">Mods</th><th style="width:12%;">Uoc (V)</th><th style="width:12%;">Isc (A)</th><th style="width:13%;">Riso (MΩ)</th><th style="width:32%;">Bemerkung</th></tr></thead><tbody>${rowsHtml}</tbody></table>${lockStampHtml}<div class="footer">${pruferSigBoxHtml}${abnahmeSigBoxHtml}</div>${pageNumHtml}</div>`;
-  });
-  if(pagesHtml === '') { toast('Keine aktiven Strings!'); win.close(); return; }
-  
-  win.document.write(`<!DOCTYPE html><html><head><title>Messblatt ${proj.name}</title><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=JetBrains+Mono:wght@700&display=swap" rel="stylesheet"><style>@page { size: A4 landscape; margin: 12mm; } body { font-family: 'Inter', sans-serif; color: #18181b; background: #fff; margin:0; padding:0; -webkit-print-color-adjust: exact; print-color-adjust: exact; } .sheet { page-break-after: always; display: flex; flex-direction: column; min-height: calc(100vh - 24mm); } .header { display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 3px solid #18181b; padding-bottom: 12px; margin-bottom: 24px; } .brand { font-size: 20pt; font-weight: 900; color: #16a34a; letter-spacing: -0.05em; margin-bottom: 4px; text-transform: uppercase; } .title { font-size: 14pt; font-weight: 700; color: #3f3f46; text-transform: uppercase; } .meta { display: grid; grid-template-columns: 1fr 1fr; column-gap: 30px; row-gap: 6px; font-size: 10pt; color: #3f3f46; } .meta-row { display: flex; justify-content: space-between; gap: 10px; border-bottom: 1px dotted #e4e4e7; } .meta-row span { color: #71717a; } .env-zone { display: flex; gap: 20px; margin-bottom: 24px; } .env-box { flex: 1; border: 2px solid #e4e4e7; border-radius: 8px; position: relative; height: 50px; background: #fafafa; } .env-label { position: absolute; top: -8px; left: 12px; background: #fff; padding: 0 6px; font-size: 8pt; font-weight: 700; color: #a1a1aa; text-transform: uppercase; } .env-wert { padding: 16px 14px 0; font-size: 11pt; font-weight: 600; } table { width: 100%; border-collapse: collapse; margin-bottom: auto; } th { background: #f4f4f5; border: 1px solid #d4d4d8; padding: 10px 8px; font-size: 9pt; font-weight: 700; text-transform: uppercase; color: #52525b; } td { border: 1px solid #d4d4d8; padding: 12px 8px; text-align: center; font-size: 11pt; color: #18181b; } tr:nth-child(even) td { background-color: #fafafa; } .write-line { height: 20px; border-bottom: 2px solid #a1a1aa; width: 70%; margin: 0 auto; } .footer { display: flex; justify-content: space-between; margin-top: 40px; padding-top: 10px; } .sig-box { width: 260px; text-align: center; font-size: 9pt; color: #71717a; text-transform: uppercase;} .sig-line { border-bottom: 1px solid #18181b; height: 30px; margin-bottom: 6px; }</style></head><body onload="setTimeout(()=>{window.print();}, 500)" onafterprint="setTimeout(()=>{window.close();}, 100)">${pagesHtml}</body></html>`);
-  win.document.close();
+  if(!pageEntries.length){ toast('Keine aktiven Strings!'); win.close(); return; }
+  const pages = pageEntries.map(({ wr, rowsHtml }) => `
+    <section class="sheet">
+      <table>
+        <colgroup><col style="width:10%"><col style="width:14%"><col style="width:8%">
+          <col style="width:12%"><col style="width:12%"><col style="width:13%"><col></colgroup>
+        <thead>
+          <tr><td class="kopf" colspan="7">
+            ${druckKopf(proj, 'Messblatt · DC-Strangmessung', dateStr)}
+            <div class="blatt-daten">
+              <strong>WR ${wr} · ${esc(proj.plan[wr].name || 'Wechselrichter')}</strong>
+              <span>Messgerät &nbsp; ${esc(messungGeraetText(proj)) || '___________________'}</span>
+              <span>Prüfer &nbsp; ${prueferName}</span>
+            </div>
+          </td></tr>
+          <tr><th>Klemme</th><th>GAK</th><th>Module</th><th>Uoc (V)</th><th>Isc (A)</th><th>Riso (MΩ)</th><th>Bemerkung</th></tr>
+        </thead>
+        <tbody>${rowsHtml}</tbody>
+        <tfoot><tr><td colspan="7">${lockStampHtml}<div class="unterschriften">${pruferSigBoxHtml}${abnahmeSigBoxHtml}</div></td></tr></tfoot>
+      </table>
+    </section>`).join('');
+  druckAnsicht(win, `Messblatt ${proj.name}`, pages, true);
 }
 
 async function fetchProjectsFromCloud(){
@@ -4369,7 +4402,7 @@ async function fetchProjectsFromCloud(){
   // Cloud-Stand — z.B. wenn man kurz nach dem Ändern der Modulzahl auf
   // "Aktualisieren" klickt.
   clearTimeout(cloudSyncTimeout);
-  if(CURRENT_PROJECT_ID && sollAutoSpeichern()){
+  if(CURRENT_PROJECT_ID && darfDcSchreiben()){
     try { await saveProjectToCloud(CURRENT_PROJECT_ID); } catch(e){}
   }
   try {
@@ -4427,23 +4460,17 @@ async function saveProjectToCloudNow(projectId, skipRender){
   if(!supabaseClient || !currentUser) return false;
   const proj = PROJECTS[projectId];
   if(!proj) return false;
-  
+  if(currentUserRole !== 'admin'){
+    if(!darfDcSchreiben()) return true;
+    const offen = projectId === CURRENT_PROJECT_ID && syncAenderungen() > 0;
+    if(istGeschuetzt(proj) && !offen) return true;
+  }
+
   const syncIndicator = g('cloud-sync-indicator');
   if(syncIndicator) syncIndicator.classList.add('syncing');
   
   try {
-    // Nur das Anlagenbuch hochladen (Server-Funktion, Messwerte bleiben unberuehrt):
-    // fuer Nutzer ohne DC-Recht (z. B. Buero) und bei geschuetzten Projekten,
-    // die nur Admins als Ganzes aendern duerfen. Offene DC-Aenderungen gehen
-    // weiter den normalen Weg, damit nichts still verloren geht.
-    if(currentUserRole !== 'admin' && (!darfDcSchreiben() || istGeschuetzt(proj))){
-      const dcOffen = projectId === CURRENT_PROJECT_ID && syncStand ? syncAenderungen() - (abOffen ? 1 : 0) : 0;
-      if(!(darfDcSchreiben() && dcOffen > 0)){
-        if(syncIndicator) syncIndicator.classList.remove('syncing');
-        return anlagenbuchNurSpeichern(proj);
-      }
-    }
-    const stateData = projectId === CURRENT_PROJECT_ID ? APP_STATE : generateState(proj.plan);
+    const stateData = projectId === CURRENT_PROJECT_ID ? APP_STATE : (proj.measurements || generateState(proj.plan));
 
     const configToSave = buildProjectConfig(proj, currentUser ? currentUser.email : null);
     const updatedAt = new Date().toISOString();
@@ -4455,12 +4482,8 @@ async function saveProjectToCloudNow(projectId, skipRender){
       updated_at: updatedAt,
       bereich: projektBereich(proj)
     };
-    // Wer keine DC-Werte bearbeiten darf, schreibt die Messwerte nie mit –
-    // so kann ein reines Ansehen keine neueren Werte von Kollegen ueberschreiben.
-    if(!darfDcSchreiben()) delete payload.data;
     // Genau diesen Stand merken: nur wenn er ankommt, gilt er als gesichert
     const _gesendet = projectId === CURRENT_PROJECT_ID ? JSON.stringify(stateData) : null;
-    const _abVersion = abVersion;
     const { error } = await supabaseClient.from('pv_projects').upsert(payload);
     if(syncIndicator) syncIndicator.classList.remove('syncing');
     if(error) {
@@ -4470,12 +4493,12 @@ async function saveProjectToCloudNow(projectId, skipRender){
       return false;
     } else {
       proj.cloud_updated_at = updatedAt;
+      if(_gesendet !== null) proj.measurements = JSON.parse(_gesendet);
       if(!proj.user_id) proj.user_id = currentUser.id;
       saveProjectsLocal();
       const off = g('offline-indicator'); if(off) off.classList.remove('offline');
       showSaveIndicator('saved');
-      if(_gesendet !== null) syncErfolg(projectId, _gesendet);
-      abNachUpload(projectId, _abVersion);
+      if(_gesendet !== null) syncErfolg(projectId, _gesendet, proj.measurements);
       if(!skipRender) renderMatrixDebounced(); // Debounced nach Cloud-Save
       return true;
     }
@@ -4556,10 +4579,18 @@ async function factoryResetCloud(){
   toast('Matrix zurückgesetzt');
 }
 
+function togglePassword(button){
+  const field = g('auth-password');
+  const visible = field.type === 'password';
+  field.type = visible ? 'text' : 'password';
+  button.setAttribute('aria-pressed', String(visible));
+}
+
 function toggleAuthMode(){
   authMode = authMode === 'login' ? 'register' : 'login';
-  g('auth-title').textContent = authMode === 'login' ? 'Anmelden' : 'Konto erstellen';
-  g('auth-submit-btn').textContent = authMode === 'login' ? 'Anmelden' : 'Registrieren';
+  g('auth-title').textContent = authMode === 'login' ? 'Willkommen zurück' : 'Konto erstellen';
+  g('auth-password').autocomplete = authMode === 'login' ? 'current-password' : 'new-password';
+  g('auth-submit-text').textContent = authMode === 'login' ? 'Anmelden' : 'Registrieren';
   g('auth-switch-text').textContent = authMode === 'login' ? 'Noch kein Konto?' : 'Bereits registriert?';
   g('auth-switch-btn').textContent = authMode === 'login' ? 'Registrieren' : 'Anmelden';
   g('auth-error').textContent = '';
@@ -4568,7 +4599,7 @@ function toggleAuthMode(){
 async function handleAuthSubmit(){
   const email = (g('auth-email').value || '').trim();
   const password = g('auth-password').value || '';
-  const errEl = g('auth-error'); errEl.textContent = '';
+  const errEl = g('auth-error'); errEl.textContent = ''; errEl.style.color = '';
   if(!email || !password){ errEl.textContent = 'Bitte E-Mail und Passwort eingeben.'; return; }
   if(!supabaseClient){ errEl.textContent = (!SB_URL || !SB_KEY) ? 'Zugangsdaten fehlen – bitte URL und Key in config.js eintragen.' : 'Keine Verbindung zu Supabase – Internetverbindung prüfen.'; return; }
   if(authMode === 'login'){
@@ -4579,7 +4610,11 @@ async function handleAuthSubmit(){
     const { data, error } = await supabaseClient.auth.signUp({ email, password });
     if(error){ errEl.textContent = 'Registrierung fehlgeschlagen: ' + error.message; return; }
     if(data.session) await onAuthenticated(data.user); 
-    else { errEl.style.color = 'var(--accent)'; errEl.textContent = 'Konto erstellt! Bestätige E-Mail.'; toggleAuthMode(); }
+    else {
+      toggleAuthMode();
+      errEl.style.color = 'var(--brand-text)';
+      errEl.textContent = 'Konto erstellt. Bitte bestätige deine E-Mail-Adresse.';
+    }
   }
 }
 
@@ -4597,14 +4632,18 @@ async function doLogout(){
   CURRENT_BEREICH = null; currentUserBereiche = [];
   aktualisiereBereichsAnzeige();
   { const bg = g('bereich-gate'); if(bg) bg.hidden = true; document.body.classList.remove('bereich-offen'); }
-  g('user-badge').style.display = 'none'; g('auth-gate').style.display = 'flex';
+  g('user-badge').style.display = 'none';
+  g('auth-gate').style.display = 'flex';
+  g('auth-password').value = '';
+  g('auth-password').type = 'password';
+  document.querySelector('.password-toggle').setAttribute('aria-pressed', 'false');
 }
 
 function flushCloudSync(){
   clearTimeout(cloudSyncTimeout);
   if(supabaseClient && currentUser && CURRENT_PROJECT_ID){
     // Reine Leser haben nichts hochzuladen
-    return sollAutoSpeichern() ? saveProjectToCloud(CURRENT_PROJECT_ID) : Promise.resolve(true);
+    return darfDcSchreiben() ? saveProjectToCloud(CURRENT_PROJECT_ID) : Promise.resolve(true);
   }
   return Promise.resolve(false);
 }
@@ -4657,7 +4696,6 @@ async function onAuthenticated(user){
     aktualisiereNamensAnzeige();
     g('user-badge-role').textContent = ROLLEN[currentUserRole] || '—';
     await initProjects();
-    ppkStatusLaden().then(() => { if(g('project-grid')) renderProjectGrid(); bsAktualisieren(); });
     pflichtfotosLaden().then(() => { if(g('project-grid')) renderProjectGrid(); projektInfoZeigen(); });
     if(typeof fotoWarteschlangeSenden === 'function') fotoWarteschlangeSenden();
     updateLockUI();
@@ -4831,12 +4869,10 @@ async function toggleAssignment(projectId, userId, assign){
       } else {
         toast('Zugewiesen');
       }
-      if(typeof ppkZuweisungZeigen === 'function') ppkZuweisungZeigen();
     } else {
       const { error } = await supabaseClient.from('pv_project_members').delete().eq('project_id', projectId).eq('user_id', userId);
       if(error) throw error;
       toast('Zuweisung entfernt');
-      if(typeof ppkZuweisungZeigen === 'function') ppkZuweisungZeigen();
     }
   } catch(e){
     toastError('Zuweisung konnte nicht geändert werden', e);
@@ -5240,20 +5276,19 @@ function _standAlsMap(obj){
   return m;
 }
 function syncStandMerken(){ syncStand = _standAlsMap(APP_STATE); syncFehler = false; updateSyncStatus(); }
-function syncStandZuruecksetzen(){ syncStand = null; syncFehler = false; syncLetzterUpload = null; abOffen = false; abDaten = null; updateSyncStatus(); }
+function syncStandZuruecksetzen(){ syncStand = null; syncFehler = false; syncLetzterUpload = null; updateSyncStatus(); }
 
 function syncAenderungen(){
-  const ab = abOffen ? 1 : 0;
-  if(!syncStand || !APP_STATE) return ab;
+  if(!syncStand || !APP_STATE) return 0;
   const ids = new Set([...Object.keys(syncStand), ...Object.keys(APP_STATE)]);
   let n = 0;
   ids.forEach(k => { if(JSON.stringify(APP_STATE[k]) !== syncStand[k]) n++; });
-  return n + ab;
+  return n;
 }
 
-function syncErfolg(pid, gesendet){
+function syncErfolg(pid, gesendet, stand){
   if(pid !== CURRENT_PROJECT_ID) return;
-  syncStand = _standAlsMap(JSON.parse(gesendet));
+  syncStand = _standAlsMap(stand);
   syncFehler = false;
   syncLetzterUpload = new Date();
   clearTimeout(syncWiederholung);
@@ -5375,6 +5410,7 @@ function springeZuNaechstemOffenen(){
 function druckePruefprotokoll(optionen = {}){
   const proj = getCurrentProject();
   if(!proj) return toast('Bitte zuerst ein Projekt öffnen');
+  if(!darf('export')) return toast('Keine Berechtigung für Exporte');
   const win = optionen.win || window.open('', '_blank');
   if(!win) return toast('Popup wurde blockiert – bitte Popups für diese Seite erlauben');
   if(optionen.win) win.document.open();
@@ -5386,8 +5422,6 @@ function druckePruefprotokoll(optionen = {}){
   const plan = getCurrentPlan();
   const wp = getCurrentWp();
   const zeit = iso => iso ? new Date(iso).toLocaleString('de-AT', { dateStyle: 'medium', timeStyle: 'short' }) : '—';
-  const logoEl = document.querySelector('#auth-gate .brand-logo--light');
-  const logo = logoEl ? logoEl.getAttribute('src') : '';
   const zahl = v => (v === undefined || v === null || String(v).trim() === '') ? '<span class="leer">—</span>' : esc(String(v));
 
   let aktiv = 0, fertig = 0, offen = 0, krit = 0, module = 0;
@@ -5414,151 +5448,88 @@ function druckePruefprotokoll(optionen = {}){
       <td class="z">${zahl(it.mod)}</td><td${f('uoc')}>${zahl(it.uoc)}</td><td${f('isc')}>${zahl(it.isc)}</td><td${f('riso')}>${zahl(it.riso)}</td>
       <td><span class="st ${status[0]}">${status[1]}</span></td><td class="note">${esc(it.note || '')}</td></tr>`);
   });
-  const kwp = (module * wp / 1000).toFixed(2);
+  const leistung = anzahl => (anzahl * wp / 1000).toLocaleString('de-AT', {
+    minimumFractionDigits: 2, maximumFractionDigits: 2
+  });
   const statusText = proj.abnahme ? 'Abgenommen' : (proj.locked ? 'Freigegeben (gesperrt)' : 'In Bearbeitung');
   const bereich = BEREICHE[projektBereich(proj)] ? BEREICHE[projektBereich(proj)].name : '—';
   const pruefer = (proj.signature && proj.signature.name) || anzeigeName() || '—';
   const unterschrift = (sig, rolle) => (sig && sig.dataUrl)
     ? `<div class="sig"><img src="${esc(sig.dataUrl)}" alt="Unterschrift ${rolle}"><div class="sig-l"></div><div><strong>${esc(sig.name || '')}</strong> · ${rolle}</div><div class="klein">digital unterschrieben am ${zeit(sig.at)}</div></div>`
     : `<div class="sig"><div class="sig-leer"></div><div class="sig-l"></div><div>${rolle}</div><div class="klein">Ort, Datum, Unterschrift</div></div>`;
-  const heuteKurz = new Date().toLocaleDateString('de-AT', { day: '2-digit', month: '2-digit', year: 'numeric' });
-  // Jeder Wechselrichter auf einer eigenen Seite – mit eigener Kopfzeile und
-  // Zwischensumme, damit jede Seite fuer sich verstaendlich ist.
+  const heute = new Date().toLocaleDateString('de-AT', { day: '2-digit', month: '2-digit', year: 'numeric' });
+  const kopf = druckKopf(proj, 'Prüfprotokoll · DC-Strangmessung', heute);
+  const kunde = proj.stamm || {};
+  const standort = [kunde.kunde, stammAdresse(kunde)].filter(Boolean).join(' · ');
+  const geraet = messungGeraetText({ messung: { geraet: messgeraet } });
+  const fortschritt = aktiv ? Math.round(fertig * 100 / aktiv) : 0;
+  // Der Tabellenkopf wiederholt die Zuordnung auch auf Folgeseiten langer Messreihen.
   const wrHtml = Object.keys(proWr).map(Number).sort((a, b) => a - b).map(wr => {
-    const name = (plan[wr] && plan[wr].name) ? plan[wr].name : 'WR ' + wr;
+    const name = plan[wr]?.name || 'Wechselrichter';
     const s = wrSumme[wr];
-    return `<section class="wr">
-      <div class="wr-kopf"><span>Prüfprotokoll · ${esc(proj.name || '')}</span><span>${heuteKurz}</span></div>
-      <h2>${esc(name)} <span>WR ${wr}</span></h2>
-      <div class="wr-summe"><span><b>${s.n}</b> Strings</span><span><b>${s.module}</b> Module</span>
-        <span><b>${(s.module * wp / 1000).toFixed(2)}</b> kWp</span><span class="ok"><b>${s.fertig}</b> fertig</span>
-        <span class="offen"><b>${s.offen}</b> offen</span><span class="krit"><b>${s.krit}</b> auffällig</span></div>
-      <table><thead><tr><th>Klemme</th><th>Plan-String</th><th>GAK</th><th class="z">Module</th><th class="z">Uoc (V)</th>
-      <th class="z">Isc (A)</th><th class="z">Riso (MΩ)</th><th>Status</th><th>Bemerkung</th></tr></thead>
-      <tbody>${proWr[wr].join('')}</tbody></table></section>`;
+    return `<section class="wr"><table>
+      <colgroup><col style="width:9%"><col style="width:13%"><col style="width:11%">
+        <col style="width:9%"><col style="width:10%"><col style="width:9%"><col style="width:11%">
+        <col style="width:12%"><col></colgroup>
+      <thead>
+        <tr><td class="kopf" colspan="9">
+          ${kopf}
+          <h2><span class="nummer">WR ${wr}</span>${esc(name)}</h2>
+          <div class="wr-summe">
+            <span><b>${s.n}</b> Strings</span><span><b>${s.module}</b> Module</span>
+            <span><b>${leistung(s.module)}</b> kWp</span><span class="ok"><b>${s.fertig}</b> gemessen</span>
+            <span class="offen"><b>${s.offen}</b> offen</span><span class="krit"><b>${s.krit}</b> auffällig</span>
+          </div>
+        </td></tr>
+        <tr><th>Klemme</th><th>Plan-String</th><th>GAK</th><th class="z">Module</th><th class="z">Uoc (V)</th>
+          <th class="z">Isc (A)</th><th class="z">Riso (MΩ)</th><th>Status</th><th>Bemerkung</th></tr>
+      </thead><tbody>${proWr[wr].join('')}</tbody></table></section>`;
   }).join('');
   const auffHtml = auffaellig.length
-    ? `<section class="auff"><h2>Auffälligkeiten <span>${auffaellig.length}</span></h2><ul>${auffaellig.map(a =>
-        `<li><strong>${esc(a.id)}</strong> – ${esc((a.msgs || []).join(' · ') || 'Wert außerhalb des gültigen Bereichs')}</li>`).join('')}</ul></section>`
+    ? `<section class="auff"><h2>Auffälligkeiten (${auffaellig.length})</h2><ul>${auffaellig.map(a =>
+        `<li><strong>${esc(a.id)}</strong> · ${esc((a.msgs || []).join(' · ') || 'Wert außerhalb des gültigen Bereichs')}</li>`).join('')}</ul></section>`
     : '';
-  const heute = new Date().toLocaleDateString('de-AT', { day: '2-digit', month: '2-digit', year: 'numeric' });
 
-  win.document.write(`<!DOCTYPE html><html lang="de"><head><meta charset="utf-8"><title>Prüfprotokoll ${esc(proj.name)}</title>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<style>
-  @page { size: A4 portrait; margin: 14mm 12mm 16mm; }
-  * { box-sizing: border-box; }
-  body { font-family: Inter, system-ui, sans-serif; color: #18181b; margin: 0; font-size: 9pt; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-  .seite { max-width: 190mm; margin: 0 auto; padding: 16px; }
-  .leiste { position: sticky; top: 0; background: #fff; border-bottom: 1px solid #e4e4e7; padding: 10px 16px; display: flex; gap: 10px; align-items: center; justify-content: space-between; font-size: 10pt; }
-  .leiste button { font: inherit; font-weight: 600; background: #93BD14; color: #172300; border: 0; border-radius: 6px; padding: 9px 16px; cursor: pointer; }
-  header { display: flex; justify-content: space-between; align-items: flex-start; gap: 20px; border-bottom: 3px solid #93BD14; padding-bottom: 12px; }
-  header img { height: 46px; }
-  h1 { font-size: 17pt; margin: 0 0 2px; letter-spacing: -.02em; }
-  .unter { color: #6b6b73; font-size: 9.5pt; }
-  .meta { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px 16px; margin: 14px 0; }
-  .meta div span { display: block; color: #6b6b73; font-size: 7.5pt; }
-  .meta div strong { font-weight: 600; }
-  .meta .breit { grid-column: span 2; }
-  .kacheln { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin-bottom: 16px; }
-  .kachel { border: 1px solid #e4e4e7; border-radius: 6px; padding: 8px 10px; border-top: 3px solid var(--f, #93BD14); }
-  .kachel b { display: block; font-size: 14pt; font-variant-numeric: tabular-nums; }
-  .kachel span { color: #6b6b73; font-size: 7.5pt; }
-  h2 { font-size: 11pt; margin: 18px 0 6px; display: flex; justify-content: space-between; align-items: baseline; }
-  h2 span { color: #6b6b73; font-weight: 500; font-size: 8.5pt; }
-  /* Projektbeschreibung + Anlagenfoto (Seite 1) */
-  .projekt { display: grid; gap: 14px; margin: 0 0 16px; break-inside: avoid; }
-  .projekt.mit-foto { grid-template-columns: 1fr 1fr; align-items: start; }
-  .projekt-text span { display: block; color: #6b6b73; font-size: 7.5pt; margin-bottom: 3px; }
-  .projekt-text p { margin: 0; white-space: pre-line; line-height: 1.5; font-size: 9pt; }
-  .projekt-foto { margin: 0; }
-  .projekt-foto img { width: 100%; max-height: 80mm; object-fit: cover; border-radius: 6px; border: 1px solid #e4e4e7; display: block; }
-  .projekt-foto figcaption { color: #6b6b73; font-size: 7.5pt; margin-top: 3px; }
-  .projekt:not(.mit-foto) .projekt-text { max-width: 150mm; }
-  .projekt.mit-foto:not(:has(.projekt-text)) { grid-template-columns: 1fr; }
-  /* Jeder Wechselrichter beginnt auf einer neuen Seite */
-  .wr { break-before: page; page-break-before: always; }
-  .wr h2 { margin-top: 6px; font-size: 13pt; }
-  .wr-kopf { display: flex; justify-content: space-between; color: #6b6b73; font-size: 7.5pt; border-bottom: 2px solid #93BD14; padding-bottom: 5px; }
-  .wr-summe { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 8.5pt; color: #52525b; margin: 0 0 8px; }
-  .wr-summe b { color: #18181b; font-variant-numeric: tabular-nums; }
-  .wr-summe .ok b { color: #15803d; } .wr-summe .offen b { color: #b45309; } .wr-summe .krit b { color: #c8261c; }
-  thead { display: table-header-group; }
-  .fotos { break-before: page; page-break-before: always; }
-  .foto-raster { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-  .foto-raster figure { margin: 0; break-inside: avoid; }
-  .foto-raster img { width: 100%; height: 62mm; object-fit: cover; border-radius: 6px; border: 1px solid #e4e4e7; display: block; }
-  .foto-raster figcaption { color: #6b6b73; font-size: 7.5pt; margin-top: 3px; }
-  @media screen { .fotos { margin-top: 36px; padding-top: 18px; border-top: 1px dashed #d4d4d8; } }
-  @media screen { .wr { margin-top: 36px; padding-top: 18px; border-top: 1px dashed #d4d4d8; } }
-  table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
-  th { text-align: left; font-weight: 600; color: #3f3f46; background: #f4f4f5; border-bottom: 1px solid #d4d4d8; padding: 5px 6px; font-size: 8pt; }
-  td { border-bottom: 1px solid #ececef; padding: 4px 6px; vertical-align: top; }
-  tr { break-inside: avoid; }
-  .z { text-align: right; }
-  .id { font-weight: 600; white-space: nowrap; }
-  .note { color: #52525b; font-size: 8pt; }
-  .leer { color: #a1a1aa; }
-  td.crit { color: #c8261c; font-weight: 700; background: #fef1f0; }
-  td.warn { color: #b45309; font-weight: 600; }
-  .st { font-size: 7.5pt; font-weight: 600; padding: 1px 6px; border-radius: 99px; white-space: nowrap; }
-  .st.ok { background: #f3f9e3; color: #4d7a05; } .st.offen { background: #fff6e5; color: #9a5b00; } .st.krit { background: #fef1f0; color: #c8261c; }
-  .auff ul { margin: 0; padding-left: 16px; } .auff li { margin: 2px 0; }
-  .auff h2 span { color: #c8261c; }
-  .unterschriften { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 24px; break-inside: avoid; }
-  .sig img { height: 50px; max-width: 100%; display: block; }
-  .sig-leer { height: 50px; }
-  .sig-l { border-top: 1px solid #18181b; margin: 2px 0 4px; }
-  .klein { color: #6b6b73; font-size: 7.5pt; }
-  footer { margin-top: 18px; color: #a1a1aa; font-size: 7.5pt; display: flex; justify-content: space-between; }
-  @media print { .leiste { display: none; } .seite { padding: 0; } }
-</style></head><body>
-<div class="leiste"><span>Prüfprotokoll – zum Speichern im Druckdialog <strong>„Als PDF speichern“</strong> wählen.</span><button onclick="window.print()">Drucken / PDF</button></div>
-<div class="seite">
-  <header><div><h1>Prüfprotokoll</h1><div class="unter">DC-Strangmessung · Inbetriebnahme</div></div>${logo ? `<img src="${logo}" alt="SOLPRO">` : '<strong>SOLPRO</strong>'}</header>
-  <div class="meta">
-    <div><span>Projekt</span><strong>${esc(proj.name || '—')}</strong></div>
-    <div><span>Bereich</span><strong>${esc(bereich)}</strong></div>
-    <div><span>Gruppe</span><strong>${esc(proj.group || '—')}</strong></div>
-    <div><span>Status</span><strong>${statusText}</strong></div>
-    <div><span>Modulleistung</span><strong>${wp} Wp</strong></div>
-    <div><span>Anlagenleistung aktiv</span><strong>${kwp} kWp</strong></div>
-    <div><span>Prüfer</span><strong>${esc(pruefer)}</strong></div>
-    <div><span>Erstellt am</span><strong>${heute}</strong></div>
-    <div class="breit"><span>Messgerät</span><strong>${esc(messungGeraetText({ messung: { geraet: messgeraet } }) || '—')}</strong></div>
-    ${proj.messung && proj.messung.upruef ? `<div><span>Prüfspannung Riso</span><strong>${esc(proj.messung.upruef)} V</strong></div>` : ''}
-  </div>
-  ${(beschreibung || fotoUrl) ? `<div class="projekt${fotoUrl ? ' mit-foto' : ''}">
-    ${beschreibung ? `<div class="projekt-text"><span>Projektbeschreibung</span><p>${esc(beschreibung)}</p></div>` : ''}
-    ${fotoUrl ? `<figure class="projekt-foto"><img src="${esc(fotoUrl)}" alt="Anlagenfoto"><figcaption>Anlagenfoto</figcaption></figure>` : ''}
-  </div>` : ''}
-  <div class="kacheln">
-    <div class="kachel"><b>${aktiv}</b><span>Strings aktiv</span></div>
-    <div class="kachel" style="--f:#2563EB"><b>${module}</b><span>Module</span></div>
-    <div class="kachel" style="--f:#15803D"><b>${fertig}</b><span>fertig gemessen</span></div>
-    <div class="kachel" style="--f:#E08A00"><b>${offen}</b><span>offen</span></div>
-    <div class="kachel" style="--f:#C8261C"><b>${krit}</b><span>auffällig</span></div>
-  </div>
-  ${auffHtml}
-  ${wrHtml || '<p>Keine aktiven Strings.</p>'}
-  <div class="unterschriften">${unterschrift(proj.signature, 'Prüfer')}${unterschrift(proj.abnahme, 'Abnahme')}</div>
-  ${wrFotos.length ? `<section class="fotos"><div class="wr-kopf"><span>Prüfprotokoll · ${esc(proj.name || '')}</span><span>${heuteKurz}</span></div>
-    <h2>Fotodokumentation <span>${wrFotos.length} ${wrFotos.length === 1 ? 'Foto' : 'Fotos'}</span></h2>
-    <div class="foto-raster">${wrFotos.map(f => `<figure><img src="${esc(f.url)}" alt=""><figcaption>WR ${f.wr} – ${esc(f.name)}</figcaption></figure>`).join('')}</div></section>` : ''}
-  <footer><span>SOLPRO Messtool</span><span>${esc(proj.name || '')} · ${heute}</span></footer>
-</div>
-<script>
-  // Erst drucken, wenn die Schrift (Inter) wirklich geladen ist – sonst zeigt
-  // die erste Druckvorschau eine Ersatzschrift und "Als PDF speichern" sieht
-  // danach anders aus (andere Umbrueche).
-  window.addEventListener('load', function(){
-    var bereit = (document.fonts && document.fonts.ready) ? document.fonts.ready : Promise.resolve();
-    var notfall = new Promise(function(r){ setTimeout(r, 3000); });
-    Promise.race([bereit, notfall]).then(function(){ setTimeout(function(){ window.print(); }, 150); });
-  });
-<\/script>
-</body></html>`);
-  win.document.close();
+  const deckblatt = `<section class="uebersicht">
+    ${druckKopf(proj, 'Inbetriebnahme · ' + bereich, heute)}
+    <div class="titel">
+      <div class="rubrik">DC-Strangmessung</div>
+      <h1>Prüfprotokoll</h1>
+      <div class="projektname">${esc([kunde.nr, proj.name].filter(Boolean).join(' · '))}</div>
+    </div>
+    ${standort ? `<div class="standort">${ICON.pin} ${esc(standort)}</div>` : ''}
+    <div class="meta">
+      <div><span>Projektgruppe</span><strong>${esc(proj.group || '—')}</strong></div>
+      <div><span>Prüfer</span><strong>${esc(pruefer)}</strong></div>
+      <div><span>Status</span><strong>${statusText}</strong></div>
+      <div><span>Modulleistung</span><strong>${esc(wp)} Wp</strong></div>
+      <div><span>Anlagenleistung aktiv</span><strong>${leistung(module)} kWp</strong></div>
+      <div><span>Prüfspannung Riso</span><strong>${proj.messung?.upruef ? esc(proj.messung.upruef) + ' V' : '—'}</strong></div>
+      <div class="breit"><span>Messgerät</span><strong>${esc(geraet || '—')}</strong></div>
+    </div>
+    <div class="messstand">
+      <h2>Messfortschritt <span>${fortschritt} %</span></h2>
+      <div class="spur"><div style="width:${fortschritt}%"></div></div>
+      <div class="zahlen">
+        <div><b>${aktiv}</b>Strings aktiv</div><div><b>${module}</b>Module</div>
+        <div class="ok"><b>${fertig}</b>Gemessen</div>
+        <div class="offen"><b>${offen}</b>Offen</div><div class="krit"><b>${krit}</b>Auffällig</div>
+      </div>
+    </div>
+    ${aktiv ? '' : '<p>Keine aktiven Strings.</p>'}
+    ${auffHtml}
+    ${(beschreibung || fotoUrl) ? `<div class="projekt">
+      ${beschreibung ? `<div class="projekt-text"><h2>Projektbeschreibung</h2><p>${esc(beschreibung)}</p></div>` : ''}
+      ${fotoUrl ? `<figure><img src="${esc(fotoUrl)}" alt="Anlagenfoto"><figcaption>Anlagenfoto</figcaption></figure>` : ''}
+    </div>` : ''}
+    <div class="unterschriften">${unterschrift(proj.signature, 'Prüfer')}${unterschrift(proj.abnahme, 'Abnahme')}</div>
+  </section>`;
+  const fotos = wrFotos.length ? `<section class="fotos">
+    ${kopf}<h2>Fotodokumentation</h2>
+    <div class="foto-raster">${wrFotos.map(f => `<figure><img src="${esc(f.url)}" alt="">
+      <figcaption>WR ${esc(f.wr)} · ${esc(f.name)}</figcaption></figure>`).join('')}</div>
+  </section>` : '';
+  druckAnsicht(win, `Prüfprotokoll ${proj.name}`, deckblatt + wrHtml + fotos);
 }
 
 // ── Datensicherung (Admin): alle Projekte als Datei ───────────────────────
@@ -5605,7 +5576,7 @@ async function pruefprotokollDialog(){
   const pid = proj.id;
   const darfAendern = typeof fotoDarfAendern === 'function' ? fotoDarfAendern() : true;
   const darfMessung = canEditMeasurement();
-  if(!abFirma && (darf('ppk') || darf('anlagenbuch') || darf('katalog'))){ try { await abFirmaLaden(); } catch(_){} }
+  if(!abFirma && (darf('messwerte') || darf('export') || darf('katalog'))){ try { await abFirmaLaden(); } catch(_){} }
   const mgListe = messgeraeteListe();
   const mgAkt = (proj.messung && proj.messung.geraet) || {};
   let gewaehlt = null;          // Pfad des gewaehlten Fotos, '' = kein Foto
@@ -5743,7 +5714,7 @@ async function pruefprotokollDialog(){
   fotosLaden();
 }
 
-// Alle Fotos der Wechselrichter eines Projekts (mit Links) – fuer Protokoll und Anlagenbuch
+// Alle Fotos der Wechselrichter eines Projekts (mit Links) – fuer das DC-Protokoll
 async function wrFotosSammeln(pid){
   if(typeof fotoListeLaden !== 'function') return [];
   await fotoListeLaden(pid);
@@ -5755,20 +5726,8 @@ async function wrFotosSammeln(pid){
     .map(f => ({ wr, name: (plan[wr] && plan[wr].name) || 'WR ' + wr, url: f.url })));
 }
 
-// ══════════════════════════════════════════════════════════════════════════
-//   ANLAGENBUCH (Dokumentation nach OVE/ONORM E 8101)
-//   Eigener Reiter, nur mit Recht "anlagenbuch" (Standard: nur Admin).
-//   Angaben liegen im Projekt (config._anlagenbuch), Komponenten mit
-//   Datenblaettern im Katalog (pv_komponenten), projektbezogene Dokumente in
-//   pv_projekt_dokumente. Daraus entsteht EIN PDF inkl. angehaengter
-//   Datenblaetter (pdf-lib).
-// ══════════════════════════════════════════════════════════════════════════
-var abVersion = 0;          // zaehlt Aenderungen am Anlagenbuch
-var abOffen = false;        // Aenderungen noch nicht in der Cloud
-let abDaten = null;         // Anlagenbuch des offenen Projekts
+// Komponenten und Datenblätter für die Matrix
 let abKatalog = [];         // pv_komponenten
-let abDokumente = [];       // pv_projekt_dokumente des Projekts
-let abSpeicherTimer = null;
 const AB_BUCKET = 'pv-dokumente';
 const AB_MAX_DATEI = 25 * 1024 * 1024;
 const AB_PDFLIB = 'https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js';
@@ -5787,188 +5746,8 @@ const AB_KAT_DATEN = {
   schutz: [['typ', 'Ableiter-Typ (z. B. Typ 1+2)'], ['seite', 'Einsatz (DC / AC)'], ['iimp', 'Iimp (kA)'], ['in', 'In (kA)'], ['uc', 'Uc (V)'], ['lieferant', 'Lieferant / Großhandel']],
   unterkonstruktion: [], stempel: [], sonstiges: []
 };
-const AB_DOK_KAT = {
-  schaltplan: 'Schaltplan', stringplan: 'Stringplan', zertifikat: 'Zertifikat / Konformität',
-  netzbetreiber: 'Netzbetreiber (Anmeldung, Fertigmeldung)', datenblatt: 'Datenblatt', sonstiges: 'Sonstiges'
-};
-const AB_ERGEBNIS = ['i. O.', 'nicht i. O.', 'nicht zutreffend'];
-const AB_NORMEN = 'ÖVE/ÖNORM E 8101 – Elektrische Niederspannungsanlagen\n'
-  + 'ÖVE/ÖNORM EN 62446-1 – Dokumentation und Prüfung netzgekoppelter PV-Anlagen\n'
-  + 'OVE R 11-1 – PV-Anlagen: Schutz von Einsatzkräften\n'
-  + 'OVE R 6-2-1 / R 6-2-2 – Blitz- und Überspannungsschutz';
-const AB_BESTAETIGUNG = 'Hiermit wird bestätigt, dass die in diesem Anlagenbuch beschriebene Photovoltaikanlage nach den angeführten '
-  + 'Normen und Richtlinien errichtet und einer Erstprüfung gemäß ÖVE/ÖNORM E 8101 (Besichtigung, Erprobung, Messung) '
-  + 'unterzogen wurde. Die Prüfergebnisse sind in diesem Anlagenbuch dokumentiert.';
-
-// Vorlagen "Betrieb & Wartung" je Anlagentyp (pro Projekt anpassbar)
-const AB_BETRIEB = {
-  notfall: 'Im Notfall (z. B. Brand oder Beschädigung) die Anlage auf der AC-Seite über den Trennschalter bzw. Leitungsschutzschalter '
-    + 'im Zählerverteiler abschalten und – falls vorhanden – die DC-Freischaltung (Feuerwehrschalter) betätigen. '
-    + 'Achtung: Solarmodule und DC-Leitungen stehen bei Tageslicht immer unter Spannung. Arbeiten an der Anlage nur durch eine Elektrofachkraft.',
-  privat: 'Ertrag regelmäßig über die App bzw. das Monitoring des Wechselrichters kontrollieren – ein plötzlicher Ertragseinbruch deutet auf eine Störung hin.\n'
-    + 'Einmal jährlich Sichtkontrolle auf Beschädigungen, starke Verschmutzung und lose Leitungen – vom Boden aus, nicht auf das Dach steigen.\n'
-    + 'Eine Reinigung ist meist nicht nötig; bei starker Verschmutzung nur mit klarem Wasser und weicher Bürste, ohne Hochdruck und ohne Reinigungsmittel.\n'
-    + 'Wir empfehlen eine wiederkehrende Überprüfung der Anlage durch eine Elektrofachkraft (z. B. alle 4 Jahre).',
-  gewerbe: 'Ertrag und Störmeldungen laufend über das Monitoring überwachen.\n'
-    + 'Jährliche Sichtprüfung von Modulfeld, Leitungswegen, Befestigungen und Brandschutzmaßnahmen.\n'
-    + 'Wiederkehrende Prüfung der elektrischen Anlage gemäß ÖVE/ÖNORM E 8101 in den vorgeschriebenen bzw. vom Versicherer geforderten Intervallen; eine Thermografie des Modulfelds wird empfohlen.\n'
-    + 'Freischalt- und Sicherheitseinrichtungen (Feuerwehrschalter, Überspannungsschutz) regelmäßig auf Funktion prüfen.',
-  freiflaeche: 'Ertrag und Störmeldungen laufend über die Fernüberwachung kontrollieren.\n'
-    + 'Regelmäßige Begehung: Modulfeld, Unterkonstruktion, Leitungswege, Einzäunung und Beschilderung.\n'
-    + 'Grünpflege so durchführen, dass keine Verschattung entsteht und keine Leitungen beschädigt werden.\n'
-    + 'Wiederkehrende Prüfung der elektrischen Anlage gemäß ÖVE/ÖNORM E 8101; eine Thermografie des Modulfelds wird empfohlen.'
-};
-
-const AB_ALLE = ['privat', 'gewerbe', 'freiflaeche'];
-// Vorschlagslisten: antippen statt tippen, eigene Eingabe bleibt moeglich
-const VORSCHLAG = {
-  dc_kabel: ['H1Z2Z2-K (EN 50618)', 'PV1-F', 'Solarkabel UV-beständig'],
-  dc_qs: ['4 mm²', '6 mm²', '10 mm²', '16 mm²'],
-  dc_qs_zahl: ['4', '6', '10', '16'],
-  dc_u: ['1,5 kV DC', '1,0 kV DC'],
-  ac_kabel: ['NYM-J', 'NYY-J', 'YMvK', 'E-YY-J', 'H07RN-F', 'NAYY-J'],
-  ac_qs_zahl: ['5x2,5', '5x4', '5x6', '5x10', '5x16', '5x25', '4x35', '4x50'],
-  anschluss_qs: ['4', '6', '10', '16', '25', '35'],
-  verlegung: ['im Kabelkanal', 'auf Kabeltasse', 'im Schutzrohr', 'unter Putz', 'auf Putz', 'im Freien UV-beständig', 'im Erdreich (Schutzrohr)'],
-  ues_klasse: ['Typ 1', 'Typ 2', 'Typ 1+2', 'Typ 3'],
-  ues_uc_ac: ['275', '320', '335', '350'],
-  ues_uc_dc: ['600', '1000', '1100', '1200', '1500'],
-  ues_in: ['12,5', '15', '20', '25', '40'],
-  ues_iimp: ['6,25', '12,5', '25'],
-  ues_ort: ['Zählerverteiler', 'Unterverteiler', 'Generatoranschlusskasten (GAK)', 'im Wechselrichter integriert', 'beim Wechselrichter'],
-  sicherung: ['NH00', 'NH0', 'NH1', 'NH2', 'D0 (Neozed)', 'D II / D III (Diazed)'],
-  ampere: ['35', '50', '63', '80', '100', '125', '160', '200', '250'],
-  hauptltg: ['10', '16', '25', '35', '50', '70', '95', '120', '150'],
-  in_auf: ['in Rohr', 'auf Putz', 'unter Putz', 'im Kabelkanal', 'im Erdreich'],
-  netzbetreiber: ['Energienetze Steiermark', 'KNG-Kärnten Netz', 'Linz Netz', 'Netz Burgenland', 'Netz Niederösterreich', 'Netz Oberösterreich',
-    'Salzburg Netz', 'TINETZ', 'Vorarlberger Energienetze', 'Wiener Netze'],
-  zaehler: ['Smart Meter (bidirektional)', 'Ferraris-Zähler (Zweirichtung)', 'Wandlermessung'],
-  einspeisung: ['Zählerverteiler', 'Hauptverteiler', 'Unterverteiler'],
-  zaehlerplatz: ['Keller', 'Erdgeschoss', 'Zählerkasten Außenwand', 'Technikraum'],
-  schutzart: ['IP20', 'IP54', 'IP65', 'IP66'],
-  temp: ['-25 … +60 °C', '-25 … +65 °C', '-40 … +60 °C'],
-  gak: ['Strangsicherungen, DC-Trennschalter, Überspannungsschutz', 'DC-Trennschalter, Überspannungsschutz', 'Überspannungsschutz'],
-  ort_technik: ['Keller', 'Technikraum', 'Garage', 'Hauswirtschaftsraum', 'Dachboden', 'Außenwand'],
-  ort_trennung: ['Zählerverteiler', 'Unterverteiler', 'beim Wechselrichter'],
-  ort_dc_frei: ['am Dachaustritt', 'beim Wechselrichter', 'im GAK', 'im Technikraum'],
-  speicher_bauart: ['Lithium-Eisenphosphat (LiFePO4)', 'Lithium-Ionen (NMC)', 'Blei-Gel', 'Blei-Säure'],
-  spannung: ['230', '400']
-};
-const AB_USCHUTZ = ['Typ I', 'Typ II', 'Typ I+II', 'Typ III', 'nicht vorhanden'];
-
-// Kapitel mit Geltungsbereich: Privatkunden bekommen ein kompaktes,
-// verstaendliches Anlagenbuch; Gewerbe und Freiflaeche die volle Tiefe.
-// [pfad, beschriftung, typ, optionen/platzhalter]
-const AB_KAPITEL = [
-  { id: 'stamm', titel: 'Allgemeine Angaben & Stammdaten', fuer: AB_ALLE, felder: [
-    ['betreiber.name', 'Anlagenbetreiber – Name'], ['betreiber.kontakt', 'Kontakt (Telefon, E-Mail)'],
-    ['betreiber.adresse', 'Adresse des Betreibers', 'area'],
-    ['standort.adresse', 'Anlagenadresse (Standort)', 'area'],
-    ['zaehlpunkt', 'Zählpunktnummer (33-stellig, AT…)', 'zp'],
-    ['inbetriebnahme', 'Datum der Erstinbetriebnahme', 'date'],
-    ['aenderungen', 'Wesentliche nachträgliche Änderungen', 'area', 'Datum und Art der Änderung'],
-    ['normen', 'Angewendete Normen und Richtlinien', 'area'],
-    ['@beschreibung', 'Anlagenbeschreibung', 'area', 'Kurzbeschreibung der Anlage'],
-    ['@foto', 'Anlagenfoto']
-  ]},
-  { id: 'anlage', titel: 'Art der PV-Anlage & Komponenten', fuer: AB_ALLE, felder: [
-    ['betriebsart', 'Betriebsart', 'select', ['Netzparallelbetrieb', 'Netzparallelbetrieb mit Speicher', 'Inselbetrieb (AC-gekoppelt)', 'Inselbetrieb (DC-gekoppelt)']],
-    ['modul.komponente', 'Solarmodul (aus Katalog)', 'katalog', 'modul'],
-    ['modul.ausrichtung', 'Ausrichtung', 'text', 'z. B. Süd (180°) oder Ost/West'],
-    ['modul.neigung', 'Neigungswinkel (°)', 'num'],
-    ['montage.komponente', 'Unterkonstruktion (aus Katalog)', 'katalog', 'unterkonstruktion'],
-    ['montage.text', 'Art der Montage', 'area', 'z. B. Dachhaken, Triangel-Aufständerung, Ballastierung'],
-    ['@wr', 'Wechselrichter'],
-    ['speicher.komponente', 'Stromspeicher (aus Katalog, leer = kein Speicher)', 'katalog', 'speicher'],
-    ['speicher.ort', 'Aufstellungsort des Speichers'],
-    ['speicher.lueftung', 'Be- und Entlüftung Batterieraum']
-  ]},
-  { id: 'sicherheit', titel: 'Sicherheit & Abschaltung', fuer: ['privat'], felder: [
-    ['schalter.dc', 'DC-Freischaltung / Feuerwehrschalter – wo?', 'area', 'z. B. am Dachaustritt, im Technikraum'],
-    ['schalter.ac', 'AC-Abschaltung – wo?', 'area', 'z. B. Leitungsschutzschalter im Zählerverteiler'],
-    ['ueberspannung.dc', 'Überspannungsschutz DC-seitig', 'select', AB_USCHUTZ],
-    ['ueberspannung.ac', 'Überspannungsschutz AC-seitig', 'select', AB_USCHUTZ],
-    ['r11.kennzeichnung', 'Hinweisschild „PV-Anlage“ beim Hausanschluss bzw. Zählerverteiler', 'check'],
-    ['r11.notaus', 'Feuerwehrschalter bzw. DC-Freischaltung vorhanden', 'check']
-  ]},
-  { id: 'verkabelung', titel: 'Verkabelung & Schutzorgane', fuer: ['gewerbe', 'freiflaeche'], felder: [
-    ['kabel.dc_typ', 'DC-Solarkabel – Typ', 'vs', 'dc_kabel'], ['kabel.dc_querschnitt', 'DC-Solarkabel – Querschnitt (mm²)', 'vs', 'dc_qs_zahl'],
-    ['kabel.dc_laenge', 'DC – Leitungslängen (m)'], ['kabel.dc_verlegung', 'DC – Verlegeart', 'vs', 'verlegung'],
-    ['kabel.ac_typ', 'AC-Zuleitung – Kabeltyp', 'vs', 'ac_kabel'], ['kabel.ac_querschnitt', 'AC-Zuleitung – Querschnitt (mm²)', 'vs', 'ac_qs_zahl'],
-    ['kabel.ac_laenge', 'AC – Leitungslänge (m)'], ['kabel.ac_verlegung', 'AC – Verlegeart', 'vs', 'verlegung'],
-    ['schalter.dc', 'DC-Freischaltung – Position und Typ', 'area', 'möglichst nahe am Generator'],
-    ['schalter.ac', 'AC-seitige Netztrennung – Position und Typ', 'area'],
-    ['ueberspannung.dc', 'Überspannungsschutz DC-seitig', 'select', AB_USCHUTZ],
-    ['ueberspannung.ac', 'Überspannungsschutz AC-seitig', 'select', AB_USCHUTZ],
-    ['ueberspannung.komponente', 'Ableiter (aus Katalog)', 'katalog', 'schutz']
-  ]},
-  { id: 'einsatz', titel: 'Sicherheit für Einsatzkräfte (OVE R 11-1)', fuer: ['gewerbe', 'freiflaeche'], felder: [
-    ['r11.kennzeichnung', 'Kennzeichnung der Leitungswege und Hinweisschilder', 'check'],
-    ['r11.abschottung', 'Brandabschottungen bei Durchführungen', 'check'],
-    ['r11.notaus', 'Not-Aus- bzw. Feuerwehrschalter', 'check'],
-    ['r11.freischaltung', 'Automatische Freischalteinrichtung direkt am Generator', 'check'],
-    ['r11.plan', 'Übersichtsplan für die Feuerwehr beim Hausanschluss', 'check'],
-    ['r11.text', 'Weitere Maßnahmen', 'area']
-  ]},
-  { id: 'infrastruktur', titel: 'Standort & Infrastruktur', fuer: ['freiflaeche'], felder: [
-    ['ff.netzanschluss', 'Netzanschluss / Übergabe- bzw. Trafostation', 'area'],
-    ['ff.einzaeunung', 'Einzäunung und Zugang', 'area'],
-    ['ff.erdung', 'Erdung und Potentialausgleich der Unterkonstruktion', 'area'],
-    ['ff.monitoring', 'Fernüberwachung / Monitoring', 'area'],
-    ['ff.flaeche', 'Pflege der Fläche (Mahd, Beweidung …)', 'area']
-  ]},
-  { id: 'betrieb', titel: 'Betrieb & Wartung', fuer: AB_ALLE, felder: [
-    ['betrieb.notfall', 'Verhalten im Notfall / Abschaltung', 'area'],
-    ['betrieb.wartung', 'Wartung und Kontrolle (eine Zeile pro Punkt)', 'area'],
-    ['betrieb.service', 'Service-Kontakt (leer = aus den Firmendaten)', 'area']
-  ]},
-  { id: 'bestaetigung', titel: 'Rechtliche Bestätigung', fuer: AB_ALLE, felder: [['@firma', 'Firmendaten'], ['@unterschrift', 'Unterschrift']] }
-];
-function abKapitelFuer(bereich){ return AB_KAPITEL.filter(k => k.fuer.includes(bereich || 'gewerbe')); }
-function abBereich(){ return projektBereich(getCurrentProject()); }
-
-// ── Daten-Helfer ──────────────────────────────────────────────────────────
-function abNeu(){
-  return { normen: AB_NORMEN, bestaetigung: AB_BESTAETIGUNG, betriebsart: 'Netzparallelbetrieb', wr: {}, zusatz: [] };
-}
-function abWert(pfad){
-  if(pfad === '@beschreibung'){ const p = getCurrentProject(); return (p && p.beschreibung) || ''; }
-  return pfad.split('.').reduce((o, k) => (o && o[k] !== undefined) ? o[k] : undefined, abDaten) ?? '';
-}
-function abSetzen(pfad, wert){
-  if(pfad === '@beschreibung'){ const p = getCurrentProject(); if(p) p.beschreibung = wert; return; }
-  const teile = pfad.split('.');
-  let o = abDaten;
-  teile.slice(0, -1).forEach(k => { if(!o[k] || typeof o[k] !== 'object') o[k] = {}; o = o[k]; });
-  o[teile[teile.length - 1]] = wert;
-}
-const abZahl = v => { const n = parseFloat(String(v ?? '').replace(',', '.')); return isNaN(n) ? null : n; };
 const abKomp = id => abKatalog.find(k => k.id === id) || null;
 const abKompName = k => k ? `${k.hersteller} ${k.typ}` : '';
-function abDarfAendern(){ return darf('anlagenbuch'); }
-const AB_ENTWURF = pid => `pv_ab_entwurf::${currentUser ? currentUser.id : 'anon'}::${pid}`;
-
-function abSpeichernVerzoegert(){
-  const proj = getCurrentProject();
-  if(!proj || !abDaten) return;
-  abVersion++;
-  abOffen = true;
-  proj.anlagenbuch = abDaten;
-  try { localStorage.setItem(AB_ENTWURF(proj.id), JSON.stringify({ daten: abDaten, beschreibung: proj.beschreibung || '', at: new Date().toISOString() })); } catch(_){}
-  updateSyncStatus();
-  clearTimeout(abSpeicherTimer);
-  abSpeicherTimer = setTimeout(() => {
-    // Nur das gerade offene Projekt speichern (sonst wuerden Messwerte eines
-    // anderen Projekts mit leerem Stand ueberschrieben)
-    if(proj.id === CURRENT_PROJECT_ID) saveProjectToCloud(proj.id, true);
-  }, 900);
-}
-function abNachUpload(pid, version){
-  if(pid !== CURRENT_PROJECT_ID || version !== abVersion) return;
-  abOffen = false;
-  try { localStorage.removeItem(AB_ENTWURF(pid)); } catch(_){}
-}
-
 // ── Laden ─────────────────────────────────────────────────────────────────
 async function abKatalogLaden(){
   if(!supabaseClient || !currentUser) return;
@@ -5976,177 +5755,6 @@ async function abKatalogLaden(){
   if(error) throw error;
   abKatalog = data || [];
 }
-async function abDokumenteLaden(pid){
-  abDokumente = [];
-  if(!supabaseClient || !currentUser) return;
-  const { data, error } = await supabaseClient.from('pv_projekt_dokumente').select('*').eq('project_id', pid).order('kategorie').order('erstellt_am');
-  if(error) throw error;
-  abDokumente = data || [];
-}
-
-// ── Reiter zeichnen ───────────────────────────────────────────────────────
-async function anlagenbuchRendern(){
-  const box = g('ab-inhalt');
-  if(!box) return;
-  if(!darf('anlagenbuch')){ box.innerHTML = '<div class="ab-leer">Für das Anlagenbuch fehlt dir die Berechtigung.</div>'; return; }
-  const proj = getCurrentProject();
-  if(!proj){
-    if(!ppkStatusGeladen) await ppkStatusLaden();
-    box.innerHTML = `<div class="ab-leer"><h2>Anlagenbuch</h2><p>Für welches Projekt?</p>${projektAuswahlHtml('ab')}</div>`;
-    return;
-  }
-  // Ablauf: Anlagendoku erst nach abgeschlossenem PPK (Admin darf trotzdem)
-  if(!ppkStatusGeladen) await ppkStatusLaden();
-  if(getCurrentProject() !== proj) return;
-  if(schrittGesperrt(proj, 'ab') && currentUserRole !== 'admin'){ box.innerHTML = schrittGesperrtHtml(proj, 'ab'); return; }
-  // Angaben: eigener, noch nicht hochgeladener Entwurf hat Vorrang
-  abDaten = proj.anlagenbuch ? JSON.parse(JSON.stringify(proj.anlagenbuch)) : abNeu();
-  if(!abDaten.wr) abDaten.wr = {};
-  if(!Array.isArray(abDaten.zusatz)) abDaten.zusatz = [];
-  try {
-    const roh = localStorage.getItem(AB_ENTWURF(proj.id));
-    if(roh){
-      const e = JSON.parse(roh);
-      if(e && e.daten && JSON.stringify(e.daten) !== JSON.stringify(proj.anlagenbuch || null)){
-        abDaten = e.daten;
-        if(typeof e.beschreibung === 'string') proj.beschreibung = e.beschreibung;
-        toast('Nicht hochgeladene Anlagenbuch-Angaben wiederhergestellt');
-        abSpeichernVerzoegert();
-      }
-    }
-  } catch(_){}
-
-  box.innerHTML = '<div class="ab-leer">Lade Anlagenbuch …</div>';
-  try { await Promise.all([abKatalogLaden(), abDokumenteLaden(proj.id), abFirmaLaden(), abPpkLaden(proj.id)]); }
-  catch(e){ console.warn('Anlagenbuch laden:', e); toast('Katalog/Dokumente konnten nicht geladen werden – Netz prüfen'); }
-  if(getCurrentProject() !== proj) return;
-  if(!proj.anlagenbuch && abFirma && abFirma.normen) abDaten.normen = abFirma.normen;
-  if(!abDaten.betrieb) abDaten.betrieb = {};
-  if(!abDaten.betrieb.notfall) abDaten.betrieb.notfall = AB_BETRIEB.notfall;
-  if(!abDaten.betrieb.wartung) abDaten.betrieb.wartung = AB_BETRIEB[projektBereich(proj)] || AB_BETRIEB.gewerbe;
-  abWrVorschlaege();
-  abZeichnen();
-}
-
-// Wechselrichter automatisch dem Katalog zuordnen, wenn der Name passt
-function abWrVorschlaege(){
-  const plan = getCurrentPlan();
-  let geaendert = false;
-  Object.keys(plan).forEach(wr => {
-    if(abDaten.wr[wr]) return;
-    const name = String((plan[wr] && plan[wr].name) || '').toLowerCase().replace(/\s+/g, '');
-    if(!name) return;
-    const treffer = wrKatalogTreffer(name);
-    if(treffer){ abDaten.wr[wr] = treffer.id; geaendert = true; }
-  });
-  // Modul aus der Matrix uebernehmen, solange im Anlagenbuch keins gewaehlt ist
-  const proj = getCurrentProject();
-  // Angaben aus dem PPK (Elektriker) in leere Felder – vor den Projektdaten
-  const ausPpk = abPpkAuto();
-  if(ausPpk){ geaendert = true; setTimeout(() => toast(`${ausPpk} ${ausPpk === 1 ? 'Angabe' : 'Angaben'} aus dem PPK übernommen`), 400); }
-  // Betreiber, Kontakt und Adresse aus den Projektdaten
-  const st = proj && proj.stamm;
-  if(st){
-    const setzeLeer = (pfad, wert) => { if(wert && !abWert(pfad)){ abSetzen(pfad, wert); geaendert = true; } };
-    setzeLeer('betreiber.name', st.kunde);
-    setzeLeer('betreiber.kontakt', [st.ansprechpartner, st.telefon, st.email].filter(Boolean).join(', '));
-    setzeLeer('standort.adresse', stammAdresse(st, '\n'));
-    setzeLeer('betreiber.adresse', stammAdresse(st, '\n'));
-  }
-  if(proj && proj.modul_komp && abKomp(proj.modul_komp) && !(abDaten.modul && abDaten.modul.komponente)){
-    abSetzen('modul.komponente', proj.modul_komp); geaendert = true;
-  }
-  if(geaendert && abDarfAendern()) abSpeichernVerzoegert();
-}
-
-function abFeldHtml([pfad, label, typ, opt]){
-  const wert = abWert(pfad);
-  const dis = abDarfAendern() ? '' : ' disabled';
-  const brt = (typ === 'area') ? ' ab-breit' : '';
-  if(pfad === '@wr') return abWrTabelleHtml();
-  if(pfad === '@messgeraet'){
-    const liste = messgeraeteListe();
-    if(!liste.length) return '';
-    return `<label class="ab-feld"><span>${esc(label)}</span><select class="sp-inp" data-ab-mg${dis}><option value="">– übernehmen aus … –</option>`
-      + liste.map(m => `<option value="${esc(m.id)}">${esc(messgeraetName(m))}</option>`).join('') + '</select></label>';
-  }
-  if(pfad === '@firma') return abFirmaUebersichtHtml();
-  if(pfad === '@unterschrift') return abUnterschriftHtml();
-  // Aufstellungsort/Lueftung nur, wenn ein Speicher gewaehlt ist
-  if(/^speicher\.(ort|lueftung)$/.test(pfad) && !abWert('speicher.komponente')) return '';
-  if(typ === 'vs'){
-    const id = 'ab-vs-' + pfad.replace(/[^a-z0-9]/gi, '_');
-    return `<label class="ab-feld"><span>${esc(label)}</span><input type="text" class="sp-inp" data-ab="${pfad}" list="${id}" value="${esc(wert)}" placeholder="auswählen oder eintippen"${dis}>`
-      + `<datalist id="${id}">${(VORSCHLAG[opt] || []).map(o => `<option value="${esc(o)}">`).join('')}</datalist></label>`;
-  }
-  if(pfad === '@foto') return '<div class="ab-breit" id="ab-fotos"><span class="ab-feld-titel">Anlagenfoto (Deckblatt)</span><p class="ab-klein">Fotos werden geladen …</p></div>';
-  if(typ === 'area'){
-    return `<label class="ab-feld${brt}"><span>${esc(label)}</span><textarea class="sp-inp" rows="3" data-ab="${pfad}" placeholder="${esc(opt || '')}"${dis}>${esc(wert)}</textarea></label>`;
-  }
-  if(typ === 'select'){
-    return `<label class="ab-feld"><span>${esc(label)}</span><select class="sp-inp" data-ab="${pfad}"${dis}>`
-      + ['', ...opt].map(o => `<option value="${esc(o)}"${o === wert ? ' selected' : ''}>${esc(o || '– bitte wählen –')}</option>`).join('')
-      + '</select></label>';
-  }
-  if(typ === 'katalog'){
-    const liste = abKatalog.filter(k => k.kategorie === opt);
-    return `<label class="ab-feld"><span>${esc(label)}</span><select class="sp-inp" data-ab="${pfad}"${dis}>`
-      + `<option value="">${liste.length ? '– keine Auswahl –' : '– Katalog ist leer –'}</option>`
-      + liste.map(k => `<option value="${k.id}"${k.id === wert ? ' selected' : ''}>${esc(abKompName(k))}</option>`).join('')
-      + '</select></label>';
-  }
-  if(typ === 'check'){
-    return `<label class="ab-check"><input type="checkbox" data-ab="${pfad}"${wert ? ' checked' : ''}${dis}> <span>${esc(label)}</span></label>`;
-  }
-  const art = typ === 'date' ? 'date' : 'text';
-  const im = typ === 'num' ? ' inputmode="decimal"' : '';
-  let hinweis = '';
-  if(typ === 'zp'){
-    const z = String(wert || '').replace(/\s+/g, '');
-    hinweis = `<small class="ab-hinweis" data-zp>${z ? (/^AT[0-9A-Z]{31}$/i.test(z) ? 'Gültiges Format' : 'Format: AT + 31 Zeichen (33 gesamt)') : ''}</small>`;
-  }
-  return `<label class="ab-feld"><span>${esc(label)}</span><input type="${art}" class="sp-inp" data-ab="${pfad}"${im} value="${esc(wert)}" placeholder="${esc(typ !== 'zp' ? (opt || '') : 'AT0010000000000000001000000000000')}"${dis}>${hinweis}</label>`;
-}
-
-function abWrTabelleHtml(){
-  const plan = getCurrentPlan();
-  const dis = abDarfAendern() ? '' : ' disabled';
-  const liste = abKatalog.filter(k => k.kategorie === 'wechselrichter');
-  const zeilen = Object.keys(plan).map(Number).sort((a, b) => a - b).map(wr => {
-    const ids = Object.keys(APP_STATE).filter(id => id.split('.')[0] === String(wr) && APP_STATE[id].stat === 'JA');
-    const k = abKomp(abDaten.wr[wr]);
-    return `<tr><td>WR ${wr}</td><td>${esc((plan[wr] && plan[wr].name) || '—')}</td><td class="z">${ids.length}</td>
-      <td><select class="sp-inp" data-ab="wr.${wr}"${dis}><option value="">${liste.length ? '– Typ wählen –' : '– Katalog ist leer –'}</option>
-      ${liste.map(x => `<option value="${x.id}"${x.id === abDaten.wr[wr] ? ' selected' : ''}>${esc(abKompName(x))}</option>`).join('')}</select></td>
-      <td class="klein">${k ? esc([k.daten && k.daten.leistung_kw ? k.daten.leistung_kw + ' kW' : '', k.daten && k.daten.ip].filter(Boolean).join(' · ')) : ''}</td></tr>`;
-  }).join('');
-  return `<div class="ab-breit ab-wr"><span class="ab-feld-titel">Wechselrichter (aus dem Projekt)</span>
-    <table class="ab-tabelle"><thead><tr><th>Nr.</th><th>Bezeichnung</th><th class="z">Strings</th><th>Typ aus Katalog</th><th>Daten</th></tr></thead>
-    <tbody>${zeilen || '<tr><td colspan="5">Keine Wechselrichter im Projekt</td></tr>'}</tbody></table></div>`;
-}
-
-function abDokumenteHtml(){
-  const auto = abAutoDatenblaetter();
-  const autoIds = new Set(auto.map(a => a.k.id));
-  const zusatzListe = abKatalog.filter(k => k.pfad && !autoIds.has(k.id) && k.kategorie !== 'stempel');
-  const darfDok = abDarfAendern();
-  return `
-    ${darf('katalog') ? '<p class="ab-klein">Neue Module, Wechselrichter usw. legst du im Reiter <a href="#" onclick="switchMainTab(\'komponenten\');return false;">Komponenten</a> an.</p>' : ''}
-    <div class="ab-unter">Datenblätter aus den gewählten Komponenten</div>
-    ${auto.length ? `<ul class="ab-liste">${auto.map(a => `<li><span>${esc(AB_KAT[a.k.kategorie])}: ${esc(abKompName(a.k))}</span>
-        ${a.k.pfad ? '<span class="ab-ok">Datenblatt vorhanden</span>' : '<span class="ab-fehlt">kein Datenblatt im Katalog</span>'}</li>`).join('')}</ul>`
-      : '<p class="ab-klein">Noch keine Komponenten gewählt.</p>'}
-    <div class="ab-unter">Weitere Datenblätter aus dem Katalog</div>
-    ${zusatzListe.length ? zusatzListe.map(k => `<label class="ab-check"><input type="checkbox" data-ab-zusatz="${k.id}"${abDaten.zusatz.includes(k.id) ? ' checked' : ''}${darfDok ? '' : ' disabled'}>
-        <span>${esc(AB_KAT[k.kategorie])}: ${esc(abKompName(k))}</span></label>`).join('') : '<p class="ab-klein">Keine weiteren Datenblätter im Katalog.</p>'}
-    <div class="ab-unter">Projekt-Dokumente (Schaltplan, Stringplan, Zertifikate …)</div>
-    ${abDokumente.length ? `<ul class="ab-liste">${abDokumente.map(d => `<li><span>${esc(AB_DOK_KAT[d.kategorie] || d.kategorie)}: ${esc(d.titel)}</span>
-        <span class="ab-aktionen"><button type="button" class="btn btn-ghost ab-mini" onclick="abDokOeffnen('${d.id}')">Ansehen</button>
-        ${darfDok ? `<button type="button" class="btn btn-ghost ab-mini ab-gefahr" onclick="abDokLoeschen('${d.id}')">Entfernen</button>` : ''}</span></li>`).join('')}</ul>`
-      : '<p class="ab-klein">Noch keine Projekt-Dokumente.</p>'}
-    ${darfDok ? '<button type="button" class="btn btn-ghost" onclick="abDokHochladen()">Dokument hochladen</button>' : ''}`;
-}
-
 function abKatalogHtml(){
   const pflegen = darf('katalog');
   const gruppen = Object.keys(AB_KAT).filter(kat => kat !== 'stempel').map(kat => {
@@ -6163,78 +5771,6 @@ function abKatalogHtml(){
   }).join('');
   return `${gruppen || '<p class="ab-klein">Der Katalog ist noch leer. Lege eure Module, Wechselrichter usw. einmal an – danach sind sie in jedem Projekt auswählbar.</p>'}
     ${pflegen ? '<button type="button" class="btn btn-primary" onclick="abKatalogDialog()">Komponente hinzufügen</button>' : ''}`;
-}
-
-function abZeichnen(){
-  const box = g('ab-inhalt');
-  const proj = getCurrentProject();
-  if(!box || !proj || !abDaten) return;
-  setTimeout(() => pdfArchivZeigen('ab-archiv', proj.id, 'Anlagenbuch'), 0);
-  const gesperrt = !abDarfAendern();
-  box.innerHTML = `
-    ${schrittLeisteHtml(proj, 'ab')}
-    <div class="ab-kopf">
-      <div><h1>Anlagenbuch</h1><p>${esc(proj.name)} · ${esc(BEREICHE[abBereich()] ? BEREICHE[abBereich()].name : '')} · Dokumentation nach ÖVE/ÖNORM E 8101</p>
-        <p class="ab-klein">Umfang passend zum Bereich des Projekts – Privatanlagen kompakt, Gewerbe und Freifläche ausführlicher. Die Prüf- und Messergebnisse stehen im angehängten PPK.</p></div>
-      <button type="button" class="btn btn-primary ab-erstellen" onclick="anlagenbuchErstellen()">Anlagenbuch erstellen (PDF)</button>
-    </div>
-    ${gesperrt ? '<div class="ab-info">Du kannst das Anlagenbuch nur ansehen.</div>' : ''}
-    ${!(abDaten.unterschrift && abDaten.unterschrift.dataUrl) && !gesperrt ? `<div class="ab-sig-offen"><span>${ICON.pencil} Die rechtliche Bestätigung ist noch nicht unterschrieben.</span>
-      <button type="button" class="btn btn-primary ab-mini" onclick="abZurUnterschrift()">Jetzt unterschreiben</button></div>` : ''}
-    <div class="ab-ppk-leiste"><span>${ICON.check} Prüfbefund: das abgeschlossene PPK wird beim Erstellen hinten angehängt.</span>
-      ${abPpk && !gesperrt ? `<button type="button" class="btn btn-ghost ab-mini" onclick="abPpkDialog()">${ICON.refresh} Angaben aus dem PPK übernehmen</button>` : ''}</div>
-    ${schrittGesperrt(proj, 'ab') ? '<div class="ab-info">Das PPK ist noch nicht abgeschlossen – als Admin trotzdem geöffnet.</div>' : ''}
-    <div class="ab-status" id="ab-status" hidden></div>
-    <div id="ab-archiv"></div>
-    ${abKapitelFuer(abBereich()).map((k, i) => `<details class="ab-kapitel"${i === 0 ? ' open' : ''}><summary><span class="ab-nr">${i + 1}</span>${esc(k.titel)}</summary>
-      <div class="ab-raster">${k.felder.map(abFeldHtml).join('')}</div></details>`).join('')}
-    <details class="ab-kapitel"><summary><span class="ab-nr">A</span>Datenblätter & Dokumente</summary><div class="ab-block">${abDokumenteHtml()}</div></details>
-    <div class="ab-fuss"><button type="button" class="btn btn-primary" onclick="anlagenbuchErstellen()">Anlagenbuch erstellen (PDF)</button></div>`;
-  abFotoWahlZeichnen();
-  abSigEinrichten();
-}
-
-// Eingaben speichern (ein Listener fuer alles)
-document.addEventListener('input', e => abEingabe(e));
-document.addEventListener('change', e => abEingabe(e));
-function abEingabe(e){
-  const el = e.target;
-  if(!el || !el.closest || !el.closest('#ab-inhalt') || !abDaten) return;
-  if(!abDarfAendern()) return;
-  if(el.dataset.abZusatz){
-    const id = el.dataset.abZusatz;
-    abDaten.zusatz = abDaten.zusatz.filter(x => x !== id);
-    if(el.checked) abDaten.zusatz.push(id);
-    if(e.type === 'change') abSpeichernVerzoegert();
-    return;
-  }
-  if(el.dataset.abMg !== undefined){
-    if(e.type !== 'change') return;
-    const m = messgeraeteListe().find(x => x.id === el.value);
-    if(!m) return;
-    abSetzen('pruefung.geraet', messgeraetName(m));
-    if(m.kal) abSetzen('pruefung.kalibrierung', m.kal);
-    abSpeichernVerzoegert();
-    abZeichnenBehalten();
-    return;
-  }
-  const pfad = el.dataset.ab;
-  if(!pfad) return;
-  // Textfelder bei jeder Eingabe, Auswahl/Checkbox bei Aenderung
-  if(e.type === 'input' && (el.tagName === 'SELECT' || el.type === 'checkbox')) return;
-  abSetzen(pfad, el.type === 'checkbox' ? el.checked : el.value);
-  if(pfad === 'zaehlpunkt'){
-    const h = el.parentElement.querySelector('[data-zp]');
-    const z = el.value.replace(/\s+/g, '');
-    if(h) h.textContent = z ? (/^AT[0-9A-Z]{31}$/i.test(z) ? 'Gültiges Format' : 'Format: AT + 31 Zeichen (33 gesamt)') : '';
-  }
-  abSpeichernVerzoegert();
-  if(el.tagName === 'SELECT' && (pfad.endsWith('.komponente') || pfad.startsWith('wr.'))){
-    // Datenblatt-Liste und WR-Daten aktualisieren
-    const offen = [...document.querySelectorAll('#ab-inhalt details.ab-kapitel')].map(d => d.open);
-    abZeichnen();
-    document.querySelectorAll('#ab-inhalt details.ab-kapitel').forEach((d, i) => { d.open = !!offen[i]; });
-  }
 }
 
 // ── Katalog pflegen ───────────────────────────────────────────────────────
@@ -6326,7 +5862,7 @@ function abKatalogDialog(id){
       schliessen();
       toast('Komponente gespeichert');
       await abKatalogLaden();
-      abZeichnenBehalten();
+      komponentenZeichnen();
     } catch(e){
       btn.disabled = false; btn.textContent = 'Speichern';
       toastError('Speichern fehlgeschlagen', e);
@@ -6339,113 +5875,17 @@ function abKatalogDialog(id){
 async function abKatalogLoeschen(id){
   const k = abKomp(id);
   if(!k || !darf('katalog')) return;
-  if(!(await appFrage(`Komponente löschen?\n\n„${abKompName(k)}“ wird aus dem Katalog gelöscht. In Projekten, in denen sie ausgewählt ist, fehlt sie danach im Anlagenbuch.`))) return;
+  if(!(await appFrage(`Komponente löschen?\n\n„${abKompName(k)}“ wird aus dem Katalog gelöscht.`))) return;
   try {
     const { error } = await supabaseClient.from('pv_komponenten').delete().eq('id', id);
     if(error) throw error;
     if(k.pfad) await supabaseClient.storage.from(AB_BUCKET).remove([k.pfad]);
     toast('Komponente gelöscht');
     await abKatalogLaden();
-    abZeichnenBehalten();
+    komponentenZeichnen();
   } catch(e){ toastError('Löschen fehlgeschlagen', e); }
 }
 
-function abZeichnenBehalten(){
-  if(document.body.classList.contains('tab-komponenten')) return komponentenZeichnen();
-  const offen = [...document.querySelectorAll('#ab-inhalt details.ab-kapitel')].map(d => d.open);
-  abZeichnen();
-  document.querySelectorAll('#ab-inhalt details.ab-kapitel').forEach((d, i) => { d.open = !!offen[i]; });
-}
-
-// ── Projekt-Dokumente ─────────────────────────────────────────────────────
-function abDokHochladen(){
-  const proj = getCurrentProject();
-  if(!proj || !abDarfAendern()) return toast('Keine Berechtigung');
-  const ov = document.createElement('div');
-  ov.className = 'app-dialog-overlay';
-  ov.innerHTML = `<div class="app-dialog ab-dialog" role="dialog" aria-modal="true" aria-labelledby="abd-titel">
-      <h2 id="abd-titel">Dokument hochladen</h2>
-      <div class="ab-raster ab-raster-eng">
-        <label class="ab-feld"><span>Art</span><select class="sp-inp" id="abd-kat">
-          ${Object.keys(AB_DOK_KAT).map(x => `<option value="${x}">${esc(AB_DOK_KAT[x])}</option>`).join('')}</select></label>
-        <label class="ab-feld"><span>Titel</span><input class="sp-inp" id="abd-titel-in" maxlength="120" placeholder="z. B. Schaltplan DC"></label>
-        <label class="ab-feld ab-breit"><span>Datei (PDF oder Bild, max. 25 MB)</span><input type="file" id="abd-datei" accept="application/pdf,image/jpeg,image/png"></label>
-      </div>
-      <div class="app-dialog-knoepfe"><button type="button" class="btn btn-ghost" data-a="nein">Abbrechen</button>
-        <button type="button" class="btn btn-primary" data-a="ja">Hochladen</button></div>
-    </div>`;
-  const schliessen = () => ov.remove();
-  ov.addEventListener('click', e => { if(e.target === ov) schliessen(); });
-  ov.querySelector('[data-a="nein"]').addEventListener('click', schliessen);
-  ov.querySelector('#abd-datei').addEventListener('change', e => {
-    const t = ov.querySelector('#abd-titel-in');
-    const f = e.target.files[0];
-    if(f && !t.value) t.value = f.name.replace(/\.[^.]+$/, '');
-  });
-  ov.querySelector('[data-a="ja"]').addEventListener('click', async () => {
-    const datei = ov.querySelector('#abd-datei').files[0];
-    const fehler = abDateiPruefen(datei);
-    if(fehler) return toast(fehler);
-    const titel = ov.querySelector('#abd-titel-in').value.trim() || datei.name;
-    const btn = ov.querySelector('[data-a="ja"]');
-    btn.disabled = true; btn.textContent = 'Lade hoch …';
-    try {
-      const pfad = `${proj.id}/dok/${Date.now()}-${Math.random().toString(36).slice(2, 8)}.${abDateiEndung(datei)}`;
-      await abHochladen(pfad, datei);
-      const { error } = await supabaseClient.from('pv_projekt_dokumente').insert({
-        project_id: proj.id, titel, kategorie: ov.querySelector('#abd-kat').value, pfad,
-        dateiname: datei.name, groesse: datei.size, mime: datei.type, erstellt_von: currentUser.id
-      });
-      if(error){ await supabaseClient.storage.from(AB_BUCKET).remove([pfad]); throw error; }
-      schliessen();
-      toast('Dokument hochgeladen');
-      await abDokumenteLaden(proj.id);
-      abZeichnenBehalten();
-    } catch(e){
-      btn.disabled = false; btn.textContent = 'Hochladen';
-      toastError('Hochladen fehlgeschlagen', e);
-    }
-  });
-  document.body.appendChild(ov);
-}
-async function abDokOeffnen(id){
-  const d = abDokumente.find(x => x.id === id);
-  if(!d) return;
-  const w = window.open('', '_blank');
-  try { const url = await abDateiLink(d.pfad); if(w) w.location = url; else location.assign(url); }
-  catch(e){ if(w) w.close(); toastError('Dokument konnte nicht geöffnet werden', e); }
-}
-async function abDokLoeschen(id){
-  const d = abDokumente.find(x => x.id === id);
-  const proj = getCurrentProject();
-  if(!d || !proj || !abDarfAendern()) return;
-  if(!(await appFrage(`Dokument entfernen?\n\n„${d.titel}“ wird aus dem Projekt gelöscht.`))) return;
-  try {
-    const { error } = await supabaseClient.from('pv_projekt_dokumente').delete().eq('id', id);
-    if(error) throw error;
-    await supabaseClient.storage.from(AB_BUCKET).remove([d.pfad]);
-    toast('Dokument entfernt');
-    await abDokumenteLaden(proj.id);
-    abZeichnenBehalten();
-  } catch(e){ toastError('Entfernen fehlgeschlagen', e); }
-}
-
-// Datenblaetter der gewaehlten Komponenten (ohne Doppelte)
-function abAutoDatenblaetter(){
-  const ids = [];
-  const dazu = (id, rolle) => { const k = abKomp(id); if(k && !ids.some(x => x.k.id === k.id)) ids.push({ k, rolle }); };
-  if(!abDaten) return ids;
-  dazu(abDaten.modul && abDaten.modul.komponente, 'modul');
-  Object.keys(abDaten.wr || {}).forEach(wr => dazu(abDaten.wr[wr], 'wr'));
-  dazu(abDaten.speicher && abDaten.speicher.komponente, 'speicher');
-  dazu(abDaten.montage && abDaten.montage.komponente, 'montage');
-  dazu(abDaten.ueberspannung && abDaten.ueberspannung.komponente, 'schutz');
-  return ids;
-}
-
-// ══════════════════════════════════════════════════════════════════════════
-//   PDF-ERZEUGUNG
-// ══════════════════════════════════════════════════════════════════════════
 function abPdfLibLaden(){
   if(window.PDFLib) return Promise.resolve(window.PDFLib);
   return new Promise((res, rej) => {
@@ -6457,598 +5897,9 @@ function abPdfLibLaden(){
   });
 }
 
-// Standardschrift (WinAnsi): Zeichen ausserhalb ersetzen
-const AB_WINANSI = '€‚ƒ„…†‡ˆ‰Š‹ŒŽ‘’“”•–—˜™š›œžŸ';
-function abPdfText(t){
-  return String(t ?? '')
-    .replace(/Ω/g, 'Ohm').replace(/→/g, '->').replace(/≤/g, '<=').replace(/≥/g, '>=')
-    .replace(/[\t  ]/g, ' ')
-    .replace(/./gu, ch => {
-      const c = ch.codePointAt(0);
-      if((c >= 32 && c <= 126) || (c >= 160 && c <= 255) || AB_WINANSI.includes(ch)) return ch;
-      return c === 10 ? ch : '?';
-    });
-}
-function abUmbrechen(text, font, size, maxW){
-  const out = [];
-  String(text).split('\n').forEach(abs => {
-    let zeile = '';
-    abs.split(/\s+/).filter(w => w !== '').forEach(wort => {
-      let w = wort;
-      const probe = zeile ? zeile + ' ' + w : w;
-      if(font.widthOfTextAtSize(probe, size) <= maxW){ zeile = probe; return; }
-      if(zeile) out.push(zeile);
-      while(font.widthOfTextAtSize(w, size) > maxW && w.length > 1){
-        let i = w.length - 1;
-        while(i > 1 && font.widthOfTextAtSize(w.slice(0, i), size) > maxW) i--;
-        out.push(w.slice(0, i)); w = w.slice(i);
-      }
-      zeile = w;
-    });
-    out.push(zeile);
-  });
-  return out;
-}
-
-class AbPdf {
-  constructor(L, pdf, fR, fB, kopfText){
-    this.L = L; this.pdf = pdf; this.fR = fR; this.fB = fB; this.kopfText = kopfText;
-    this.W = 595.28; this.H = 841.89; this.rl = 52; this.rr = 52; this.ro = 66; this.ru = 60;
-    this.page = null; this.y = 0; this.kapitel = [];
-  }
-  get breite(){ return this.W - this.rl - this.rr; }
-  farbe(hex){ const n = parseInt(hex.slice(1), 16); return this.L.rgb(((n >> 16) & 255) / 255, ((n >> 8) & 255) / 255, (n & 255) / 255); }
-  text(t, x, y, size, font, farbe = '#18181b'){ this.page.drawText(abPdfText(t), { x, y, size, font, color: this.farbe(farbe) }); }
-  linie(y, farbe = '#e4e4e7', dicke = 0.5){ this.page.drawLine({ start: { x: this.rl, y }, end: { x: this.W - this.rr, y }, thickness: dicke, color: this.farbe(farbe) }); }
-  seite(){
-    this.page = this.pdf.addPage([this.W, this.H]);
-    this.y = this.H - this.ro;
-    this.text(this.kopfText, this.rl, this.H - 36, 7.5, this.fR, '#6b6b73');
-    this.page.drawLine({ start: { x: this.rl, y: this.H - 42 }, end: { x: this.W - this.rr, y: this.H - 42 }, thickness: 1.2, color: this.farbe('#93BD14') });
-    this.logoKopf();
-    return this.page;
-  }
-  // Firmenlogo klein oben rechts auf jeder Inhaltsseite
-  logoKopf(){
-    if(!this.logo) return;
-    const h = 18, w = this.logo.width * h / this.logo.height;
-    this.page.drawImage(this.logo, { x: this.W - this.rr - w, y: this.H - 40 + 2, width: w, height: h });
-  }
-  platz(h){ if(this.y - h < this.ru) this.seite(); }
-  neuesKapitel(titel){
-    this.seite();
-    this.kapitel.push({ titel, seite: this.pdf.getPageCount() });
-    this.text(titel, this.rl, this.y - 6, 17, this.fB);
-    this.y -= 32;
-  }
-  ueberschrift(t){
-    this.platz(44);
-    this.y -= 6;
-    this.text(t, this.rl, this.y - 11, 11, this.fB);
-    this.y -= 18;
-  }
-  absatz(t, { size = 9.5, font = this.fR, farbe = '#18181b', einzug = 0 } = {}){
-    if(!String(t || '').trim()) return;
-    abUmbrechen(abPdfText(t), font, size, this.breite - einzug).forEach(z => {
-      this.platz(size * 1.5);
-      this.text(z, this.rl + einzug, this.y - size, size, font, farbe);
-      this.y -= size * 1.45;
-    });
-    this.y -= 4;
-  }
-  hinweis(t){ this.absatz(t, { size: 8.5, farbe: '#6b6b73' }); }
-  kv(paare){
-    const lw = 170, size = 9, vw = this.breite - lw - 8;
-    const zeilen = paare.filter(p => p && p[1] !== undefined && p[1] !== null && String(p[1]).trim() !== '');
-    if(!zeilen.length){ this.hinweis('Keine Angaben.'); return; }
-    zeilen.forEach(([k, v]) => {
-      const wz = abUmbrechen(abPdfText(v), this.fR, size, vw);
-      const kz = abUmbrechen(abPdfText(k), this.fB, size, lw - 8);
-      const h = Math.max(wz.length, kz.length) * size * 1.4 + 7;
-      this.platz(h);
-      kz.forEach((z, i) => this.text(z, this.rl, this.y - size - 2 - i * size * 1.4, size, this.fB, '#3f3f46'));
-      wz.forEach((z, i) => this.text(z, this.rl + lw, this.y - size - 2 - i * size * 1.4, size, this.fR));
-      this.y -= h;
-      this.linie(this.y + 2);
-    });
-    this.y -= 8;
-  }
-  zelle(t, x, w, y, size, font, farbe, rechts){
-    let s = abPdfText(t ?? '');
-    let n = 0;
-    while(s.length > 1 && font.widthOfTextAtSize(s, size) > w - 8 && n++ < 200) s = s.slice(0, -2) + '…';
-    const tw = font.widthOfTextAtSize(s, size);
-    this.page.drawText(s, { x: rechts ? x + w - 4 - tw : x + 4, y, size, font, color: this.farbe(farbe) });
-  }
-  tabelle(spalten, zeilen){
-    const size = 8, summe = spalten.reduce((s, c) => s + c.w, 0);
-    const br = spalten.map(c => c.w / summe * this.breite);
-    const xs = []; let x = this.rl; br.forEach(b => { xs.push(x); x += b; });
-    const kopf = () => {
-      this.platz(34);
-      this.page.drawRectangle({ x: this.rl, y: this.y - 16, width: this.breite, height: 16, color: this.farbe('#f4f4f5') });
-      spalten.forEach((c, i) => this.zelle(c.t, xs[i], br[i], this.y - 11, size, this.fB, '#3f3f46', c.r));
-      this.y -= 16;
-    };
-    kopf();
-    zeilen.forEach(z => {
-      if(this.y - 14 < this.ru){ this.seite(); kopf(); }
-      z.forEach((zelle, i) => {
-        const o = (zelle && typeof zelle === 'object') ? zelle : { t: zelle };
-        if(o.hinter) this.page.drawRectangle({ x: xs[i], y: this.y - 14, width: br[i], height: 14, color: this.farbe(o.hinter) });
-        this.zelle(o.t, xs[i], br[i], this.y - 10, size, o.fett ? this.fB : this.fR, o.farbe || '#18181b', spalten[i].r);
-      });
-      this.y -= 14;
-      this.linie(this.y, '#ececef', 0.4);
-    });
-    this.y -= 10;
-  }
-  haken(label, an){
-    this.platz(16);
-    const y = this.y - 11;
-    this.page.drawRectangle({ x: this.rl, y: y - 1, width: 9, height: 9, borderColor: this.farbe('#52525b'), borderWidth: 0.8 });
-    if(an){
-      this.page.drawLine({ start: { x: this.rl + 1.8, y: y + 3.5 }, end: { x: this.rl + 3.8, y: y + 1.2 }, thickness: 1.3, color: this.farbe('#15803d') });
-      this.page.drawLine({ start: { x: this.rl + 3.8, y: y + 1.2 }, end: { x: this.rl + 7.6, y: y + 7 }, thickness: 1.3, color: this.farbe('#15803d') });
-    }
-    this.text(label, this.rl + 16, y, 9.5, this.fR);
-    this.y -= 16;
-  }
-  bild(img, maxW, maxH, x = this.rl){
-    const s = Math.min(maxW / img.width, maxH / img.height, 10);
-    const w = img.width * s, h = img.height * s;
-    this.page.drawImage(img, { x, y: this.y - h, width: w, height: h });
-    return h;
-  }
-}
-
-async function abBytes(url){
-  const r = await fetch(url);
-  if(!r.ok) throw new Error('HTTP ' + r.status);
-  return new Uint8Array(await r.arrayBuffer());
-}
-async function abBildEinbetten(pdf, bytes){
-  const png = bytes[0] === 0x89 && bytes[1] === 0x50;
-  if(png) return pdf.embedPng(bytes);
-  // Handy-Fotos liegen oft quer im JPEG und tragen nur eine Dreh-Angabe (EXIF).
-  // Browser beachten sie, pdf-lib nicht – daher vorher aufrichten.
-  if(jpegAusrichtung(bytes) !== 1){
-    try { return pdf.embedJpg(await jpegAufrichten(bytes)); } catch(e){ console.warn('Bild aufrichten:', e); }
-  }
-  return pdf.embedJpg(bytes);
-}
-// EXIF-Ausrichtung eines JPEG (1 = normal, 3 = 180°, 6 = 90° rechts, 8 = 90° links …)
-function jpegAusrichtung(b){
-  if(!b || b[0] !== 0xFF || b[1] !== 0xD8) return 1;
-  let i = 2;
-  while(i + 9 < b.length){
-    if(b[i] !== 0xFF) return 1;
-    const marker = b[i + 1], laenge = (b[i + 2] << 8) | b[i + 3];
-    if(marker === 0xDA) return 1;   // ab hier Bilddaten
-    if(marker === 0xE1 && b[i + 4] === 0x45 && b[i + 5] === 0x78 && b[i + 6] === 0x69 && b[i + 7] === 0x66){
-      const t = i + 10;   // TIFF-Kopf
-      const le = b[t] === 0x49;
-      const u16 = o => le ? (b[o] | (b[o + 1] << 8)) : ((b[o] << 8) | b[o + 1]);
-      const u32 = o => (le ? (b[o] | (b[o + 1] << 8) | (b[o + 2] << 16) | (b[o + 3] << 24)) : ((b[o] << 24) | (b[o + 1] << 16) | (b[o + 2] << 8) | b[o + 3])) >>> 0;
-      const ifd = t + u32(t + 4);
-      if(ifd + 2 > b.length) return 1;
-      const n = u16(ifd);
-      for(let k = 0; k < n; k++){
-        const e = ifd + 2 + k * 12;
-        if(e + 10 > b.length) break;
-        if(u16(e) === 0x0112){ const o = u16(e + 8); return o >= 1 && o <= 8 ? o : 1; }
-      }
-      return 1;
-    }
-    i += 2 + laenge;
-  }
-  return 1;
-}
-// Bild ueber den Browser (der die Dreh-Angabe beachtet) neu als JPEG zeichnen
-async function jpegAufrichten(bytes){
-  const url = URL.createObjectURL(new Blob([bytes], { type: 'image/jpeg' }));
-  try {
-    const img = await new Promise((ok, fehler) => { const i = new Image(); i.onload = () => ok(i); i.onerror = fehler; i.src = url; });
-    const c = document.createElement('canvas');
-    c.width = img.naturalWidth; c.height = img.naturalHeight;
-    const ctx = c.getContext('2d');
-    ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, c.width, c.height);
-    ctx.drawImage(img, 0, 0);
-    const blob = await new Promise(ok => c.toBlob(ok, 'image/jpeg', 0.92));
-    return new Uint8Array(await blob.arrayBuffer());
-  } finally {
-    URL.revokeObjectURL(url);
-  }
-}
-
-function abStatus(t){
-  const el = g('ab-status');
-  if(!el) return;
-  el.hidden = !t;
-  el.textContent = t || '';
-}
-
-async function anlagenbuchErstellen(){
-  if(!darf('anlagenbuch')) return toast('Keine Berechtigung');
-  const proj = getCurrentProject();
-  if(!proj || !abDaten) return toast('Bitte zuerst ein Projekt öffnen');
-  try { await fotoListeLaden(proj.id); pflichtAusListe(proj.id); } catch(_){}
-  const fehlen = pflichtOffen(proj);
-  if(fehlen.length && !await appFrage(`Es fehlen noch ${fehlen.length} Pflichtfotos:\n${fehlen.slice(0, 8).map(x => '• ' + x.titel).join('\n')}${fehlen.length > 8 ? '\n…' : ''}\n\nAnlagenbuch trotzdem erstellen?`)) return;
-  if(!(abDaten.unterschrift && abDaten.unterschrift.dataUrl)
-    && !await appFrage('Die rechtliche Bestätigung ist noch nicht unterschrieben.\n\nTrotzdem erstellen? Das Unterschriftsfeld bleibt dann für eine handschriftliche Unterschrift frei.')) return;
-  // Pruefbefund: das zuletzt abgelegte PPK-PDF wird hinten angehaengt
-  let ppkPdf = null;
-  try { ppkPdf = await abPpkPdfLaden(proj.id); } catch(e){ console.warn('PPK-PDF:', e); }
-  if(!ppkPdf && !await appFrage('Im Projekt liegt noch kein abgeschlossenes PPK als PDF.\n\nDer Prüfbefund fehlt dann im Anlagenbuch. Trotzdem erstellen?')) return;
-  const knoepfe = [...document.querySelectorAll('#ab-inhalt .ab-erstellen, #ab-inhalt .ab-fuss .btn')];
-  knoepfe.forEach(b => b.disabled = true);
-  const hinweise = [];
-  try {
-    abStatus('PDF-Bibliothek wird geladen …');
-    const L = await abPdfLibLaden();
-    const pdf = await L.PDFDocument.create();
-    const fR = await pdf.embedFont(L.StandardFonts.Helvetica);
-    const fB = await pdf.embedFont(L.StandardFonts.HelveticaBold);
-    const heute = new Date().toLocaleDateString('de-AT', { day: '2-digit', month: '2-digit', year: 'numeric' });
-    const datum = iso => iso ? new Date(iso).toLocaleDateString('de-AT', { day: '2-digit', month: '2-digit', year: 'numeric' }) : '';
-    const plan = getCurrentPlan();
-    const d = abDaten;
-    const doc = new AbPdf(L, pdf, fR, fB, `Anlagenbuch · ${proj.name}`);
-    const modul = abKomp(d.modul && d.modul.komponente);
-    const md = (modul && modul.daten) || {};
-    const wp = abZahl(md.wp) || getCurrentWp();
-    const aktive = getAllFullIds().filter(id => APP_STATE[id] && APP_STATE[id].stat === 'JA');
-    const module = aktive.reduce((s, id) => s + (Number(APP_STATE[id].mod) || 0), 0);
-    const kwp = (module * wp / 1000);
-    const wrNrn = Object.keys(plan).map(Number).sort((a, b) => a - b);
-    const fmt = (n, st = 2) => (n === null || n === undefined || isNaN(n)) ? '' : Number(n).toLocaleString('de-AT', { minimumFractionDigits: st, maximumFractionDigits: st });
-
-    // Bilder laden
-    abStatus('Fotos werden geladen …');
-    const logoEl = document.querySelector('#auth-gate .brand-logo--light');
-    let logo = null;
-    try { if(abFirma && abFirma.logo) logo = await abBildEinbetten(pdf, await abBytes(await abDateiLink(abFirma.logo))); } catch(_){ hinweise.push('Firmenlogo konnte nicht geladen werden'); }
-    try { if(!logo && logoEl) logo = await pdf.embedPng(logoEl.getAttribute('src')); } catch(_){}
-    doc.logo = logo;
-    const fotos = { anlage: null, wr: [], pflicht: [] };
-    if(typeof fotoListeLaden === 'function'){
-      try {
-        await fotoListeLaden(proj.id);
-        const alle = [ANLAGENFOTO, ...wrNrn].flatMap(z => fotoFuerWr(proj.id, z));
-        const pfade = alle.filter(f => !f.wartet).map(f => f.pfad);
-        if(pfade.length) await fotoUrlsHolen(pfade);
-        const an = fotoFuerWr(proj.id, ANLAGENFOTO).filter(f => f.url);
-        if(an.length) fotos.anlage = await abBildEinbetten(pdf, await abBytes((an.find(f => f.pfad === d.anlagenfoto) || an[an.length - 1]).url));
-        for(const wr of wrNrn){
-          for(const f of fotoFuerWr(proj.id, wr).filter(f => f.url)){
-            try { fotos.wr.push({ wr, img: await abBildEinbetten(pdf, await abBytes(f.url)) }); } catch(_){ hinweise.push(`Ein Foto von WR ${wr} konnte nicht geladen werden`); }
-          }
-        }
-        // Pflichtfotos (ohne Anlagenfoto und WR-Fotos – die stehen schon oben)
-        const pfPunkte = pflichtPunkte(proj).filter(x => x.ziel.startsWith('pf_'));
-        const pfPfade = pfPunkte.flatMap(x => fotoFuerWr(proj.id, x.ziel)).filter(f => !f.wartet).map(f => f.pfad);
-        if(pfPfade.length) await fotoUrlsHolen(pfPfade);
-        for(const x of pfPunkte){
-          for(const f of fotoFuerWr(proj.id, x.ziel).filter(f => f.url)){
-            try { fotos.pflicht.push({ titel: x.titel, img: await abBildEinbetten(pdf, await abBytes(f.url)) }); } catch(_){ hinweise.push(`Foto „${x.titel}“ konnte nicht geladen werden`); }
-          }
-        }
-      } catch(e){ hinweise.push('Fotos konnten nicht vollständig geladen werden'); }
-    }
-    const stempelK = abKatalog.find(k => k.kategorie === 'stempel' && k.pfad && /image/.test(k.mime || ''));
-    let stempel = null;
-    if(stempelK){ try { stempel = await abBildEinbetten(pdf, await abBytes(await abDateiLink(stempelK.pfad))); } catch(_){ hinweise.push('Firmenstempel konnte nicht geladen werden'); } }
-    // Rechtliche Bestaetigung: im Anlagenbuch geleistete Unterschrift der verantwortlichen Person
-    const abSig = d.unterschrift || {};
-    let unterschrift = null;
-    if(abSig.dataUrl){ try { unterschrift = await pdf.embedPng(abSig.dataUrl); } catch(_){ hinweise.push('Unterschrift konnte nicht eingefügt werden'); } }
-
-    // ── Deckblatt ──
-    abStatus('Seiten werden erstellt …');
-    const deck = pdf.addPage([doc.W, doc.H]);
-    doc.page = deck;
-    deck.drawRectangle({ x: 0, y: doc.H - 10, width: doc.W, height: 10, color: doc.farbe('#93BD14') });
-    if(logo){ const s = Math.min(54 / logo.height, 240 / logo.width); deck.drawImage(logo, { x: doc.rl, y: doc.H - 42 - logo.height * s, width: logo.width * s, height: logo.height * s }); }
-    doc.text('Anlagenbuch', doc.rl, doc.H - 170, 34, fB);
-    const typName = BEREICHE[projektBereich(proj)] ? BEREICHE[projektBereich(proj)].name : '';
-    doc.text(`Photovoltaikanlage${typName ? ' · ' + typName : ''} · Dokumentation nach ÖVE/ÖNORM E 8101`, doc.rl, doc.H - 194, 12, fR, '#52525b');
-    doc.text(proj.name || '', doc.rl, doc.H - 236, 18, fB);
-    const deckInfo = [
-      ['Anlagenbetreiber', d.betreiber && d.betreiber.name],
-      ['Standort', d.standort && d.standort.adresse ? String(d.standort.adresse).replace(/\n/g, ', ') : ''],
-      ['DC-Nennleistung', kwp ? `${fmt(kwp)} kWp` : ''],
-      ['Erstinbetriebnahme', datum(d.inbetriebnahme)]
-    ].filter(x => x[1]);
-    let dy = doc.H - 270;
-    deckInfo.forEach(([k, v]) => { doc.text(k, doc.rl, dy, 9, fR, '#6b6b73'); doc.text(v, doc.rl + 130, dy, 10, fB); dy -= 18; });
-    if(fotos.anlage){
-      const maxW = doc.breite, maxH = 300;
-      const s = Math.min(maxW / fotos.anlage.width, maxH / fotos.anlage.height);
-      const w = fotos.anlage.width * s, h = fotos.anlage.height * s;
-      deck.drawImage(fotos.anlage, { x: doc.rl + (maxW - w) / 2, y: dy - 20 - h, width: w, height: h });
-    }
-    deck.drawLine({ start: { x: doc.rl, y: 92 }, end: { x: doc.W - doc.rr, y: 92 }, thickness: 0.6, color: doc.farbe('#e4e4e7') });
-    doc.text(`Errichter: ${abErrichter(d).firma || '—'}`, doc.rl, 74, 9, fR, '#52525b');
-    doc.text(`Erstellt am ${heute} mit SOLPRO Messtool`, doc.rl, 60, 9, fR, '#52525b');
-
-    // Inhaltsverzeichnis: Seite reservieren, spaeter fuellen
-    const tocSeite = pdf.addPage([doc.W, doc.H]);
-
-    // ── Kapitel je nach Anlagentyp (Privat / Gewerbe / Freiflaeche) ──
-    const bereich = projektBereich(proj);
-    const er = abErrichter(d);
-    const pr = d.pruefung || {};
-    let knr = 0;
-    const kap = titel => doc.neuesKapitel(`${++knr}  ${titel}`);
-    const risoWerte = aktive.map(id => abZahl(APP_STATE[id].riso)).filter(v => v !== null);
-    const risoMin = risoWerte.length ? Math.min(...risoWerte) : null;
-    const auff = aktive.filter(id => evaluateString(id).level === 'crit' || getStringStatus(id) === 'ERROR');
-    const fertig = aktive.filter(id => getStringStatus(id) === 'COMPLETE').length;
-    const messungAuto = aktive.length ? (auff.length ? 'nicht i. O.' : (fertig === aktive.length ? 'i. O.' : '')) : '';
-    const erg = v => ({ t: v || '—', farbe: v === 'nicht i. O.' ? '#c8261c' : (v === 'i. O.' ? '#15803d' : '#18181b'), fett: !!v });
-    const bt = d.betrieb || {};
-
-    for(const k of abKapitelFuer(bereich)){
-      if(k.id === 'stamm'){
-        kap(k.titel);
-        doc.ueberschrift('Anlagenbetreiber');
-        doc.kv([['Name', d.betreiber && d.betreiber.name], ['Adresse', d.betreiber && d.betreiber.adresse], ['Kontakt', d.betreiber && d.betreiber.kontakt]]);
-        doc.ueberschrift('Standort');
-        doc.kv([['Anlagenadresse', d.standort && d.standort.adresse], ['Zählpunktnummer', d.zaehlpunkt]]);
-        doc.ueberschrift('Errichtung & Änderungen');
-        doc.kv([['Erstinbetriebnahme', datum(d.inbetriebnahme)], ['Wesentliche Änderungen', d.aenderungen || 'keine']]);
-        doc.ueberschrift('Angewendete Normen und Richtlinien');
-        String(d.normen || (abFirma && abFirma.normen) || AB_NORMEN).split('\n').filter(z => z.trim()).forEach(z => doc.absatz('•  ' + z.trim(), { size: 9.5 }));
-        if(proj.beschreibung){ doc.ueberschrift('Anlagenbeschreibung'); doc.absatz(proj.beschreibung); }
-      }
-
-      else if(k.id === 'anlage'){
-        kap(k.titel);
-        doc.kv([['Anlagentyp', BEREICHE[bereich] ? BEREICHE[bereich].name : ''], ['Betriebsart', d.betriebsart],
-          ['DC-Nennleistung gesamt', kwp ? `${fmt(kwp)} kWp` : ''], ['Anzahl Module', String(module)], ['Anzahl Wechselrichter', String(wrNrn.length)]]);
-        doc.ueberschrift('Solarmodule');
-        doc.kv([['Hersteller', modul && modul.hersteller], ['Typ', modul && modul.typ], ['Nennleistung je Modul', wp ? `${wp} Wp` : ''],
-          ['Modulanzahl', String(module)], ['Gesamtleistung', kwp ? `${fmt(kwp)} kWp` : ''],
-          ['Ausrichtung', d.modul && d.modul.ausrichtung], ['Neigungswinkel', d.modul && d.modul.neigung ? `${d.modul.neigung}°` : '']]);
-        doc.ueberschrift('Modulmontage / Trägersystem');
-        const uk = abKomp(d.montage && d.montage.komponente);
-        doc.kv([['System', uk ? abKompName(uk) : ''], ['Art der Montage', d.montage && d.montage.text]]);
-        doc.ueberschrift('Wechselrichter');
-        doc.tabelle([{ t: 'WR', w: 5 }, { t: 'Bezeichnung', w: 16 }, { t: 'Hersteller / Typ', w: 24 }, { t: 'kW', w: 7, r: 1 }, { t: 'IP', w: 7 },
-          { t: 'MPPT', w: 6, r: 1 }, { t: 'Strings', w: 7, r: 1 }, { t: 'Module', w: 7, r: 1 }, { t: 'kWp DC', w: 9, r: 1 }],
-          wrNrn.map(wr => {
-            const kk = abKomp(d.wr && d.wr[wr]); const kd = (kk && kk.daten) || {};
-            const ids = aktive.filter(id => id.split('.')[0] === String(wr));
-            const m = ids.reduce((s, id) => s + (Number(APP_STATE[id].mod) || 0), 0);
-            return [String(wr), (plan[wr] && plan[wr].name) || '', kk ? abKompName(kk) : '—', kd.leistung_kw || '', kd.ip || '',
-              String((plan[wr] && plan[wr].mppts) || ''), String(ids.length), String(m), fmt(m * wp / 1000)];
-          }));
-        doc.ueberschrift('Stromspeicher');
-        const sp = abKomp(d.speicher && d.speicher.komponente);
-        if(sp){
-          const sd = sp.daten || {};
-          doc.kv([['Hersteller', sp.hersteller], ['Typ', sp.typ], ['Kapazität', sd.kapazitaet ? `${sd.kapazitaet} kWh` : ''],
-            ['Nennspannung', sd.spannung ? `${sd.spannung} V` : ''], ['Aufstellungsort', d.speicher.ort], ['Be- und Entlüftung', d.speicher.lueftung]]);
-        } else doc.hinweis('Kein Stromspeicher vorhanden.');
-      }
-
-      else if(k.id === 'sicherheit'){
-        kap(k.titel);
-        doc.kv([['DC-Freischaltung / Feuerwehrschalter', d.schalter && d.schalter.dc], ['AC-Abschaltung', d.schalter && d.schalter.ac],
-          ['Überspannungsschutz DC-seitig', d.ueberspannung && d.ueberspannung.dc], ['Überspannungsschutz AC-seitig', d.ueberspannung && d.ueberspannung.ac]]);
-        const r11 = d.r11 || {};
-        k.felder.filter(f => f[2] === 'check').forEach(f => doc.haken(f[1], !!r11[f[0].split('.')[1]]));
-      }
-
-      else if(k.id === 'verkabelung'){
-        kap(k.titel);
-        const kb = d.kabel || {};
-        doc.ueberschrift('DC-Leitungen (Solarkabel)');
-        doc.kv([['Kabeltyp', kb.dc_typ], ['Querschnitt', kb.dc_querschnitt ? `${kb.dc_querschnitt} mm²` : ''], ['Leitungslängen', kb.dc_laenge ? `${kb.dc_laenge} m` : ''], ['Verlegeart', kb.dc_verlegung]]);
-        doc.ueberschrift('AC-Zuleitung');
-        doc.kv([['Kabeltyp', kb.ac_typ], ['Querschnitt', kb.ac_querschnitt ? `${kb.ac_querschnitt} mm²` : ''], ['Leitungslänge', kb.ac_laenge ? `${kb.ac_laenge} m` : ''], ['Verlegeart', kb.ac_verlegung]]);
-        doc.ueberschrift('Schalteinrichtungen');
-        doc.kv([['DC-Freischaltung', d.schalter && d.schalter.dc], ['AC-seitige Netztrennung', d.schalter && d.schalter.ac]]);
-        doc.ueberschrift('Überspannungs- und Blitzschutz (OVE R 6-2-1 / R 6-2-2)');
-        const ab = abKomp(d.ueberspannung && d.ueberspannung.komponente);
-        doc.kv([['DC-seitig', d.ueberspannung && d.ueberspannung.dc], ['AC-seitig', d.ueberspannung && d.ueberspannung.ac], ['Ableiter', ab ? abKompName(ab) : '']]);
-      }
-
-      else if(k.id === 'einsatz'){
-        kap(k.titel);
-        const r11 = d.r11 || {};
-        k.felder.filter(f => f[2] === 'check').forEach(f => doc.haken(f[1], !!r11[f[0].split('.')[1]]));
-        doc.y -= 6;
-        if(r11.text){ doc.ueberschrift('Weitere Maßnahmen'); doc.absatz(r11.text); }
-      }
-
-      else if(k.id === 'infrastruktur'){
-        kap(k.titel);
-        const ff = d.ff || {};
-        doc.kv([['Netzanschluss / Übergabestation', ff.netzanschluss], ['Einzäunung und Zugang', ff.einzaeunung],
-          ['Erdung und Potentialausgleich', ff.erdung], ['Fernüberwachung', ff.monitoring], ['Pflege der Fläche', ff.flaeche]]);
-      }
-
-      else if(k.id === 'betrieb'){
-        kap(k.titel);
-        doc.ueberschrift('Verhalten im Notfall / Abschaltung');
-        doc.absatz(bt.notfall || AB_BETRIEB.notfall);
-        doc.ueberschrift('Wartung und Kontrolle');
-        String(bt.wartung || AB_BETRIEB[bereich] || AB_BETRIEB.gewerbe).split('\n').filter(z => z.trim()).forEach(z => doc.absatz('•  ' + z.trim()));
-        doc.ueberschrift('Service und Ansprechpartner');
-        doc.kv(bt.service ? [['Service-Kontakt', bt.service]]
-          : [['Errichter', er.firma], ['Telefon', er.telefon], ['E-Mail', er.email], ['Adresse', er.adresse]]);
-      }
-
-      else if(k.id === 'bestaetigung'){
-        kap(k.titel);
-        doc.kv([['Elektrotechnik-Unternehmen', er.firma], ['Gewerbeberechtigung / Konzession', er.konzession],
-          ['Adresse', er.adresse], ['Verantwortliche Person', er.verantwortlich]]);
-        doc.absatz(er.bestaetigung, { size: 10 });
-        doc.platz(150);
-        doc.y -= 20;
-        const boxY = doc.y, boxH = 110, boxW = (doc.breite - 24) / 2;
-        const p6 = doc.page;
-        p6.drawRectangle({ x: doc.rl, y: boxY - boxH, width: boxW, height: boxH, borderColor: doc.farbe('#d4d4d8'), borderWidth: 0.8 });
-        p6.drawRectangle({ x: doc.rl + boxW + 24, y: boxY - boxH, width: boxW, height: boxH, borderColor: doc.farbe('#d4d4d8'), borderWidth: 0.8 });
-        if(unterschrift){
-          const s = Math.min((boxW - 20) / unterschrift.width, 60 / unterschrift.height);
-          p6.drawImage(unterschrift, { x: doc.rl + 10, y: boxY - 74, width: unterschrift.width * s, height: unterschrift.height * s });
-        }
-        doc.text(`${er.ort || ''}${er.ort ? ', ' : ''}${unterschrift ? (datum(abSig.at) || heute) : ''}`, doc.rl + 10, boxY - boxH + 24, 8.5, fR, '#3f3f46');
-        doc.text(`Unterschrift ${abSig.name || er.verantwortlich || ''}`, doc.rl + 10, boxY - boxH + 10, 8, fR, '#6b6b73');
-        if(stempel){
-          const s = Math.min((boxW - 20) / stempel.width, (boxH - 30) / stempel.height);
-          p6.drawImage(stempel, { x: doc.rl + boxW + 34, y: boxY - boxH + 22, width: stempel.width * s, height: stempel.height * s });
-        }
-        doc.text('Firmenstempel (Stampiglie)', doc.rl + boxW + 34, boxY - boxH + 10, 8, fR, '#6b6b73');
-        doc.y = boxY - boxH - 10;
-      }
-    }
-
-    let anhNr = 0;
-    const anhang_ = t => `Anhang ${'ABCDEFGH'[anhNr++]}  ${t}`;
-    // ── Anhang: Pruefbefund (abgeschlossenes PPK) ──
-    if(ppkPdf){
-      abStatus('Prüfbefund (PPK) wird angehängt …');
-      try {
-        const src = await L.PDFDocument.load(ppkPdf, { ignoreEncryption: true });
-        const kopien = await pdf.copyPages(src, src.getPageIndices());
-        doc.kapitel.push({ titel: anhang_('Prüfbefund (AC-Prüfprotokoll, ÖVE/ÖNORM E 8101)'), seite: pdf.getPageCount() + 1 });
-        kopien.forEach(p => pdf.addPage(p));
-      } catch(e){ console.warn('PPK anhaengen:', e); hinweise.push('Das PPK konnte nicht angehängt werden – bitte separat beilegen'); }
-    }
-
-    // ── Anhang: Fotos ──
-    if(fotos.anlage || fotos.wr.length || fotos.pflicht.length){
-      doc.neuesKapitel(anhang_('Fotodokumentation'));
-      if(fotos.anlage){
-        doc.platz(320);
-        const h = doc.bild(fotos.anlage, doc.breite, 300);
-        doc.y -= h + 4; doc.text('Anlagenfoto', doc.rl, doc.y - 8, 8, fR, '#6b6b73'); doc.y -= 22;
-      }
-      const spW = (doc.breite - 16) / 2, spH = 190;
-      for(let i = 0; i < fotos.wr.length; i += 2){
-        doc.platz(spH + 26);
-        let hMax = 0;
-        [fotos.wr[i], fotos.wr[i + 1]].forEach((f, j) => {
-          if(!f) return;
-          const x = doc.rl + j * (spW + 16);
-          const h = doc.bild(f.img, spW, spH, x);
-          hMax = Math.max(hMax, h);
-          doc.text(`WR ${f.wr} – ${(plan[f.wr] && plan[f.wr].name) || ''}`, x, doc.y - h - 12, 8, fR, '#6b6b73');
-        });
-        doc.y -= hMax + 24;
-      }
-      for(let i = 0; i < fotos.pflicht.length; i += 2){
-        doc.platz(spH + 26);
-        let hMax = 0;
-        [fotos.pflicht[i], fotos.pflicht[i + 1]].forEach((f, j) => {
-          if(!f) return;
-          const x = doc.rl + j * (spW + 16);
-          const h = doc.bild(f.img, spW, spH, x);
-          hMax = Math.max(hMax, h);
-          doc.text(f.titel, x, doc.y - h - 12, 8, fR, '#6b6b73');
-        });
-        doc.y -= hMax + 24;
-      }
-    }
-
-    // ── Anhang B: Datenblaetter & Dokumente ──
-    const anhang = [
-      ...abAutoDatenblaetter().map(a => ({ titel: `${AB_KAT[a.k.kategorie]}: ${abKompName(a.k)}`, pfad: a.k.pfad, mime: a.k.mime })),
-      ...(d.zusatz || []).map(abKomp).filter(Boolean).map(k => ({ titel: `${AB_KAT[k.kategorie]}: ${abKompName(k)}`, pfad: k.pfad, mime: k.mime })),
-      ...abDokumente.map(x => ({ titel: `${AB_DOK_KAT[x.kategorie] || x.kategorie}: ${x.titel}`, pfad: x.pfad, mime: x.mime }))
-    ].filter(a => a.pfad);
-    const eindeutig = anhang.filter((a, i) => anhang.findIndex(b => b.pfad === a.pfad) === i);
-    if(eindeutig.length){
-      doc.neuesKapitel(anhang_('Datenblätter & Dokumente'));
-      const listeSeite = doc.page, listeY = doc.y;
-      const eintraege = [];
-      for(let i = 0; i < eindeutig.length; i++){
-        const a = eindeutig[i];
-        abStatus(`Dokumente werden eingebunden (${i + 1}/${eindeutig.length}) …`);
-        const start = pdf.getPageCount() + 1;
-        try {
-          const { data, error } = await supabaseClient.storage.from(AB_BUCKET).download(a.pfad);
-          if(error) throw error;
-          const bytes = new Uint8Array(await data.arrayBuffer());
-          if(/pdf/.test(a.mime || data.type)){
-            const src = await L.PDFDocument.load(bytes, { ignoreEncryption: true });
-            const kopien = await pdf.copyPages(src, src.getPageIndices());
-            kopien.forEach(p => pdf.addPage(p));
-          } else {
-            const img = await abBildEinbetten(pdf, bytes);
-            doc.seite();
-            doc.text(a.titel, doc.rl, doc.y - 10, 11, fB); doc.y -= 24;
-            doc.bild(img, doc.breite, doc.H - doc.ro - doc.ru - 40);
-          }
-          eintraege.push({ titel: a.titel, seite: start });
-        } catch(e){
-          console.warn('Anhang:', a.titel, e);
-          hinweise.push(`„${a.titel}“ konnte nicht eingebunden werden`);
-          eintraege.push({ titel: a.titel + ' (liegt separat bei)', seite: null });
-        }
-      }
-      doc.page = listeSeite; doc.y = listeY;
-      doc.tabelle([{ t: 'Nr.', w: 6 }, { t: 'Dokument', w: 80 }, { t: 'Seite', w: 14, r: 1 }],
-        eintraege.map((e, i) => [String(i + 1), e.titel, e.seite ? String(e.seite) : '—']));
-    }
-
-    // ── Inhaltsverzeichnis ──
-    doc.page = tocSeite; doc.y = doc.H - doc.ro;
-    doc.text(doc.kopfText, doc.rl, doc.H - 36, 7.5, fR, '#6b6b73');
-    tocSeite.drawLine({ start: { x: doc.rl, y: doc.H - 42 }, end: { x: doc.W - doc.rr, y: doc.H - 42 }, thickness: 1.2, color: doc.farbe('#93BD14') });
-    doc.logoKopf();
-    doc.text('Inhaltsverzeichnis', doc.rl, doc.y - 6, 17, fB); doc.y -= 40;
-    doc.kapitel.forEach(k => {
-      doc.text(k.titel, doc.rl, doc.y, 11, fR);
-      const nr = String(k.seite); const w = fR.widthOfTextAtSize(nr, 11);
-      doc.text(nr, doc.W - doc.rr - w, doc.y, 11, fR);
-      const tw = fR.widthOfTextAtSize(abPdfText(k.titel), 11);
-      tocSeite.drawLine({ start: { x: doc.rl + tw + 8, y: doc.y + 2 }, end: { x: doc.W - doc.rr - w - 8, y: doc.y + 2 }, thickness: 0.5, color: doc.farbe('#d4d4d8'), dashArray: [1, 3] });
-      doc.y -= 22;
-    });
-
-    // Seitenzahlen
-    const seiten = pdf.getPages();
-    seiten.forEach((p, i) => {
-      if(i === 0) return;
-      const t = `Seite ${i + 1} von ${seiten.length}`;
-      const { width } = p.getSize();
-      p.drawText(t, { x: width - 52 - fR.widthOfTextAtSize(t, 7.5), y: 22, size: 7.5, font: fR, color: doc.farbe('#6b6b73') });
-    });
-
-    pdf.setTitle(`Anlagenbuch ${proj.name || ''}`);
-    pdf.setAuthor(abErrichter(d).firma || 'SOLPRO');
-    pdf.setCreator('SOLPRO Messtool');
-    abStatus('PDF wird gespeichert …');
-    const bytes = await pdf.save();
-    const blob = new Blob([bytes], { type: 'application/pdf' });
-    const a = document.createElement('a');
-    a.href = URL.createObjectURL(blob);
-    a.download = `Anlagenbuch_${String(proj.name || 'Projekt').replace(/[^\wäöüÄÖÜß.-]+/g, '_')}_${new Date().toISOString().slice(0, 10)}.pdf`;
-    document.body.appendChild(a); a.click();
-    setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 4000);
-    window.__abLetztesPdf = bytes;
-    if(abDaten){ abDaten.erstellt_am = new Date().toISOString(); abSpeichernVerzoegert(); }
-    pdfArchivieren(proj.id, 'Anlagenbuch', bytes).then(ok => { if(ok) pdfArchivZeigen('ab-archiv', proj.id, 'Anlagenbuch', true); });
-    abStatus(hinweise.length ? `Fertig mit Hinweisen: ${hinweise.join(' · ')}` : `Fertig – ${seiten.length} Seiten`);
-    toast(`Anlagenbuch erstellt (${seiten.length} Seiten)`);
-  } catch(e){
-    abStatus('');
-    toastError('Anlagenbuch konnte nicht erstellt werden', e);
-  } finally {
-    knoepfe.forEach(b => b.disabled = false);
-  }
-}
-
 // ══════════════════════════════════════════════════════════════════════════
 //   REITER "KOMPONENTEN": Firmendaten + Komponenten-Katalog
 //   Firmendaten liegen einmal zentral (pv_einstellungen, schluessel 'firma')
-//   und fliessen automatisch in die rechtliche Bestaetigung jedes
-//   Anlagenbuchs. Pflegen darf, wer das Recht "katalog" hat.
 // ══════════════════════════════════════════════════════════════════════════
 let abFirma = null;
 let firmaTimer = null;
@@ -7057,10 +5908,6 @@ const FIRMA_FELDER = [
   ['konzession', 'Gewerbeberechtigung / Konzession (z. B. GISA-Zahl)'],
   ['adresse', 'Adresse', 'area'],
   ['telefon', 'Telefon'], ['email', 'E-Mail'],
-  ['verantwortlich', 'Verantwortliche Person (unterschreibt)'],
-  ['ort', 'Ort der Unterzeichnung'],
-  ['bestaetigung', 'Bestätigungstext', 'area'],
-  ['normen', 'Standard-Normenliste für neue Anlagenbücher', 'area']
 ];
 
 async function abFirmaLaden(){
@@ -7068,25 +5915,6 @@ async function abFirmaLaden(){
   const { data, error } = await supabaseClient.from('pv_einstellungen').select('wert').eq('schluessel', 'firma').maybeSingle();
   if(error) throw error;
   abFirma = (data && data.wert) || {};
-}
-
-// Firmendaten fuer die Bestaetigung: zentral, sonst aeltere Projektangaben
-function abErrichter(d){
-  const f = abFirma || {}, p = (d && d.errichter) || {};
-  const w = k => (f[k] && String(f[k]).trim()) || p[k] || '';
-  return { firma: w('firma'), konzession: w('konzession'), adresse: w('adresse'), telefon: w('telefon'),
-    email: w('email'), verantwortlich: w('verantwortlich'), ort: w('ort'),
-    bestaetigung: (f.bestaetigung && f.bestaetigung.trim()) || (d && d.bestaetigung) || AB_BESTAETIGUNG };
-}
-
-function abFirmaUebersichtHtml(){
-  const er = abErrichter(abDaten);
-  const zeilen = [['Unternehmen', er.firma], ['Gewerbeberechtigung', er.konzession], ['Adresse', er.adresse],
-    ['Verantwortlich', er.verantwortlich], ['Ort', er.ort]].filter(z => z[1]);
-  const link = darf('katalog') ? ' – ändern im Reiter <a href="#" onclick="switchMainTab(\'komponenten\');return false;">Komponenten</a>' : '';
-  return `<div class="ab-breit ab-firma"><p class="ab-klein">Die Angaben kommen automatisch aus den Firmendaten${link}.</p>
-    ${zeilen.length ? `<dl>${zeilen.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl>`
-      : '<p class="ab-fehlt">Noch keine Firmendaten hinterlegt.</p>'}</div>`;
 }
 
 async function komponentenRendern(){
@@ -7103,22 +5931,17 @@ function komponentenZeichnen(){
   const box = g('komp-inhalt');
   if(!box) return;
   const f = abFirma || {};
-  const stempel = abKatalog.find(k => k.kategorie === 'stempel' && k.pfad);
-  const vorgabe = k => k === 'bestaetigung' ? AB_BESTAETIGUNG : (k === 'normen' ? AB_NORMEN : '');
   box.innerHTML = `
-    <div class="ab-kopf"><div><h1>Komponenten</h1><p>Firmendaten und Katalog – gelten für alle Anlagenbücher</p></div></div>
-    <details class="ab-kapitel" open><summary><span class="ab-nr">F</span>Firmendaten<span class="ab-sum-info">für die rechtliche Bestätigung</span></summary>
+    <div class="ab-kopf"><div><h1>Komponenten</h1><p>Firmendaten, Messgeräte und Hardware für deine Projekte</p></div></div>
+    <details class="ab-kapitel" open><summary><span class="ab-nr">F</span>Firmendaten<span class="ab-sum-info">Kontakt und Messgeräte</span></summary>
       <div class="ab-raster">
         ${FIRMA_FELDER.map(([k, l, t]) => t === 'area'
-          ? `<label class="ab-feld ab-breit"><span>${esc(l)}</span><textarea class="sp-inp" rows="3" data-firma="${k}">${esc(f[k] != null ? f[k] : vorgabe(k))}</textarea></label>`
+          ? `<label class="ab-feld ab-breit"><span>${esc(l)}</span><textarea class="sp-inp" rows="3" data-firma="${k}">${esc(f[k] || '')}</textarea></label>`
           : `<label class="ab-feld"><span>${esc(l)}</span><input class="sp-inp" data-firma="${k}" value="${esc(f[k] || '')}"></label>`).join('')}
-        <div class="ab-feld ab-breit"><span>Firmenlogo – erscheint auf Deckblatt und jeder Seite des Anlagenbuchs</span>
+        <div class="ab-feld ab-breit"><span>Firmenlogo für die Wochenübersicht</span>
           <div class="komp-stempel">${f.logo ? '<img id="komp-logo-bild" alt="Firmenlogo">' : '<span class="ab-klein">Noch kein eigenes Logo – verwendet wird das App-Logo.</span>'}
             <button type="button" class="btn btn-ghost" onclick="firmaLogoHochladen()">${f.logo ? 'Logo ersetzen' : 'Logo hochladen (PNG/JPG)'}</button></div></div>
-        <div class="ab-feld ab-breit"><span>Firmenstempel (Stampiglie) als Bild – erscheint im Bestätigungsfeld</span>
-          <div class="komp-stempel">${stempel ? '<img id="komp-stempel-bild" alt="Firmenstempel">' : '<span class="ab-klein">Noch kein Stempel hinterlegt.</span>'}
-            <button type="button" class="btn btn-ghost" onclick="firmaStempelHochladen()">${stempel ? 'Stempel ersetzen' : 'Stempel hochladen (PNG/JPG)'}</button></div></div>
-        <div class="ab-feld ab-breit"><span>Messgeräte – im PPK und Anlagenbuch auswählbar</span>
+        <div class="ab-feld ab-breit"><span>Messgeräte für die DC-Messung</span>
           <div id="mg-liste">${messgeraeteHtml()}</div>
           <div><button type="button" class="btn btn-ghost ab-mini" onclick="messgeraetNeu()">Messgerät hinzufügen</button></div></div>
         <div class="ab-breit ab-klein" id="firma-status"></div>
@@ -7130,7 +5953,6 @@ function komponentenZeichnen(){
     <details class="ab-kapitel" open><summary><span class="ab-nr">K</span>Komponenten-Katalog<span class="ab-sum-info">Module, Wechselrichter, Speicher …</span></summary>
       <div class="ab-block">${abKatalogHtml()}</div>
     </details>`;
-  if(stempel) abDateiLink(stempel.pfad).then(u => { const i = g('komp-stempel-bild'); if(i) i.src = u; }).catch(() => {});
   if(f.logo) abDateiLink(f.logo).then(u => { const i = g('komp-logo-bild'); if(i) i.src = u; }).catch(() => {});
 }
 
@@ -7157,88 +5979,6 @@ async function firmaSpeichern(){
     if(st) st.textContent = 'Nicht gespeichert – Internetverbindung prüfen';
     toastError('Firmendaten konnten nicht gespeichert werden', e);
   }
-}
-
-function firmaStempelHochladen(){
-  if(!darf('katalog')) return toast('Keine Berechtigung');
-  const inp = document.createElement('input');
-  inp.type = 'file'; inp.accept = 'image/png,image/jpeg'; inp.style.display = 'none';
-  inp.onchange = async () => {
-    const datei = inp.files && inp.files[0];
-    inp.remove();
-    if(!datei) return;
-    if(!/^image\/(png|jpeg)$/.test(datei.type)) return toast('Bitte ein PNG- oder JPG-Bild wählen');
-    const fehler = abDateiPruefen(datei);
-    if(fehler) return toast(fehler);
-    try {
-      const alt = abKatalog.find(k => k.kategorie === 'stempel');
-      const pfad = `bibliothek/${Date.now()}-${Math.random().toString(36).slice(2, 8)}.${abDateiEndung(datei)}`;
-      await abHochladen(pfad, datei);
-      const zeile = { kategorie: 'stempel', hersteller: (abFirma && abFirma.firma) || 'Firma', typ: 'Firmenstempel', daten: {},
-        pfad, dateiname: datei.name, groesse: datei.size, mime: datei.type };
-      const r = alt ? await supabaseClient.from('pv_komponenten').update(zeile).eq('id', alt.id)
-                    : await supabaseClient.from('pv_komponenten').insert(zeile);
-      if(r.error){ await supabaseClient.storage.from(AB_BUCKET).remove([pfad]); throw r.error; }
-      if(alt && alt.pfad) await supabaseClient.storage.from(AB_BUCKET).remove([alt.pfad]);
-      toast('Firmenstempel gespeichert');
-      await abKatalogLaden();
-      komponentenZeichnen();
-    } catch(e){ toastError('Stempel konnte nicht gespeichert werden', e); }
-  };
-  document.body.appendChild(inp);
-  inp.click();
-}
-
-// ── Anlagenfoto direkt im Anlagenbuch waehlen oder aufnehmen ──────────────
-async function abFotosLaden(){
-  const proj = getCurrentProject();
-  if(!proj || typeof fotoListeLaden !== 'function') return [];
-  await fotoListeLaden(proj.id);
-  const pfade = fotoFuerWr(proj.id, ANLAGENFOTO).filter(f => !f.wartet).map(f => f.pfad);
-  if(pfade.length) await fotoUrlsHolen(pfade);
-  return fotoFuerWr(proj.id, ANLAGENFOTO).filter(f => f.url);
-}
-async function abFotoWahlZeichnen(){
-  if(!g('ab-fotos')) return;
-  let fotos = [];
-  try { fotos = await abFotosLaden(); } catch(_){}
-  const box = g('ab-fotos');
-  if(!box || !abDaten) return;
-  const gew = abDaten.anlagenfoto;
-  const aktiv = (gew && fotos.some(f => f.pfad === gew)) ? gew : (fotos.length ? fotos[fotos.length - 1].pfad : '');
-  const darfFoto = abDarfAendern() && (typeof fotoDarfAendern !== 'function' || fotoDarfAendern());
-  box.innerHTML = `<span class="ab-feld-titel">Anlagenfoto (Deckblatt und Fotodokumentation)</span>
-    <div class="ppd-fotos">${fotos.length ? fotos.map(f => `<button type="button" class="ppd-foto${f.pfad === aktiv ? ' an' : ''}" data-abfoto="${esc(f.pfad)}"
-      title="${f.wartet ? 'wird noch hochgeladen' : 'als Anlagenfoto verwenden'}" aria-pressed="${f.pfad === aktiv}"><img src="${esc(f.url)}" alt=""></button>`).join('')
-      : '<span class="ab-klein">Noch kein Anlagenfoto vorhanden.</span>'}</div>
-    ${darfFoto ? `<button type="button" class="btn btn-ghost ppd-neu" onclick="abFotoNeu()">${ICON.camera} Foto aufnehmen / hochladen</button>` : ''}`;
-}
-document.addEventListener('click', e => {
-  const b = e.target.closest && e.target.closest('[data-abfoto]');
-  if(!b || !abDaten || !abDarfAendern()) return;
-  abDaten.anlagenfoto = b.dataset.abfoto;
-  abSpeichernVerzoegert();
-  abFotoWahlZeichnen();
-});
-function abFotoNeu(){
-  const proj = getCurrentProject();
-  if(!proj || !abDarfAendern()) return toast('Keine Berechtigung');
-  if(currentUserRole !== 'admin' && istGeschuetzt(proj)) return toast('Das Protokoll ist abgeschlossen – neue Fotos kann nur der Admin hinzufügen. Wähle ein vorhandenes Foto.');
-  const inp = document.createElement('input');
-  inp.type = 'file'; inp.accept = 'image/*';
-  inp.setAttribute('capture', 'environment');
-  inp.style.display = 'none';
-  inp.onchange = async () => {
-    const d = inp.files && inp.files[0];
-    inp.remove();
-    if(!d) return;
-    await fotoHinzufuegen(proj.id, ANLAGENFOTO, d);
-    const fotos = await abFotosLaden();
-    if(fotos.length && abDaten){ abDaten.anlagenfoto = fotos[fotos.length - 1].pfad; abSpeichernVerzoegert(); }
-    abFotoWahlZeichnen();
-  };
-  document.body.appendChild(inp);
-  inp.click();
 }
 
 // Firmenlogo hochladen (liegt im Speicher, Pfad in den Firmendaten)
@@ -7269,912 +6009,13 @@ function firmaLogoHochladen(){
   inp.click();
 }
 
-// ══════════════════════════════════════════════════════════════════════════
-//   PPK – AC-PRUEFPROTOKOLL (offizielle Foerder-Vorlage "Pruefbefund")
-//   Fuellt das ausfuellbare Original-PDF (vorlagen/pruefbefund_2022.pdf)
-//   direkt aus. Viele Werte kommen automatisch aus Projekt, Anlagenbuch,
-//   Katalog und Matrix; der Elektriker ergaenzt nur den AC-Teil.
-//   Daten je Projekt in pv_ppk (unabhaengig von der DC-Sperre).
-// ══════════════════════════════════════════════════════════════════════════
-const PPK_VORLAGE = 'vorlagen/pruefbefund_2022.pdf';
-let ppkDaten = null;          // { w: {...}, sig: dataUrl }
-let ppkTimer = null;
-var ppkOffen = false;
-const cbx = n => 'Check Box' + n;
-const PJN = (ja, nein) => [['ja', cbx(ja)], ['nein', cbx(nein)]];
-const PIO = (io, nio) => [['in Ordnung', cbx(io)], ['nicht in Ordnung', cbx(nio)]];
-
-const PPK_TEILE = [
-  { teil: 'A', titel: 'Prüfbefund', abschnitte: [
-    { titel: 'Anlage & Betreiber', felder: [
-      { t: 'text', f: 'Anlagenbetreiber', l: 'Anlagenbetreiber', a: 'betreiber' },
-      { t: 'text', f: 'TelefonNr', l: 'Telefon', a: 'telefon' },
-      { t: 'text', f: 'Anlagenadresse', l: 'Anlagenadresse', a: 'adresse', b: 1 },
-      { t: 'text', f: 'Postadresse', l: 'Postadresse', a: 'postadresse', b: 1 },
-      { t: 'text', f: 'Zu Befund Nr', l: 'Befund-Nr.' }
-    ]},
-    { titel: 'Art der Prüfung', felder: [
-      { t: 'seg', k: 'art', l: 'Dieser Befund dient als', a: 'art', o: [['Erstprüfung', cbx(17)], ['Außerordentliche Erstprüfung', cbx(18)], ['Wiederkehrende Prüfung', cbx(19)]] }
-    ]},
-    { titel: 'Umfang der Überprüfung', felder: [
-      { t: 'text', f: 'Anlagenteil Geprüft nach', l: 'Geprüft nach', a: 'norm_teil' },
-      { t: 'matrix', k: 'umfang', l: 'Zutreffendes antippen',
-        spalten: ['Versorgung, Schutzmaßnahmen', 'Verteiler', 'Betriebsmittel', 'Blitzschutz'],
-        zeilen: [['Technische Unterlagen vorhanden', [1, 2, 3, 4]], ['Prüfbefund vorhanden', [5, 6, 7, 8]], ['Anlagenzustand in Ordnung', [9, 10, 11, 12]]] }
-    ]},
-    { titel: 'Ergebnis der Prüfung', felder: [
-      { t: 'seg', k: 'ergebnis', l: 'Die Anlage ist', o: [['in Ordnung', cbx(20)], ['geringfügige Mängel', cbx(21)], ['nicht in Ordnung', cbx(22)]] },
-      { t: 'num', f: 'Wochen zu beheben sind', l: 'Mängel beheben innerhalb von (Wochen)', nur: ['ergebnis', 'geringfügige Mängel'] },
-      { t: 'multi', k: 'gefahr', l: 'Maßnahmen', nur: ['ergebnis', 'nicht in Ordnung'],
-        o: [['Gefahr für Leben bzw. Sachwerte', cbx(23)], ['Anlage spannungslos geschaltet', cbx(24)], ['Abschaltung nicht möglich', cbx(25)], ['Meldung an die Behörde erstattet', cbx(26)]] }
-    ]},
-    { titel: 'Datum & Unterschrift', felder: [
-      { t: 'date', f: 'Datum der Überprüfung', l: 'Datum der Überprüfung', a: 'heute' },
-      { t: 'text', f: 'Name des Prüfers', l: 'Name des Prüfers', a: 'pruefer' },
-      { t: 'date', f: 'Datum der nächsten Überprüfung', l: 'Datum der nächsten Überprüfung' },
-      { t: 'text', f: 'Ort;Seite2', l: 'Ort', a: 'ort' },
-      { t: 'date', f: 'am;Seite2', l: 'am', a: 'heute' },
-      { t: 'sig', k: 'sig', l: 'Unterschrift Prüfer' },
-      { t: 'text', f: 'Name, Seite2', l: 'Anlagenverantwortlicher (nimmt zur Kenntnis)', a: 'betreiber' },
-      { t: 'sig', k: 'sig_betreiber', l: 'Unterschrift Anlagenverantwortlicher (Kenntnisnahme)' }
-    ]}
-  ]},
-  { teil: 'B', titel: 'Anlagendokumentation', abschnitte: [
-    { titel: 'Allgemeine Angaben', felder: [
-      { t: 'text', f: 'Jahr', l: 'Errichtungsjahr', a: 'jahr' },
-      { t: 'text', f: 'Wesentliche Änderungen an der Anlage Jahr', l: 'Wesentliche Änderungen (Jahr)' },
-      { t: 'text', f: 'Anlage ausgeführt nach Norm', l: 'Anlage ausgeführt nach (Norm)', a: 'norm' },
-      { t: 'multi', k: 'richtl1', l: 'OVE-Richtlinien', o: [['R 11', cbx(27)], ['R 6-2-1', cbx(28)], ['R 6-2-2', cbx(29)]] },
-      { t: 'area', f: ['Von der Behörde wurden folgende Auflagen erteilt', 'Von der Behörde wurden folgende Auflagen erteilt2'], l: 'Behördliche Auflagen' },
-      { t: 'date', f: 'Datum der letzten Anlagenüberprüfung', l: 'Datum der letzten Anlagenüberprüfung' },
-      { t: 'text', f: 'Zählpunktnummer', l: 'Zählpunktnummer', a: 'zaehlpunkt', b: 1 }
-    ]},
-    { titel: 'Art der PV-Anlage', felder: [
-      { t: 'seg', k: 'anlagenart', l: 'Betriebsart', a: 'anlagenart', o: [['Netzparallelbetrieb', cbx(31)], ['Inselbetrieb (DC)', cbx(30)], ['Inselbetrieb (AC)', cbx(33)]] }
-    ]},
-    { titel: 'Solarmodule & PV-Generator', felder: [
-      { t: 'text', f: 'Hersteller', l: 'Hersteller', a: 'm_hersteller' }, { t: 'text', f: 'Lieferant', l: 'Lieferant' },
-      { t: 'text', f: 'Type', l: 'Type', a: 'm_typ', b: 1 },
-      { t: 'seg', k: 'rueckstrom', l: 'Rückstromfähig', o: PJN(34, 35) },
-      { t: 'num', f: 'Nennleistung', l: 'Nennleistung (Wp)', a: 'm_wp' }, { t: 'num', f: 'Leerlaufspg UDC', l: 'Leerlaufspannung Uoc (V)', a: 'm_uoc' },
-      { t: 'num', f: 'Kurzschlussstrom ISC', l: 'Kurzschlussstrom Isc (A)', a: 'm_isc' }, { t: 'num', f: 'Betriebsstrom IMPP', l: 'Betriebsstrom Impp (A)' },
-      { t: 'num', f: 'Max zulässige Systemsp', l: 'Max. zulässige Systemspannung (V)' },
-      { t: 'num', f: 'Anzahl Module Strang', l: 'Anzahl Module / Strang', a: 'mod_strang' },
-      { t: 'num', f: 'Systemnennsp', l: 'Systemnennspannung (V)', a: 'u_system' },
-      { t: 'num', f: 'Gesamtleistung Nennbedingungen', l: 'Gesamtleistung (kWp)', a: 'kwp' },
-      { t: 'num', f: 'Gesamtstrom Nennbedingungen', l: 'Gesamtstrom (A)' }
-    ]},
-    { titel: 'Modulmontage', felder: [
-      { t: 'seg', k: 'statik', l: 'Statische Vorbemessung Montagesystem', o: [['ja (s. Beilage)', cbx(36)], ['nein', cbx(37)]] },
-      { t: 'text', f: 'Ausrichtung n Himmelsrichtung', l: 'Ausrichtung (Grad)', a: 'ausrichtung' },
-      { t: 'num', f: 'Modulneigung', l: 'Modulneigung (Grad)', a: 'neigung' },
-      { t: 'seg', k: 'montage', l: 'Montageart', o: [['Dachintegriert', cbx(38)], ['Dachparallel', cbx(39)], ['aufgeständert', cbx(40)], ['Fassade', cbx(41)], ['Sonstige', cbx(42)]] },
-      { t: 'text', f: 'Modulmontage Sonstige', l: 'Sonstige Montageart', nur: ['montage', 'Sonstige'] }
-    ]},
-    { titel: 'Laderegler (falls vorhanden)', optional: 1, felder: [
-      { t: 'text', f: 'Hersteller_2', l: 'Hersteller' }, { t: 'text', f: 'Lieferant_2', l: 'Lieferant' }, { t: 'text', f: 'Type_2', l: 'Type' },
-      { t: 'num', f: 'Nennstrom', l: 'Nennstrom (A)' },
-      { t: 'seg', k: 'regler', l: 'Reglerfunktion', o: [['Shunt', cbx(43)], ['Zweipunkt', cbx(44)], ['Parallel', cbx(45)], ['MPP', cbx(46)], ['Serie', cbx(47)]] },
-      { t: 'seg', k: 'regler_temp', l: 'Temperaturkompensation mit externem Messfühler', o: PJN(48, 49) },
-      { t: 'seg', k: 'regler_u', l: 'Laderegler mit Spannungsfühler', o: PJN(50, 51) }
-    ]},
-    { titel: 'Stromspeicher (falls vorhanden)', optional: 1, felder: [
-      { t: 'text', f: 'Hersteller_3', l: 'Hersteller', a: 's_hersteller' }, { t: 'text', f: 'Lieferant_3', l: 'Lieferant' },
-      { t: 'text', f: 'Type_3', l: 'Type', a: 's_typ' }, { t: 'text', f: 'Bauart', l: 'Bauart' },
-      { t: 'seg', k: 'saeurewanne', l: 'Säurewanne', o: PJN(52, 53) },
-      { t: 'text', f: 'Aufstellungsort', l: 'Aufstellungsort', a: 's_ort' },
-      { t: 'multi', k: 'wartungsfrei', l: 'Ausführung', o: [['wartungsfrei', cbx(54)]] },
-      { t: 'num', f: 'Nennspannung', l: 'Nennspannung (V)', a: 's_spannung' }, { t: 'num', f: 'Zellenanzahl', l: 'Zellenanzahl' },
-      { t: 'text', f: 'Kapazität', l: 'Kapazität (Ah/10)' }, { t: 'text', f: 'Anschlußleitung', l: 'Anschlussleitung (mm²)' },
-      { t: 'num', f: 'Hauptabsicherung', l: 'Hauptabsicherung (A)' },
-      { t: 'seg', k: 'belueftung', l: 'Raum Be-/Entlüftung', o: [['statisch', cbx(55)], ['mechanisch', cbx(56)]] }
-    ]},
-    { titel: 'Wechselrichter', felder: [
-      { t: 'text', f: 'Hersteller_4', l: 'Hersteller', a: 'w_hersteller' }, { t: 'text', f: 'Lieferant_4', l: 'Lieferant' },
-      { t: 'text', f: 'Type_4', l: 'Type', a: 'w_typ', b: 1 },
-      { t: 'seg', k: 'wrart', l: 'Art', a: 'wrart', o: [['Netzgekoppelt', cbx(58)], ['Inselwechselrichter', cbx(57)]] },
-      { t: 'num', f: 'Anzahl WR', l: 'Anzahl Wechselrichter', a: 'wr_anzahl' },
-      { t: 'multi', k: 'modulwr', l: 'Bauform', o: [['Modulwechselrichter', cbx(61)]] },
-      { t: 'seg', k: 'trenntrafo', l: 'Trenntrafo', o: PJN(64, 65) },
-      { t: 'seg', k: 'rcmu', l: 'WR mit allstromsensitivem RCMU', o: PJN(67, 68) },
-      { t: 'seg', k: 'iso_ueb', l: 'Isolationsüberwachungsgerät', o: PJN(69, 70) },
-      { t: 'seg', k: 'netzfrei', l: 'Automatische Netzfreischaltstelle', o: PJN(71, 72) },
-      { t: 'text', f: 'Sonstige integrierte Schutzgeräte', l: 'Sonstige integrierte Schutzgeräte', b: 1 },
-      { t: 'num', f: 'von', l: 'DC-Eingangsspannungsbereich von (V)' }, { t: 'num', f: 'bis', l: 'bis (V)' },
-      { t: 'num', f: 'Max Eingangsspannung', l: 'Max. Eingangsspannung (V)' }, { t: 'num', f: 'Max Eingangsstrom', l: 'Max. Eingangsstrom (A)' },
-      { t: 'num', f: 'Nennspannung_2', l: 'AC-Nennspannung (V)' }, { t: 'num', f: 'ACNennleistung', l: 'AC-Nennleistung (kW)', a: 'w_kw' },
-      { t: 'text', f: 'Gehäuse Schutzart', l: 'Gehäuse-Schutzart', a: 'w_ip' }, { t: 'text', f: 'Temperaturbereich', l: 'Temperaturbereich' },
-      { t: 'seg', k: 'inselfaehig', l: 'Wechselrichter inselbetriebsfähig', o: PJN(73, 74) },
-      { t: 'text', f: 'Ort; Seite4', l: 'Wechselrichter-/AC-Freischaltstelle – Ort', b: 1 }
-    ]},
-    { titel: 'Überspannungsschutz AC', felder: [
-      { t: 'text', f: 'Klasse', l: 'Klasse', a: 'uesk_ac' }, { t: 'text', f: 'Type_5', l: 'Type' },
-      { t: 'num', f: 'IIMP', l: 'Iimp (kA)' }, { t: 'num', f: 'IN', l: 'In (kA)' }, { t: 'num', f: 'UC', l: 'Uc (V)' },
-      { t: 'text', f: 'Montageort', l: 'Montageort' }
-    ]},
-    { titel: 'Netzeinspeisung', felder: [
-      { t: 'multi', k: 'phasen', l: 'Einspeisung über', o: [['L1', cbx(75)], ['L2', cbx(76)], ['L3', cbx(77)]] },
-      { t: 'text', f: 'Einspeisepunkt Ort', l: 'Einspeisepunkt (Ort)' }, { t: 'text', f: 'Art des Zählers', l: 'Art des Zählers' },
-      { t: 'seg', k: 'einspeisung', l: 'Art der Einspeisung', o: [['Überschusseinspeisung', cbx(78)], ['Volleinspeisung', cbx(79)]] }
-    ]},
-    { titel: 'DC-Installation', felder: [
-      { t: 'titel', l: 'Modulverbindungsleitung' },
-      { t: 'text', f: 'Spannungsfestigkeit', l: 'Spannungsfestigkeit' }, { t: 'text', f: 'Lieferant_5', l: 'Lieferant' },
-      { t: 'seg', k: 'db_mvl', l: 'Datenblatt vorhanden', o: PJN(80, 81) },
-      { t: 'text', f: 'Leitungstype', l: 'Leitungstype' }, { t: 'text', f: 'Querschnitt', l: 'Querschnitt' },
-      { t: 'seg', k: 'klemm', l: 'Klemmverbindung', o: PJN(82, 83) }, { t: 'seg', k: 'steck', l: 'Steckverbindung', o: PJN(84, 85) },
-      { t: 'titel', l: 'Sonstige DC-Verbindungsleitung' },
-      { t: 'text', f: 'Spannungsfestigkeit_2', l: 'Spannungsfestigkeit' }, { t: 'text', f: 'Lieferant_6', l: 'Lieferant' },
-      { t: 'seg', k: 'db_dcl', l: 'Datenblatt vorhanden', o: PJN(86, 87) },
-      { t: 'text', f: 'Leitungstype_2', l: 'Leitungstype' }, { t: 'text', f: 'Querschnitt_2', l: 'Querschnitt' },
-      { t: 'text', f: 'Verlegung der Leitung', l: 'Verlegung der Leitung', b: 1 },
-      { t: 'titel', l: 'Schutzziel' },
-      { t: 'seg', k: 'kse', l: 'Kurzschlusseinrichtung', o: [['vorhanden', cbx(88)], ['nicht vorhanden', cbx(89)]] },
-      { t: 'num', f: 'Anzahl', l: 'Abschalteinrichtung – Anzahl' }, { t: 'text', f: 'Type_6', l: 'Type' },
-      { t: 'num', f: 'Strom', l: 'Strom (A)' }, { t: 'num', f: 'Spannung', l: 'Spannung (V)' },
-      { t: 'seg', k: 'abs_wr', l: 'Im WR integriert', o: PJN(90, 91) },
-      { t: 'seg', k: 'abs_ext', l: 'Externe Freischalteinrichtung', o: [['ja (empfohlen)', cbx(92)], ['nein', cbx(93)]] },
-      { t: 'text', f: 'Ort Freischalteinrichtung In unmittelbarer Nähe der Module empfohlen', l: 'Ort der Freischalteinrichtung', a: 'dc_frei', b: 1 },
-      { t: 'multi', k: 'baulich', l: 'Bauliche Maßnahmen', o: [['Brandgeschützte Verlegung im Gebäude', cbx(94)], ['Verlegung außerhalb des Gebäudes', cbx(95)]] },
-      { t: 'area', f: ['Bauliche Maßnahmen', 'Bauliche Maßnahmen1', 'Bauliche Maßnahmen2'], l: 'Weitere bauliche Maßnahmen' }
-    ]},
-    { titel: 'Generatoranschlusskasten (GAK)', optional: 1, felder: [
-      { t: 'text', f: 'Einbauten', l: 'Einbauten', b: 1 }, { t: 'text', f: 'Schutzart', l: 'Schutzart' },
-      { t: 'text', f: 'Aufstellungsort_2', l: 'Aufstellungsort' }, { t: 'text', f: 'Stranganschlüsse', l: 'Stranganschlüsse' }
-    ]},
-    { titel: 'Überspannungsschutz DC', felder: [
-      { t: 'text', f: 'Lieferant_7', l: 'Lieferant' }, { t: 'seg', k: 'db_ueds', l: 'Datenblatt vorhanden', o: [['ja', cbx(96)], ['nein', cbx(97)]] },
-      { t: 'text', f: 'Klasse_2', l: 'Klasse', a: 'uesk_dc' }, { t: 'text', f: 'Type_7', l: 'Type' },
-      { t: 'num', f: 'IIMP_2', l: 'Iimp (kA)' }, { t: 'num', f: 'IN_2', l: 'In (kA)' }, { t: 'num', f: 'UC_2', l: 'Uc (V)' },
-      { t: 'text', f: 'Montageort_2', l: 'Montageort' }
-    ]},
-    { titel: 'Potentialausgleich & Blitzschutz', schnell: 1, felder: [
-      { t: 'seg', k: 'hpa', l: 'Hauptpotentialausgleich ordnungsgemäß', o: PJN(98, 99) },
-      { t: 'seg', k: 'pa_pv', l: 'Potentialausgleich der PV-Anlage ordnungsgemäß', o: PJN(100, 101) },
-      { t: 'seg', k: 'blitz', l: 'Blitzschutzanlage', o: [['vorhanden', cbx(102)], ['nicht vorhanden', cbx(103)]] },
-      { t: 'seg', k: 'blitz_vs', l: 'Blitzschutz entspricht den Vorschriften', o: [['ja', cbx(104)], ['nein', cbx(105)], ['nicht geprüft', cbx(106)]] },
-      { t: 'seg', k: 'blitz_prot', l: 'Blitzschutz-Protokoll', o: [['vorhanden', cbx(107)], ['nur RA-Messung', cbx(108)]] },
-      { t: 'seg', k: 'uess_ac', l: 'Überspannungsschutz AC', o: [['in Ordnung', cbx(109)], ['nicht in Ordnung', cbx(110)], ['nicht vorhanden', cbx(111)]] },
-      { t: 'seg', k: 'uess_dc', l: 'Überspannungsschutz DC', o: [['in Ordnung', cbx(112)], ['nicht in Ordnung', cbx(113)], ['nicht vorhanden', cbx(114)]] },
-      { t: 'multi', k: 'richtl2', l: 'Anlage ausgeführt nach', o: [['R 11', cbx(115)], ['R 6-2-1', cbx(116)], ['R 6-2-2', cbx(117)]] }
-    ]},
-    { titel: 'Installation & Netzanschluss (AC)', felder: [
-      { t: 'text', f: 'Netzbetreiber', l: 'Netzbetreiber' }, { t: 'num', f: 'Nennspg', l: 'Nennspannung (V)' },
-      { t: 'num', f: 'Absicherung', l: 'Absicherung (A)' },
-      { t: 'text', f: 'Ort_2', l: 'Hausanschluss / Hauptsicherungskasten – Ort', b: 1 },
-      { t: 'seg', k: 'tafel', l: 'Beschriftungstafel (Rücklieferer PV-Anlage)', o: PJN(120, 121) },
-      { t: 'seg', k: 'selbstfrei', l: 'Selbstständige Freischalteinrichtung', o: PJN(122, 123) },
-      { t: 'text', f: 'Hauptleitung', l: 'Hauptleitung (mm²)' }, { t: 'text', f: 'Bauart der Hauptsicherung', l: 'Bauart der Hauptsicherung' },
-      { t: 'num', f: 'mm²Absicherung der Hauptleitung', l: 'Absicherung der Hauptleitung (A)' }, { t: 'text', f: 'inauf', l: 'Hauptleitung in/auf' },
-      { t: 'text', f: 'Vorzählerleitung', l: 'Vorzählerleitung (mm²)' }, { t: 'text', f: 'Bauart der Vorzählersicherung', l: 'Bauart der Vorzählersicherung' },
-      { t: 'num', f: 'Absicherung der Vorzählerleitung', l: 'Absicherung der Vorzählerleitung (A)' }, { t: 'text', f: 'inauf_2', l: 'Vorzählerleitung in/auf' },
-      { t: 'text', f: 'Zählerplatz Standort', l: 'Zählerplatz (Standort)' }, { t: 'text', f: 'Verlegung', l: 'Verlegung' },
-      { t: 'area', f: ['Art und Verlegung der Leitungen und KabelQuerschnitte Zuleitungen PVGenerator bis WRRow1'], l: 'Art und Verlegung der Leitungen/Querschnitte (PV-Generator bis WR)' }
-    ]},
-    { titel: 'Organisatorisches & Kennzeichnung', schnell: 1, felder: [
-      { t: 'seg', k: 'org1', l: 'Bekanntgabe besonderer Gefahren für Einsatzkräfte', o: PJN(124, 125) },
-      { t: 'seg', k: 'org2', l: 'Informationen und Planungsunterlagen zur Verfügung gestellt', o: PJN(126, 127) },
-      { t: 'seg', k: 'org3', l: 'Einweisung der Einsatzkräfte über Schalthandlungen', o: PJN(128, 129) },
-      { t: 'seg', k: 'hinweis', l: 'Hinweisschild vorhanden', o: PJN(130, 131) },
-      { t: 'seg', k: 'plan', l: 'Übersichtsplan vorhanden', o: PJN(132, 133) },
-      { t: 'seg', k: 'unterw', l: 'Unterweisung des Anlageninhabers erfolgt', o: PJN(134, 135) }
-    ]}
-  ]},
-  { teil: 'C', titel: 'Prüfung', abschnitte: [
-    { titel: 'Besichtigung', schnell: 1, felder: [
-      { t: 'seg', k: 'c_hinweis', l: 'Hinweisschild im HSK vorhanden', o: PJN(136, 137) },
-      { t: 'seg', k: 'c_plan', l: 'Übersichtsplan vorhanden', o: PJN(138, 139) },
-      { t: 'text', f: 'Mechanischer Zustand der elektr Betriebsmittel', l: 'Mechanischer Zustand der elektr. Betriebsmittel', b: 1 },
-      { t: 'text', f: 'Mechanisches GerüstSichtkontrolle', l: 'Mechanisches Gerüst – Sichtkontrolle', b: 1 },
-      { t: 'seg', k: 'c_verb', l: 'Mechanische Verbindungen', o: [['in Ordnung', cbx(140)], ['nicht in Ordnung', cbx(141)], ['nicht zugänglich', cbx(142)]] }
-    ]},
-    { titel: 'Schutzmaßnahmen Gleichstromseite (DC)', schnell: 1, felder: [
-      { t: 'pruef', k: 'dc_si', l: 'Schutzisolierung', an: cbx(143), io: [cbx(144), cbx(145)] },
-      { t: 'pruef', k: 'dc_skl', l: 'Schutzkleinspannung', an: cbx(146), io: [cbx(147), cbx(148)] },
-      { t: 'pruef', k: 'dc_uel', l: 'Sichtprüfung der Überspannungsleiter', an: cbx(149), io: [cbx(150), cbx(151)] },
-      { t: 'pruef', k: 'dc_so', l: 'Sonstige Schutzmaßnahme', an: cbx(152), io: [cbx(153), cbx(154)] },
-      { t: 'text', f: 'Prüfung Sonstige', l: 'Sonstige Schutzmaßnahme – Bezeichnung', nur: ['dc_so', '*'] }
-    ]},
-    { titel: 'Schutzmaßnahmen Wechselstromseite (AC)', schnell: 1, felder: [
-      { t: 'entweder', k: 'ac_schutz', l: 'Schutzmaßnahme (entweder – oder)', o: [
-        { l: 'Nullung', k: 'ac_null', an: cbx(155), io: [cbx(156), cbx(157)] },
-        { l: 'Fehlerstrom-Schutzschaltung', k: 'ac_fi', an: cbx(158), io: [cbx(159), cbx(160)] }] },
-      { t: 'pruef', k: 'ac_uel', l: 'Sichtprüfung der Überspannungsleiter', an: cbx(161), io: [cbx(162), cbx(163)] },
-      { t: 'pruef', k: 'ac_kse', l: 'Kurzschlusseinrichtung', an: cbx(164), io: [cbx(165), cbx(166)] }
-    ]},
-    { titel: 'Erdung & Schutzpotentialausgleich', schnell: 1, felder: [
-      { t: 'seg', k: 'erd', l: 'Erdungsanlage', o: PIO(167, 168) },
-      { t: 'seg', k: 'spa', l: 'Schutzpotentialausgleich', o: PIO(169, 170) },
-      { t: 'seg', k: 'nod', l: 'Niederohmige Durchgänge', o: PIO(171, 172) }
-    ]},
-    { titel: 'Wechselrichter', schnell: 1, felder: [
-      { t: 'seg', k: 'wr_konf', l: 'Konformitätserklärung vorhanden', o: PIO(173, 174) },
-      { t: 'seg', k: 'wr_ab', l: 'Wechselrichter konform mit Anlagenbuch', o: PIO(175, 176) },
-      { t: 'seg', k: 'wr_db', l: 'Datenblätter vorhanden', o: PIO(177, 178) },
-      { t: 'seg', k: 'wr_kse', l: 'Kurzschlusseinrichtung vorhanden', o: PIO(179, 180) },
-      { t: 'seg', k: 'wr_abs', l: 'Abschalteinrichtung', o: PJN(181, 182) },
-      { t: 'seg', k: 'wr_abs_io', l: 'Abschalteinrichtung – Zustand', o: [['in Ordnung', cbx(183)], ['nicht in Ordnung', cbx(184)]] },
-      { t: 'seg', k: 'wr_bau', l: 'Bauliche Maßnahme', o: [['ja', cbx(185)], ['nein', cbx(186)]] },
-      { t: 'seg', k: 'wr_bau_io', l: 'Bauliche Maßnahme – Zustand', o: [['in Ordnung', cbx(187)], ['nicht in Ordnung', cbx(188)]] }
-    ]},
-    { titel: 'Überspannungsschutz', schnell: 1, felder: [
-      { t: 'seg', k: 'ue_vorh', l: 'Überspannungsschutz vorhanden', o: PJN(189, 190) },
-      { t: 'seg', k: 'ue_io', l: 'Zustand', o: [['in Ordnung', cbx(191)], ['nicht in Ordnung', cbx(192)]] }
-    ]},
-    { titel: 'Verwendete Messgeräte', felder: [
-      { t: 'text', f: 'Hersteller_5', l: 'Messgerät 1 – Hersteller' }, { t: 'text', f: 'Type_8', l: 'Type' }, { t: 'text', f: 'Seriennummer', l: 'Seriennummer' },
-      { t: 'text', f: 'Hersteller_6', l: 'Messgerät 2 – Hersteller' }, { t: 'text', f: 'Type_9', l: 'Type' }, { t: 'text', f: 'Seriennummer_2', l: 'Seriennummer' }
-    ]},
-    { titel: 'Isolationswiderstand Gleichstromseite', felder: [
-      { t: 'riso' },
-      { t: 'num', f: 'UPrüf', l: 'Prüfspannung (V)' }, { t: 'num', f: 'Minimalwert PlusMinus', l: 'Plus/Minus (MΩ)' },
-      { t: 'num', f: 'PlusPE', l: 'Plus/PE (MΩ)' }, { t: 'num', f: 'MinusPE', l: 'Minus/PE (MΩ)' },
-      { t: 'seg', k: 'riso_dc', l: 'Isolationswiderstand ist', o: PIO(193, 194) },
-      { t: 'titel', l: 'Bei Wiederholungsprüfung' },
-      { t: 'num', f: 'UPrüf_2', l: 'Prüfspannung (V)' }, { t: 'num', f: 'Minimalwert', l: 'Minimalwert (MΩ)' },
-      { t: 'num', f: 'PlusPE_2', l: 'Plus/PE (MΩ)' }, { t: 'num', f: 'MinusPE_2', l: 'Minus/PE (MΩ)' },
-      { t: 'seg', k: 'riso_dc2', l: 'Isolationswiderstand ist', o: PIO(195, 196) }
-    ]},
-    { titel: 'Strangmessung (aus der Matrix)', felder: [
-      { t: 'strang' },
-      { t: 'num', f: 'Betriebsstrom', l: 'Solargenerator-Gesamtstrom (A)' }, { t: 'num', f: 'Betriebsspannung', l: 'Betriebsspannung (V)' },
-      { t: 'text', f: 'Witterung', l: 'Witterung', a: 'wetter' }
-    ]},
-    { titel: 'Isolationswiderstand Wechselstromseite', felder: [
-      { t: 'num', f: 'UPrüf_3', l: 'Prüfspannung (V)' },
-      { t: 'num', f: 'LL', l: 'L/L (MΩ)' }, { t: 'num', f: 'LN', l: 'L/N (MΩ)' },
-      { t: 'num', f: 'LPE', l: 'L/PE (MΩ)' }, { t: 'num', f: 'NPE', l: 'N/PE (MΩ)' },
-      { t: 'num', f: 'L123NPEN', l: 'Wenn nicht einzeln möglich: L1,2,3 – N/PE(N) (MΩ)' },
-      { t: 'seg', k: 'riso_ac', l: 'Isolationswiderstand ist', o: PIO(197, 198) }
-    ]}
-  ]}
-];
-
-// ── Werte ─────────────────────────────────────────────────────────────────
-const PPK_SCHLUESSEL = pid => `pv_ppk_entwurf::${currentUser ? currentUser.id : 'anon'}::${pid}`;
-const ppkEinzeilig = t => String(t || '').replace(/\s*\n\s*/g, ', ').trim();
-function ppkStraenge(){
-  return getAllFullIds().filter(id => APP_STATE[id] && APP_STATE[id].stat === 'JA');
-}
-function ppkAuto(){
-  const proj = getCurrentProject();
-  const ab = (proj && proj.anlagenbuch) || {};
-  const f = abFirma || {};
-  const w = (ppkDaten && ppkDaten.w) || {};
-  const kd = k => (k && k.daten) || {};
-  const mod = ppkKomp('modul');
-  const md = kd(mod);
-  const plan = getCurrentPlan();
-  const wrK = w._komp_wr && abKomp(w._komp_wr) ? [abKomp(w._komp_wr)] : Object.keys(plan).map(wr => abKomp(ab.wr && ab.wr[wr]) || wrKatalogTreffer(plan[wr] && plan[wr].name)).filter(Boolean);
-  const wd = kd(wrK[0]);
-  const sp = ppkKomp('speicher');
-  const uac = ppkKomp('ues_ac'), udc = ppkKomp('ues_dc');
-  const wp = abZahl(md.wp) || getCurrentWp();
-  // Modulanzahl, Systemspannung, kWp und Gesamtstrom aus der DC-Messung (js/logik.js)
-  const kz = ppkKennzahlen(ppkStraenge().map(id => APP_STATE[id]), wp);
-  const eindeutig = arr => [...new Set(arr.filter(Boolean))].join(' / ');
-  const ba = String(ab.betriebsart || '');
-  const kb = ab.kabel || {};
-  const us = ab.ueberspannung || {};
-  const heute = new Date().toISOString().slice(0, 10);
-  const o = {
-    betreiber: (ab.betreiber && ab.betreiber.name) || (proj && proj.stamm && proj.stamm.kunde),
-    telefon: (ab.betreiber && ab.betreiber.kontakt) || (proj && proj.stamm && proj.stamm.telefon),
-    adresse: ppkEinzeilig(ab.standort && ab.standort.adresse) || stammAdresse(proj && proj.stamm, ', '),
-    postadresse: ppkEinzeilig(ab.betreiber && ab.betreiber.adresse) || stammAdresse(proj && proj.stamm, ', '),
-    art: 'Erstprüfung', norm_teil: 'ÖVE/ÖNORM E 8101', norm: 'ÖVE/ÖNORM E 8101', heute,
-    pruefer: anzeigeName(), ort: f.ort,
-    jahr: ab.inbetriebnahme ? String(ab.inbetriebnahme).slice(0, 4) : String(new Date().getFullYear()),
-    zaehlpunkt: ab.zaehlpunkt,
-    anlagenart: /DC-gekoppelt/.test(ba) ? 'Inselbetrieb (DC)' : (/AC-gekoppelt/.test(ba) ? 'Inselbetrieb (AC)' : 'Netzparallelbetrieb'),
-    m_hersteller: mod && mod.hersteller, m_typ: mod && mod.typ, m_wp: md.wp || (wp ? String(wp) : ''), m_uoc: md.uoc, m_isc: md.isc,
-    m_impp: md.impp, m_umax: md.u_max, m_lief: md.lieferant,
-    mod_strang: kz.mod_strang, u_system: kz.u_system,
-    kwp: kz.kwp,
-    ausrichtung: ab.modul && ab.modul.ausrichtung, neigung: ab.modul && ab.modul.neigung,
-    hat_speicher: !!sp || /Speicher/.test(ba),
-    s_hersteller: sp && sp.hersteller, s_typ: sp && sp.typ, s_spannung: kd(sp).spannung, s_bauart: kd(sp).bauart, s_lief: kd(sp).lieferant,
-    s_ort: ab.speicher && ab.speicher.ort,
-    w_hersteller: eindeutig(wrK.map(k => k.hersteller)), w_typ: eindeutig(wrK.map(k => k.typ)), wrart: 'Netzgekoppelt',
-    wr_anzahl: String(Object.keys(plan).length || ''), w_kw: wd.leistung_kw, w_ip: wd.ip, w_lief: eindeutig(wrK.map(k => kd(k).lieferant)),
-    w_udc_von: wd.u_dc_min, w_udc_bis: wd.u_dc_max, w_umax: wd.u_max, w_imax: wd.i_max, w_uac: wd.u_ac, w_temp: wd.temp,
-    uesk_ac: kd(uac).typ || (us.ac && us.ac !== 'nicht vorhanden' ? us.ac : ''),
-    ues_ac_typ: uac ? abKompName(uac) : '', ues_ac_iimp: kd(uac).iimp, ues_ac_in: kd(uac).in, ues_ac_uc: kd(uac).uc,
-    uesk_dc: kd(udc).typ || (us.dc && us.dc !== 'nicht vorhanden' ? us.dc : ''),
-    ues_dc_typ: udc ? abKompName(udc) : '', ues_dc_iimp: kd(udc).iimp, ues_dc_in: kd(udc).in, ues_dc_uc: kd(udc).uc,
-    ues_dc_lief: kd(udc).lieferant, ues_dc_db: udc && udc.pfad ? 'ja' : '',
-    dc_typ: kb.dc_typ, dc_qs: kb.dc_querschnitt ? `${kb.dc_querschnitt} mm²` : '', dc_verl: kb.dc_verlegung,
-    dc_frei: ppkEinzeilig(ab.schalter && ab.schalter.dc),
-    wetter: ab.pruefung && ab.pruefung.wetter, u_pruef: proj && proj.messung && proj.messung.upruef,
-    i_gesamt: kz.i_gesamt
-  };
-  // Messgeraete: eigene Auswahl, sonst das erste Geraet der Liste
-  [1, 2].forEach(n => {
-    const m = ppkMessgeraet(n);
-    if(m){ o['mg' + n + '_h'] = m.hersteller; o['mg' + n + '_t'] = m.typ; o['mg' + n + '_sn'] = m.sn; }
-  });
-  // Abgewaehlter Ueberspannungsschutz: Befund-Kaestchen passend vorbelegen
-  const acAn = ppkAbschnittAn(ppkAbschnitt('ues_ac'), o), dcAn = ppkAbschnittAn(ppkAbschnitt('ues_dc'), o);
-  if(!acAn) o.uess_ac = 'nicht vorhanden';
-  if(!dcAn) o.uess_dc = 'nicht vorhanden';
-  if(!acAn && !dcAn) o.ue_vorh = 'nein';
-  return o;
-}
-// Zusaetze zu den Formular-Abschnitten, ohne die Feldzuordnung anzufassen
-const PPK_ABSCHNITT_ZUSATZ = {
-  'B|Solarmodule & PV-Generator': { id: 'modul', komp: 'modul' },
-  'B|Laderegler (falls vorhanden)': { id: 'laderegler', titel: 'Laderegler', optional: 1, leer: 'Hersteller_2' },
-  'B|Stromspeicher (falls vorhanden)': { id: 'speicher', titel: 'Stromspeicher', optional: 1, komp: 'speicher', leer: 'Hersteller_3' },
-  'B|Wechselrichter': { id: 'wr', komp: 'wechselrichter' },
-  'B|Überspannungsschutz AC': { id: 'ues_ac', optional: 1, komp: 'schutz', leer: 'Type_5' },
-  'B|Generatoranschlusskasten (GAK)': { id: 'gak', optional: 1, leer: 'Einbauten' },
-  'B|Überspannungsschutz DC': { id: 'ues_dc', optional: 1, komp: 'schutz', leer: 'Type_7' },
-  'C|Verwendete Messgeräte': { id: 'mess', mess: 1 }
-};
-const PPK_FELD_ZUSATZ = {
-  // Formularfeld: [Vorschlagsliste, Auto-Wert]
-  'Lieferant': [null, 'm_lief'], 'Betriebsstrom IMPP': [null, 'm_impp'], 'Max zulässige Systemsp': [null, 'm_umax'],
-  'Lieferant_3': [null, 's_lief'], 'Bauart': ['speicher_bauart', 's_bauart'], 'Aufstellungsort': ['ort_technik'], 'Anschlußleitung': ['anschluss_qs'],
-  'Hauptabsicherung': ['ampere'],
-  'Lieferant_4': [null, 'w_lief'], 'von': [null, 'w_udc_von'], 'bis': [null, 'w_udc_bis'], 'Max Eingangsspannung': [null, 'w_umax'],
-  'Max Eingangsstrom': [null, 'w_imax'], 'Nennspannung_2': ['spannung', 'w_uac'], 'Gehäuse Schutzart': ['schutzart'], 'Temperaturbereich': ['temp', 'w_temp'],
-  'Ort; Seite4': ['ort_trennung'],
-  'Klasse': ['ues_klasse'], 'Type_5': [null, 'ues_ac_typ'], 'IIMP': ['ues_iimp', 'ues_ac_iimp'], 'IN': ['ues_in', 'ues_ac_in'], 'UC': ['ues_uc_ac', 'ues_ac_uc'],
-  'Montageort': ['ues_ort'],
-  'Einspeisepunkt Ort': ['einspeisung'], 'Art des Zählers': ['zaehler'],
-  'Spannungsfestigkeit': ['dc_u'], 'Leitungstype': ['dc_kabel', 'dc_typ'], 'Querschnitt': ['dc_qs', 'dc_qs'],
-  'Spannungsfestigkeit_2': ['dc_u'], 'Leitungstype_2': ['dc_kabel'], 'Querschnitt_2': ['dc_qs'], 'Verlegung der Leitung': ['verlegung', 'dc_verl'],
-  'Ort Freischalteinrichtung In unmittelbarer Nähe der Module empfohlen': ['ort_dc_frei'],
-  'Einbauten': ['gak'], 'Schutzart': ['schutzart'], 'Aufstellungsort_2': ['ort_technik'],
-  'Lieferant_7': [null, 'ues_dc_lief'], 'Klasse_2': ['ues_klasse'], 'Type_7': [null, 'ues_dc_typ'], 'IIMP_2': ['ues_iimp', 'ues_dc_iimp'],
-  'UPrüf': [null, 'u_pruef'], 'Betriebsstrom': [null, 'i_gesamt'],
-  'IN_2': ['ues_in', 'ues_dc_in'], 'UC_2': ['ues_uc_dc', 'ues_dc_uc'], 'Montageort_2': ['ues_ort'],
-  'Hersteller_5': [null, 'mg1_h'], 'Type_8': [null, 'mg1_t'], 'Seriennummer': [null, 'mg1_sn'],
-  'Hersteller_6': [null, 'mg2_h'], 'Type_9': [null, 'mg2_t'], 'Seriennummer_2': [null, 'mg2_sn'],
-  'Netzbetreiber': ['netzbetreiber'], 'Nennspg': ['spannung'], 'Absicherung': ['ampere'],
-  'Hauptleitung': ['hauptltg'], 'Bauart der Hauptsicherung': ['sicherung'], 'mm²Absicherung der Hauptleitung': ['ampere'], 'inauf': ['in_auf'],
-  'Vorzählerleitung': ['hauptltg'], 'Bauart der Vorzählersicherung': ['sicherung'], 'Absicherung der Vorzählerleitung': ['ampere'], 'inauf_2': ['in_auf'],
-  'Zählerplatz Standort': ['zaehlerplatz'], 'Verlegung': ['verlegung']
-};
-const PPK_SEG_AUTO = { uess_ac: 'uess_ac', uess_dc: 'uess_dc', ue_vorh: 'ue_vorh', db_ueds: 'ues_dc_db' };
-PPK_TEILE.forEach(t => t.abschnitte.forEach((a, i) => {
-  a.nr = t.teil + (i + 1);   // wie im Formular (A1, B5 …)
-  Object.assign(a, PPK_ABSCHNITT_ZUSATZ[t.teil + '|' + a.titel] || {});
-  a.schalter = a.id || a.nr;                     // Schluessel fuer "ausfuellen / nicht benoetigt"
-  if(a.felder.some(fd => fd.t === 'sig')) a.pflicht = true;   // Datum & Unterschrift bleibt immer
-  a.felder.forEach(fd => {
-    const z = typeof fd.f === 'string' ? PPK_FELD_ZUSATZ[fd.f] : null;
-    if(z){ if(z[0]) fd.vs = z[0]; if(z[1] && !fd.a) fd.a = z[1]; }
-    if(fd.k && PPK_SEG_AUTO[fd.k] && !fd.a) fd.a = PPK_SEG_AUTO[fd.k];
-  });
-}));
-const ppkAbschnitt = id => PPK_TEILE.flatMap(t => t.abschnitte).find(a => a.id === id);
-
-// Komponente eines Abschnitts: eigene Auswahl im PPK, sonst aus dem Anlagenbuch
-function ppkKompAusAnlagenbuch(id){
-  const proj = getCurrentProject();
-  const ab = (proj && proj.anlagenbuch) || {};
-  if(id === 'modul') return abKomp(ab.modul && ab.modul.komponente) || abKomp(proj && proj.modul_komp);
-  if(id === 'speicher') return abKomp(ab.speicher && ab.speicher.komponente);
-  if(id === 'wr'){ const plan = getCurrentPlan(); return Object.keys(plan).map(wr => abKomp(ab.wr && ab.wr[wr]) || wrKatalogTreffer(plan[wr] && plan[wr].name)).find(Boolean) || null; }
-  if(id === 'ues_ac' || id === 'ues_dc'){
-    const k = abKomp(ab.ueberspannung && ab.ueberspannung.komponente);
-    const s = String((k && k.daten && k.daten.seite) || '').toUpperCase();
-    return k && (!s || s.includes(id === 'ues_ac' ? 'AC' : 'DC')) ? k : null;
-  }
-  return null;
-}
-function ppkKomp(id){
-  const w = (ppkDaten && ppkDaten.w) || {};
-  return abKomp(w['_komp_' + id]) || ppkKompAusAnlagenbuch(id);
-}
-// Optionale Abschnitte: "nicht vorhanden" blendet sie aus und laesst sie im PDF leer
-function ppkAbschnittAn(a, auto){
-  if(!a || a.pflicht) return true;
-  const s = ppkDaten && ppkDaten.w ? ppkDaten.w['_an_' + a.schalter] : undefined;
-  if(s === true || s === false) return s;
-  if(!a.optional) return true;
-  if(a.id === 'laderegler') return /^Insel/.test(ppkWert({ k: 'anlagenart', a: 'anlagenart' }, auto).v || '');
-  if(a.id === 'speicher') return !!(auto && auto.hat_speicher);
-  return true;
-}
-
-function ppkFeldKey(fd){ return fd.f ? (Array.isArray(fd.f) ? fd.f[0] : fd.f) : fd.k; }
-function ppkWert(fd, auto){
-  const k = ppkFeldKey(fd);
-  const eigen = ppkDaten && ppkDaten.w ? ppkDaten.w[k] : undefined;
-  if(eigen !== undefined && eigen !== null && eigen !== '') return { v: eigen, auto: false };
-  const a = fd.a && auto ? auto[fd.a] : undefined;
-  return (a !== undefined && a !== null && a !== '') ? { v: a, auto: true } : { v: fd.t === 'multi' ? [] : '', auto: false };
-}
-function ppkSichtbar(fd){
-  if(!fd.nur) return true;
-  const [k, v] = fd.nur;
-  const w = ppkDaten && ppkDaten.w ? ppkDaten.w[k] : '';
-  return v === '*' ? !!w : w === v;
-}
-function ppkDarfAendern(){ return darf('ppk') && !(ppkDaten && ppkDaten.fertig); }
-
-// ── Reiter zeichnen ───────────────────────────────────────────────────────
-async function ppkRendern(){
-  const box = g('ppk-inhalt');
-  if(!box) return;
-  if(!darf('ppk')){ box.innerHTML = '<div class="ab-leer">Für das AC-Prüfprotokoll fehlt dir die Berechtigung.</div>'; return; }
-  const proj = getCurrentProject();
-  if(!proj){
-    box.innerHTML = `<div class="ab-leer"><h2>PPK – AC-Prüfprotokoll</h2><p>Für welches Projekt?</p>${projektAuswahlHtml('ppk')}</div>`;
-    return;
-  }
-  // Ablauf: PPK erst nach der DC-Messung (Admin darf trotzdem)
-  if(schrittGesperrt(proj, 'ppk') && currentUserRole !== 'admin'){ box.innerHTML = schrittGesperrtHtml(proj, 'ppk'); return; }
-  box.innerHTML = '<div class="ab-leer">Lade PPK …</div>';
-  ppkDaten = { w: {} };
-  try {
-    await Promise.all([abKatalogLaden().catch(() => {}), abFirmaLaden().catch(() => {})]);
-    const { data, error } = await supabaseClient.from('pv_ppk').select('daten').eq('project_id', proj.id).maybeSingle();
-    if(error) throw error;
-    if(data && data.daten) ppkDaten = data.daten;
-  } catch(e){ console.warn('PPK laden:', e); toast('PPK konnte nicht aus der Cloud geladen werden – Netz prüfen'); }
-  if(!ppkDaten.w) ppkDaten.w = {};
-  try {
-    const roh = localStorage.getItem(PPK_SCHLUESSEL(proj.id));
-    if(roh){
-      const e = JSON.parse(roh);
-      if(e && e.daten && JSON.stringify(e.daten) !== JSON.stringify(ppkDaten)){
-        ppkDaten = e.daten;
-        toast('Nicht hochgeladene PPK-Eingaben wiederhergestellt');
-        ppkSpeichernVerzoegert();
-      }
-    }
-  } catch(_){}
-  if(getCurrentProject() !== proj) return;
-  ppkZeichnen();
-}
-
-function ppkFeldHtml(fd, auto){
-  if(!ppkSichtbar(fd)) return '';
-  const dis = ppkDarfAendern() ? '' : ' disabled';
-  if(fd.t === 'titel') return `<div class="ab-breit ab-unter">${esc(fd.l)}</div>`;
-  if(fd.t === 'sig'){
-    const hinweis = fd.k === 'sig_betreiber' ? 'Vom Kunden unterschreiben lassen – kommt ins Feld „Unterschrift“ neben seinem Namen.'
-      : 'Mit Finger oder Maus unterschreiben – kommt ins Feld „Unterschrift“ und zur Stampiglie.';
-    return `<div class="ab-breit ppk-sig"><span class="ab-feld-titel">${esc(fd.l)}</span>
-      <canvas data-sig="${fd.k}" width="600" height="160"></canvas>
-      <div class="ppk-sig-knoepfe"><span class="ab-klein">${hinweis}</span>
-      <button type="button" class="btn btn-ghost ab-mini" onclick="ppkSigLoeschen('${fd.k}')"${dis}>Löschen</button></div></div>`;
-  }
-  if(fd.t === 'strang'){
-    const ids = ppkStraenge();
-    const zeilen = ids.slice(0, 12).map((id, i) => `<tr><td>${i + 1}</td><td>${esc(id)}</td><td class="z">${esc(APP_STATE[id].uoc || '—')}</td><td class="z">${esc(APP_STATE[id].isc || '—')}</td></tr>`).join('');
-    return `<div class="ab-breit"><table class="ab-tabelle"><thead><tr><th>Strang</th><th>Klemme</th><th class="z">Uoc (V)</th><th class="z">Isc (A)</th></tr></thead>
-      <tbody>${zeilen || '<tr><td colspan="4">Noch keine DC-Messwerte in der Matrix.</td></tr>'}</tbody></table>
-      <p class="ab-klein">${ids.length > 12 ? `Das Formular hat Platz für 12 Stränge – alle ${ids.length} Stränge kommen zusätzlich auf ein Beiblatt.` : 'Die Werte kommen automatisch aus der DC-Messung.'}</p></div>`;
-  }
-  if(fd.t === 'riso'){
-    const w = ppkStraenge().map(id => abZahl(APP_STATE[id].riso)).filter(v => v !== null);
-    if(!w.length) return '';
-    const min = Math.min(...w);
-    return `<div class="ab-breit ppk-hinweis">Kleinster DC-Isolationswert aus der Matrix: <strong>${String(min).replace('.', ',')} MΩ</strong>
-      ${dis ? '' : `<button type="button" class="btn btn-ghost ab-mini" onclick="ppkRisoUebernehmen('${min}')">für Plus/PE und Minus/PE übernehmen</button>`}</div>`;
-  }
-  const { v, auto: istAuto } = ppkWert(fd, auto);
-  const marke = istAuto ? '<em class="ppk-auto">aus Projekt</em>' : '';
-  if(fd.t === 'entweder'){
-    const gew = ppkEntwederWahl(fd);
-    const v2 = gew ? (ppkDaten.w[gew.k] || '') : '';
-    return `<div class="ab-feld ab-breit"><span>${esc(fd.l)}</span><div class="ppk-seg">${fd.o.map(o =>
-      `<button type="button" class="${gew === o ? 'an' : ''}" data-ppk-wahl="${esc(fd.k)}" data-v="${esc(o.k)}"${dis}>${esc(o.l)}</button>`).join('')}</div></div>
-      ${gew ? `<div class="ab-feld"><span>${esc(gew.l)} – Ergebnis</span><div class="ppk-seg">${['i. O.', 'nicht i. O.'].map(lab =>
-        `<button type="button" class="${v2 === lab ? 'an' : ''}" data-ppk-seg="${esc(gew.k)}" data-v="${esc(lab)}"${dis}>${esc(lab)}</button>`).join('')}</div></div>` : ''}`;
-  }
-  if(fd.t === 'seg' || fd.t === 'pruef'){
-    const opts = fd.t === 'pruef' ? [['i. O.'], ['nicht i. O.']] : fd.o;
-    return `<div class="ab-feld${fd.o && fd.o.length > 3 ? ' ab-breit' : ''}"><span>${esc(fd.l)} ${marke}</span><div class="ppk-seg">${opts.map(([lab]) =>
-      `<button type="button" class="${v === lab ? 'an' : ''}" data-ppk-seg="${esc(fd.k)}" data-v="${esc(lab)}"${dis}>${esc(lab)}</button>`).join('')}</div></div>`;
-  }
-  if(fd.t === 'multi'){
-    const arr = Array.isArray(v) ? v : [];
-    return `<div class="ab-feld${fd.o.length > 2 ? ' ab-breit' : ''}"><span>${esc(fd.l)}</span><div class="ppk-chips">${fd.o.map(([lab]) =>
-      `<button type="button" class="${arr.includes(lab) ? 'an' : ''}" data-ppk-multi="${esc(fd.k)}" data-v="${esc(lab)}"${dis}>${esc(lab)}</button>`).join('')}</div></div>`;
-  }
-  if(fd.t === 'matrix'){
-    const m = (ppkDaten.w[fd.k] && typeof ppkDaten.w[fd.k] === 'object') ? ppkDaten.w[fd.k] : {};
-    return `<div class="ab-breit"><span class="ab-feld-titel">${esc(fd.l)}</span><div class="ppk-matrix"><table class="ab-tabelle"><thead><tr><th></th>${fd.spalten.map(s => `<th>${esc(s)}</th>`).join('')}</tr></thead><tbody>
-      ${fd.zeilen.map(([lab, boxen], zi) => `<tr><td>${esc(lab)}</td>${boxen.map((b, si) => `<td><button type="button" class="ppk-haken${m[zi + '_' + si] ? ' an' : ''}" data-ppk-mx="${fd.k}" data-zelle="${zi}_${si}"${dis} aria-pressed="${!!m[zi + '_' + si]}">${m[zi + '_' + si] ? ICON.check : ''}</button></td>`).join('')}</tr>`).join('')}
-      </tbody></table></div><button type="button" class="btn btn-ghost ab-mini" data-ppk-mx-alle="${fd.k}"${dis}>Alle antippen</button></div>`;
-  }
-  const k = ppkFeldKey(fd);
-  if(fd.t === 'area'){
-    return `<label class="ab-feld ab-breit"><span>${esc(fd.l)} ${marke}</span><textarea class="sp-inp" rows="${fd.f.length}" data-ppk="${esc(k)}"${dis}>${esc(v)}</textarea></label>`;
-  }
-  const art = fd.t === 'date' ? 'date' : 'text';
-  const im = fd.t === 'num' ? ' inputmode="decimal"' : '';
-  const dl = fd.vs && VORSCHLAG[fd.vs] ? 'ppk-vs-' + k.replace(/[^a-z0-9]/gi, '_') : '';
-  return `<label class="ab-feld${fd.b ? ' ab-breit' : ''}"><span>${esc(fd.l)} ${marke}</span><input type="${art}" class="sp-inp${istAuto ? ' ppk-auto-feld' : ''}" data-ppk="${esc(k)}"${im}${dl ? ` list="${dl}" placeholder="auswählen oder eintippen"` : ''} value="${esc(v)}"${dis}>`
-    + (dl ? `<datalist id="${dl}">${VORSCHLAG[fd.vs].map(x => `<option value="${esc(x)}">`).join('')}</datalist>` : '') + '</label>';
-}
-
-function ppkZeichnen(){
-  const box = g('ppk-inhalt');
-  const proj = getCurrentProject();
-  if(!box || !proj || !ppkDaten) return;
-  const offen = [...box.querySelectorAll('details.ab-kapitel')].map(d => d.open);
-  const hatteZustand = offen.length > 0;
-  const auto = ppkAuto();
-  let nr = 0;
-  const fertig = ppkDaten.fertig;
-  const fs = ppkFortschritt(auto);
-  const alleAbschnitte = PPK_TEILE.flatMap(t => t.abschnitte);
-  const ersteOffen = alleAbschnitte.findIndex(a => !ppkAbschnittErledigt(a, auto));
-  box.classList.toggle('nur-offen', ppkNurOffen() && !fertig);
-  box.innerHTML = `
-    ${schrittLeisteHtml(proj, 'ppk')}
-    <div class="ab-kopf">
-      <div><h1>PPK – AC-Prüfprotokoll</h1><p>${esc(proj.name)} · Förder-Vorlage „Prüfbefund“ nach ÖVE/ÖNORM E 8101</p>
-        <p class="ab-klein">Grau markierte Werte kommen automatisch aus dem Projekt und können überschrieben werden.</p></div>
-      <div class="ppk-kopf-rechts"><span class="ppk-status" id="ppk-status"></span>
-        <button type="button" class="btn btn-ghost" onclick="ppkErstellen()">PDF-Vorschau</button>
-        ${fertig ? '' : '<button type="button" class="btn btn-primary" onclick="ppkAbschliessen()">PPK abschließen</button>'}</div>
-    </div>
-    ${fertig ? `<div class="ppk-fertig">${ICON.check}<span>Abgeschlossen am ${esc(new Date(fertig.at).toLocaleDateString('de-AT'))}${fertig.von ? ` von ${esc(fertig.von)}` : ''} – gegen Änderungen gesperrt. Die Anlagendoku ist freigeschaltet.</span>
-      ${darf('ppk') ? '<button type="button" class="btn btn-ghost ab-mini" onclick="ppkWiederOeffnen()">Wieder öffnen</button>' : ''}</div>` : ''}
-    ${!fertig && schrittGesperrt(proj, 'ppk') ? '<div class="ab-info">Die DC-Messung ist noch nicht fertig – als Admin trotzdem geöffnet.</div>' : ''}
-    ${fertig ? '' : `<div class="ppk-fortschritt">
-      <div class="ppk-fs-text"><b>${fs.erledigt} von ${fs.gesamt}</b> Abschnitten erledigt${fs.erledigt < fs.gesamt ? ` – noch ${fs.gesamt - fs.erledigt} offen` : ' – alles ausgefüllt'}</div>
-      <div class="ppk-fs-balken" aria-hidden="true"><span style="width:${Math.round(fs.erledigt / Math.max(1, fs.gesamt) * 100)}%"></span></div>
-      <label class="ppk-fs-filter"><input type="checkbox"${ppkNurOffen() ? ' checked' : ''} onchange="ppkNurOffenSetzen(this.checked)"> Erledigte ausblenden</label></div>`}
-    <div class="ab-status" id="ppk-meldung" hidden></div>
-    <div id="ppk-zuweisung" class="ppk-zuweisung" hidden></div>
-    <div id="ppk-archiv"></div>
-    ${PPK_TEILE.map(t => `<div class="ppk-teil${t.abschnitte.every(a => ppkAbschnittErledigt(a, auto)) ? ' ppk-teil-fertig' : ''}"><h2><span>${t.teil}</span>${esc(t.titel)}</h2>
-      ${t.abschnitte.map(a => { const i = nr++; const an = ppkAbschnittAn(a, auto); const ok = an && !!ppkDaten.w['_ok_' + a.schalter]; return `<details class="ab-kapitel${an ? '' : ' ppk-aus'}${ok ? ' ppk-ok' : ''}"${hatteZustand ? (offen[i] ? ' open' : '') : (i === ersteOffen ? ' open' : '')}>
-        <summary><span class="ab-nr">${ok ? ICON.check : t.teil + (t.abschnitte.indexOf(a) + 1)}</span>${esc(a.titel)}${ok ? '<span class="ab-sum-info">erledigt</span>' : (a.optional ? `<span class="ab-sum-info">${an ? 'vorhanden' : 'entfällt'}</span>` : (an ? '' : '<span class="ab-sum-info">nicht benötigt</span>'))}</summary>
-        <div class="ab-raster">${a.pflicht ? '' : ppkVorhandenHtml(a, an)}
-        ${an ? `${a.komp ? ppkKompHtml(a) : ''}${a.mess ? ppkMessHtml() : ''}${a.schnell && ppkDarfAendern() ? `<div class="ab-breit"><button type="button" class="btn btn-ghost ab-mini" data-ppk-schnell="${esc(t.teil)}|${esc(a.titel)}">Alle Punkte: ja / in Ordnung</button></div>` : ''}
-        ${a.felder.map(fd => ppkFeldHtml(fd, auto)).join('')}${ppkDarfAendern() ? `<div class="ab-breit ppk-ok-leiste">${ok
-          ? `<span>${ICON.check} Als erledigt markiert</span><button type="button" class="btn btn-ghost ab-mini" data-ppk-ok="${esc(a.schalter)}" data-v="0">Wieder offen</button>`
-          : `<button type="button" class="btn btn-primary ppk-ok-knopf" data-ppk-ok="${esc(a.schalter)}" data-v="1">${ICON.check} Abschnitt erledigt</button>`}</div>` : ''}` : `<p class="ab-breit ab-klein">${a.optional && a.leer ? 'Abschnitt entfällt – im PDF steht dort „nicht vorhanden“.' : 'Nicht benötigt – der Abschnitt bleibt im PDF leer.'}</p>`}</div></details>`; }).join('')}</div>`).join('')}
-    <div class="ab-fuss">${fertig ? '<button type="button" class="btn btn-primary" onclick="ppkErstellen()">PDF erstellen</button>'
-      : '<button type="button" class="btn btn-ghost" onclick="ppkErstellen()">PDF-Vorschau</button> <button type="button" class="btn btn-primary" onclick="ppkAbschliessen()">PPK abschließen</button>'}</div>`;
-  ppkSigEinrichten();
-  ppkStatus();
-  pdfArchivZeigen('ppk-archiv', proj.id, 'PPK');
-  ppkZuweisungZeigen();
-}
-
-function ppkVorhandenHtml(a, an){
-  const dis = ppkDarfAendern() ? '' : ' disabled';
-  const [frage, ja, nein] = a.optional ? [`${a.titel} vorhanden?`, 'vorhanden', 'nicht vorhanden'] : ['Abschnitt ausfüllen?', 'ausfüllen', 'nicht benötigt'];
-  return `<div class="ab-feld ab-breit ppk-vorh${a.optional ? '' : ' ppk-vorh-klein'}"><span>${esc(frage)}</span><div class="ppk-seg">
-    <button type="button" class="${an ? 'an' : ''}" data-ppk-an="${esc(a.schalter)}" data-v="1"${dis}>${ja}</button>
-    <button type="button" class="${an ? '' : 'an'}" data-ppk-an="${esc(a.schalter)}" data-v="0"${dis}>${nein}</button></div></div>`;
-}
-function ppkKompHtml(a){
-  const dis = ppkDarfAendern() ? '' : ' disabled';
-  const seite = a.id === 'ues_ac' ? 'AC' : (a.id === 'ues_dc' ? 'DC' : '');
-  const liste = abKatalog.filter(k => k.kategorie === a.komp && (!seite || !String((k.daten && k.daten.seite) || '').trim() || String(k.daten.seite).toUpperCase().includes(seite)));
-  const gewaehlt = ppkDaten.w['_komp_' + a.id] || '';
-  const ausAb = ppkKompAusAnlagenbuch(a.id);
-  const erstes = ausAb ? `wie im Anlagenbuch: ${abKompName(ausAb)}` : (liste.length ? '– Komponente wählen –' : '– Komponenten-Liste ist leer –');
-  return `<label class="ab-feld ab-breit ppk-komp"><span>Aus der Komponenten-Liste übernehmen</span>
-    <select class="sp-inp" data-ppk-komp="${a.id}"${dis}><option value="">${esc(erstes)}</option>
-    ${liste.map(k => `<option value="${k.id}"${k.id === gewaehlt ? ' selected' : ''}>${esc(abKompName(k))}</option>`).join('')}</select>
-    <small class="ab-klein">Hersteller, Type und Kenndaten werden grau vorausgefüllt und lassen sich überschreiben.</small></label>`;
-}
-document.addEventListener('change', e => {
-  const el = e.target;
-  if(!el || !el.dataset || !el.dataset.ppkKomp || !ppkDaten || !ppkDarfAendern()) return;
-  const a = ppkAbschnitt(el.dataset.ppkKomp);
-  ppkDaten.w['_komp_' + a.id] = el.value;
-  // Neue Komponente: bisher eingetippte Kenndaten dieses Abschnitts verwerfen,
-  // damit die Daten der gewaehlten Komponente sichtbar werden
-  a.felder.forEach(fd => { if(fd.a && (fd.t === 'text' || fd.t === 'num') && !['wr_anzahl', 'mod_strang', 'u_system'].includes(fd.a)) delete ppkDaten.w[ppkFeldKey(fd)]; });
-  ppkSpeichernVerzoegert();
-  ppkZeichnen();
-});
-
-// ── Eingaben ──────────────────────────────────────────────────────────────
-function ppkSetzen(k, v){ ppkDaten.w[k] = v; ppkSpeichernVerzoegert(); }
-document.addEventListener('input', e => {
-  const el = e.target;
-  if(!el || !el.dataset || !el.dataset.ppk || !el.closest || !el.closest('#ppk-inhalt') || !ppkDaten || !ppkDarfAendern()) return;
-  ppkDaten.w[el.dataset.ppk] = el.value;
-  el.classList.remove('ppk-auto-feld');
-  ppkSpeichernVerzoegert();
-});
-document.addEventListener('click', e => {
-  const t = e.target.closest ? e.target.closest('#ppk-inhalt [data-ppk-seg], #ppk-inhalt [data-ppk-multi], #ppk-inhalt [data-ppk-mx], #ppk-inhalt [data-ppk-mx-alle], #ppk-inhalt [data-ppk-schnell], #ppk-inhalt [data-ppk-an], #ppk-inhalt [data-ppk-wahl], #ppk-inhalt [data-ppk-ok]') : null;
-  if(!t || !ppkDaten || !ppkDarfAendern()) return;
-  const w = ppkDaten.w;
-  let scrollZu = -1;
-  if(t.dataset.ppkOk){
-    const ja = t.dataset.v === '1';
-    if(ja) w['_ok_' + t.dataset.ppkOk] = true; else delete w['_ok_' + t.dataset.ppkOk];
-    if(ja){   // zuklappen und den naechsten offenen Abschnitt aufmachen
-      const alle = [...document.querySelectorAll('#ppk-inhalt details.ab-kapitel')];
-      const det = t.closest('details.ab-kapitel');
-      if(det) det.open = false;
-      const naechster = alle.slice(alle.indexOf(det) + 1).find(d => !d.classList.contains('ppk-ok') && !d.classList.contains('ppk-aus'));
-      if(naechster){ naechster.open = true; scrollZu = alle.indexOf(naechster); }
-    }
-  }
-  else if(t.dataset.ppkAn){ w['_an_' + t.dataset.ppkAn] = t.dataset.v === '1'; }
-  else if(t.dataset.ppkWahl){
-    const fd = PPK_TEILE.flatMap(x => x.abschnitte).flatMap(a => a.felder).find(f => f.t === 'entweder' && f.k === t.dataset.ppkWahl);
-    const alt = ppkEntwederWahl(fd), neu = fd.o.find(o => o.k === t.dataset.v);
-    const ergebnis = alt ? w[alt.k] : '';
-    fd.o.forEach(o => { if(o !== neu) delete w[o.k]; });          // entweder – oder
-    if(alt !== neu && ergebnis && !w[neu.k]) w[neu.k] = ergebnis; // Ergebnis beim Umwaehlen mitnehmen
-    w['_wahl_' + fd.k] = neu.k;
-  }
-  else if(t.dataset.ppkSeg){ const k = t.dataset.ppkSeg; w[k] = (w[k] === t.dataset.v) ? '' : t.dataset.v; }
-  else if(t.dataset.ppkMulti){ const k = t.dataset.ppkMulti; const a = Array.isArray(w[k]) ? w[k] : []; w[k] = a.includes(t.dataset.v) ? a.filter(x => x !== t.dataset.v) : [...a, t.dataset.v]; }
-  else if(t.dataset.ppkMx){ const k = t.dataset.ppkMx; const m = (w[k] && typeof w[k] === 'object') ? w[k] : {}; m[t.dataset.zelle] = !m[t.dataset.zelle]; w[k] = m; }
-  else if(t.dataset.ppkMxAlle){ const k = t.dataset.ppkMxAlle; const m = {}; for(let z = 0; z < 3; z++) for(let s = 0; s < 4; s++) m[z + '_' + s] = true; w[k] = m; }
-  else if(t.dataset.ppkSchnell){
-    const [teil, titel] = t.dataset.ppkSchnell.split('|');
-    const ab = PPK_TEILE.find(x => x.teil === teil).abschnitte.find(x => x.titel === titel);
-    ab.felder.forEach(fd => {
-      if(fd.t === 'pruef') w[fd.k] = 'i. O.';
-      else if(fd.t === 'entweder'){ const o = ppkEntwederWahl(fd); if(o) w[o.k] = 'i. O.'; else toast(`${fd.l}: bitte zuerst die Maßnahme wählen`); }
-      else if(fd.t === 'seg'){ const pos = fd.o.find(([lab]) => lab === 'in Ordnung' || lab === 'ja' || lab === 'vorhanden'); if(pos) w[fd.k] = pos[0]; }
-    });
-  }
-  ppkSpeichernVerzoegert();
-  ppkZeichnen();
-  if(scrollZu >= 0){
-    const d = document.querySelectorAll('#ppk-inhalt details.ab-kapitel')[scrollZu];
-    if(d) d.scrollIntoView({ block: 'start', behavior: 'smooth' });
-  }
-});
-function ppkRisoUebernehmen(min){
-  const v = String(min).replace('.', ',');
-  ppkDaten.w['PlusPE'] = v; ppkDaten.w['MinusPE'] = v;
-  ppkSpeichernVerzoegert(); ppkZeichnen();
-}
-
-// Unterschrift
-function ppkSigEinrichten(){
-  document.querySelectorAll('#ppk-inhalt canvas[data-sig]').forEach(c => {
-    const k = c.dataset.sig;
-    const ctx = c.getContext('2d');
-    ctx.lineWidth = 2.4; ctx.lineCap = 'round'; ctx.strokeStyle = '#1e3a8a';
-    if(ppkDaten[k]){ const img = new Image(); img.onload = () => ctx.drawImage(img, 0, 0, c.width, c.height); img.src = ppkDaten[k]; }
-    if(!ppkDarfAendern()) return;
-    let zieht = false;
-    const pos = e => { const r = c.getBoundingClientRect(); const p = e.touches ? e.touches[0] : e; return [(p.clientX - r.left) * c.width / r.width, (p.clientY - r.top) * c.height / r.height]; };
-    const start = e => { zieht = true; const [x, y] = pos(e); ctx.beginPath(); ctx.moveTo(x, y); e.preventDefault(); };
-    const zug = e => { if(!zieht) return; const [x, y] = pos(e); ctx.lineTo(x, y); ctx.stroke(); e.preventDefault(); };
-    const ende = () => { if(!zieht) return; zieht = false; ppkDaten[k] = c.toDataURL('image/png'); ppkSpeichernVerzoegert(); };
-    c.addEventListener('mousedown', start); c.addEventListener('mousemove', zug); c.addEventListener('mouseup', ende); c.addEventListener('mouseleave', ende);
-    c.addEventListener('touchstart', start, { passive: false }); c.addEventListener('touchmove', zug, { passive: false }); c.addEventListener('touchend', ende);
-  });
-}
-function ppkSigLoeschen(k = 'sig'){
-  const c = document.querySelector(`#ppk-inhalt canvas[data-sig="${k}"]`);
-  if(c) c.getContext('2d').clearRect(0, 0, c.width, c.height);
-  if(ppkDaten){ delete ppkDaten[k]; ppkSpeichernVerzoegert(); }
-}
-
-// Speichern
-function ppkStatus(t){
-  const el = g('ppk-status');
-  if(el) el.textContent = t !== undefined ? t : (ppkOffen ? 'Wird gespeichert …' : 'Alles gespeichert');
-}
-function ppkSpeichernVerzoegert(){
-  const proj = getCurrentProject();
-  if(!proj || !ppkDaten) return;
-  ppkOffen = true;
-  try { localStorage.setItem(PPK_SCHLUESSEL(proj.id), JSON.stringify({ daten: ppkDaten, at: new Date().toISOString() })); } catch(_){}
-  ppkStatus();
-  clearTimeout(ppkTimer);
-  ppkTimer = setTimeout(() => ppkHochladen(proj.id), 900);
-}
-async function ppkHochladen(pid){
-  if(!supabaseClient || !currentUser || pid !== CURRENT_PROJECT_ID || !ppkDaten) return;
-  const gesendet = JSON.stringify(ppkDaten);
-  try {
-    const { error } = await supabaseClient.from('pv_ppk').upsert({ project_id: pid, daten: ppkDaten, updated_at: new Date().toISOString() });
-    if(error) throw error;
-    if(JSON.stringify(ppkDaten) === gesendet){
-      ppkOffen = false;
-      try { localStorage.removeItem(PPK_SCHLUESSEL(pid)); } catch(_){}
-    }
-    ppkStatus();
-  } catch(e){
-    console.warn('PPK speichern:', e);
-    ppkStatus('Offline – auf dem Gerät gesichert');
-    clearTimeout(ppkTimer);
-    ppkTimer = setTimeout(() => ppkHochladen(pid), 30000);
-  }
-}
-window.addEventListener('online', () => { if(ppkOffen && CURRENT_PROJECT_ID) ppkHochladen(CURRENT_PROJECT_ID); });
-
-// ── PDF: Original-Vorlage ausfuellen ──────────────────────────────────────
-function ppkDatum(v){
-  const m = String(v || '').match(/^(\d{4})-(\d{2})-(\d{2})$/);
-  return m ? `${m[3]}.${m[2]}.${m[1]}` : String(v || '');
-}
-async function ppkErstellen(){
-  if(!darf('ppk')) return toast('Keine Berechtigung');
-  const proj = getCurrentProject();
-  if(!proj || !ppkDaten) return toast('Bitte zuerst ein Projekt öffnen');
-  const meld = t => { const el = g('ppk-meldung'); if(el){ el.hidden = !t; el.textContent = t || ''; } };
-  const hinweise = [];
-  try {
-    meld('Vorlage wird geladen …');
-    const L = await abPdfLibLaden();
-    const r = await fetch(PPK_VORLAGE);
-    if(!r.ok) throw new Error('Vorlage nicht gefunden');
-    const pdf = await L.PDFDocument.load(new Uint8Array(await r.arrayBuffer()));
-    const form = pdf.getForm();
-    const font = await pdf.embedFont(L.StandardFonts.Helvetica);
-    const auto = ppkAuto();
-    const text = (name, v) => {
-      if(v === undefined || v === null || String(v).trim() === '') return;
-      try {
-        const tf = form.getTextField(name);
-        let s = abPdfText(String(v));
-        const max = tf.getMaxLength ? tf.getMaxLength() : undefined;
-        if(max && s.length > max) s = s.slice(0, max);
-        try { tf.setFontSize(9); } catch(_){}
-        tf.setText(s);
-      } catch(e){ hinweise.push(`Feld „${name}“`); }
-    };
-    const haken = name => { try { form.getCheckBox(name).check(); } catch(e){ hinweise.push(`Kästchen „${name}“`); } };
-
-    PPK_TEILE.forEach(t => t.abschnitte.forEach(a => {
-      if(!ppkAbschnittAn(a, auto)){ if(a.leer) text(a.leer, 'nicht vorhanden'); return; }
-      a.felder.forEach(fd => {
-      if(!ppkSichtbar(fd)) return;
-      const { v } = ppkWert(fd, auto);
-      if(fd.t === 'text' || fd.t === 'num') text(fd.f, v);
-      else if(fd.t === 'date') text(fd.f, ppkDatum(v));
-      else if(fd.t === 'area'){ const z = String(v || '').split('\n'); fd.f.forEach((n, i) => text(n, i < fd.f.length - 1 ? z[i] : z.slice(i).join(' '))); }
-      else if(fd.t === 'seg'){ const o = fd.o.find(([lab]) => lab === v); if(o) haken(o[1]); }
-      else if(fd.t === 'multi'){ (Array.isArray(v) ? v : []).forEach(x => { const o = fd.o.find(([lab]) => lab === x); if(o) haken(o[1]); }); }
-      else if(fd.t === 'pruef'){ if(v === 'i. O.' || v === 'nicht i. O.'){ haken(fd.an); haken(v === 'i. O.' ? fd.io[0] : fd.io[1]); } }
-      else if(fd.t === 'entweder'){
-        const o = ppkEntwederWahl(fd), e = o ? ppkDaten.w[o.k] : '';
-        if(o){ haken(o.an); if(e === 'i. O.' || e === 'nicht i. O.') haken(e === 'i. O.' ? o.io[0] : o.io[1]); }
-      }
-      else if(fd.t === 'matrix'){ const m = ppkDaten.w[fd.k] || {}; fd.zeilen.forEach(([, boxen], zi) => boxen.forEach((b, si) => { if(m[zi + '_' + si]) haken(cbx(b)); })); }
-      });
-    }));
-    // Kopfzeilen der Folgeseiten
-    const kopf = { betreiber: ppkWert({ f: 'Anlagenbetreiber', a: 'betreiber' }, auto).v, adresse: ppkWert({ f: 'Anlagenadresse', a: 'adresse' }, auto).v,
-      tel: ppkWert({ f: 'TelefonNr', a: 'telefon' }, auto).v, befund: ppkWert({ f: 'Zu Befund Nr' }, auto).v };
-    ['_2', '_3'].forEach(s => { text('Anlagenbetreiber' + s, kopf.betreiber); text('Anlagenadresse' + s, kopf.adresse); text('TelefonNr' + s, kopf.tel); });
-    text('Zu Befund Nr_2', kopf.befund);
-    // Kaestchen, die an einem Wert haengen – nur wenn ihr Abschnitt ausgefuellt wird
-    const w = ppkDaten.w;
-    const abschnittAn = titel => ppkAbschnittAn(PPK_TEILE.flatMap(t => t.abschnitte).find(a => a.id === titel || a.titel === titel), auto);
-    if(abschnittAn('wr')){
-      if(ppkWert({ f: 'Anzahl WR', a: 'wr_anzahl' }, auto).v) haken(cbx(60));
-      if(w.trenntrafo) haken(cbx(63));
-    }
-    if(abschnittAn('Installation & Netzanschluss (AC)')){
-      if(w['Nennspg']) haken(cbx(118));
-      if(w['Absicherung']) haken(cbx(119));
-    }
-    // Strangmessung (Formular: 12 Straenge)
-    const ids = abschnittAn('Strangmessung (aus der Matrix)') ? ppkStraenge() : [];
-    const uFeld = ['1_3', '2_2', '3_3', '4_2', '5', '6', '7', '8', '9', '10', '11', '12_2'];
-    const iFeld = ['1_4', '2_3', '3_4', '4_3', '5_2', '6_2', '7_2', '8_2', '9_2', '10_2', '11_2', '12_3'];
-    ids.slice(0, 12).forEach((id, i) => { text(uFeld[i], APP_STATE[id].uoc); text(iFeld[i], APP_STATE[id].isc); });
-
-    form.updateFieldAppearances(font);
-    // Befund-Seite VOR dem Entfernen holen – pdf-lib zaehlt die Seiten danach
-    // nicht sofort neu, sonst landet die Unterschrift auf der falschen Seite.
-    const befund = pdf.getPage(2);
-    pdf.removePage(0);   // Seite 1 = Info der Foerderstelle, gehoert nicht zum Protokoll
-
-    // Unterschrift und Stampiglie auf dem Befund (Seite 2 der Vorlage)
-    let sig = null;
-    if(ppkDaten.sig){ try { sig = await pdf.embedPng(ppkDaten.sig); } catch(_){} }
-    let stempel = null;
-    const stK = abKatalog.find(k => k.kategorie === 'stempel' && k.pfad && /image/.test(k.mime || ''));
-    if(stK){ try { stempel = await abBildEinbetten(pdf, await abBytes(await abDateiLink(stK.pfad))); } catch(_){ hinweise.push('Firmenstempel'); } }
-    const setze = (img, x, y, mw, mh) => { const s = Math.min(mw / img.width, mh / img.height); befund.drawImage(img, { x, y, width: img.width * s, height: img.height * s }); };
-    if(sig){ setze(sig, 360, 356, 190, 34); setze(sig, 460, 174, 110, 60); }
-    // Kenntnisnahme des Anlagenverantwortlichen: rechts neben "Unterschrift:"
-    if(ppkDaten.sig_betreiber){ try { setze(await pdf.embedPng(ppkDaten.sig_betreiber), 305, 97, 240, 30); } catch(_){ hinweise.push('Unterschrift Anlagenverantwortlicher'); } }
-    if(stempel) setze(stempel, 330, 174, 125, 85);
-
-    // Beiblatt, wenn mehr als 12 Straenge
-    if(ids.length > 12){
-      const fR = font, fB = await pdf.embedFont(L.StandardFonts.HelveticaBold);
-      const doc = new AbPdf(L, pdf, fR, fB, `Beiblatt zum Prüfbefund · ${proj.name}`);
-      doc.seite();
-      doc.text('Beiblatt: Messung der einzelnen Stränge', doc.rl, doc.y - 6, 14, fB); doc.y -= 28;
-      doc.hinweis(`Ergänzung zu Abschnitt 3.2.3 (Funktionsprüfung) – alle ${ids.length} Stränge.`);
-      doc.tabelle([{ t: 'Strang', w: 10, r: 1 }, { t: 'Klemme', w: 16 }, { t: 'Module', w: 12, r: 1 }, { t: 'Uoc (V)', w: 16, r: 1 }, { t: 'Isc (A)', w: 16, r: 1 }, { t: 'Riso (MOhm)', w: 16, r: 1 }],
-        ids.map((id, i) => [String(i + 1), id, String(APP_STATE[id].mod || ''), APP_STATE[id].uoc || '—', APP_STATE[id].isc || '—', APP_STATE[id].riso || '—']));
-    }
-
-    pdf.setTitle(`Prüfbefund ${proj.name || ''}`);
-    pdf.setCreator('SOLPRO Messtool');
-    const bytes = await pdf.save();
-    window.__ppkLetztesPdf = bytes;
-    // Nur das abgeschlossene PPK wird im Projekt abgelegt – Vorschauen nicht
-    if(ppkDaten.fertig){
-      ppkDaten.erstellt = new Date().toISOString();
-      ppkStatusMap[proj.id] = { ...(ppkStatusMap[proj.id] || {}), erstellt: ppkDaten.erstellt, fertig: ppkDaten.fertig };
-      ppkSpeichernVerzoegert();
-      pdfArchivieren(proj.id, 'PPK', bytes).then(ok => { if(ok) pdfArchivZeigen('ppk-archiv', proj.id, 'PPK', true); });
-    }
-    const a = document.createElement('a');
-    a.href = URL.createObjectURL(new Blob([bytes], { type: 'application/pdf' }));
-    a.download = `PPK_${String(proj.name || 'Projekt').replace(/[^\wäöüÄÖÜß.-]+/g, '_')}_${new Date().toISOString().slice(0, 10)}.pdf`;
-    document.body.appendChild(a); a.click();
-    setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 4000);
-    meld(hinweise.length ? `Fertig – nicht ausgefüllt: ${hinweise.slice(0, 5).join(', ')}${hinweise.length > 5 ? ' …' : ''}` : `Fertig – ${pdf.getPageCount()} Seiten`);
-    toast('PPK erstellt');
-  } catch(e){
-    meld('');
-    toastError('PPK konnte nicht erstellt werden', e);
-  }
-}
-
-// ── Arbeitsbereiche (AC, Dokumentation) auf dem Startbildschirm ───────────
 function darfDcSchreiben(){ return darf('messwerte') || darf('hardware'); }
-function sollAutoSpeichern(){ return darfDcSchreiben() || abOffen; }
-const ICON_AB = {
-  ac: '<svg class="ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg>',
-  doku: '<svg class="ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>'
-};
-function arbeitsbereichKartenHtml(){
-  const karten = [];
-  if(darf('ppk')) karten.push(['ppk', 'AC-Prüfprotokoll', 'Prüfbefund nach ÖVE/ÖNORM E 8101', ICON_AB.ac]);
-  if(darf('anlagenbuch')) karten.push(['anlagenbuch', 'Anlagendokumentation', 'Anlagenbuch für den Kunden erstellen', ICON_AB.doku]);
-  if(!karten.length) return '';
-  return '<div class="bg-trenner">Arbeitsbereiche</div>' + karten.map(([tab, name, info, icon]) =>
-    `<button type="button" class="bg-karte bg-arbeit" data-arbeit="${tab}" onclick="waehleArbeit('${tab}')">
-      <span class="bg-icon" aria-hidden="true">${icon}</span><span class="bg-name">${name}</span>
-      <span class="bg-info">${info}</span><span class="bg-zahl">alle Bereiche</span></button>`).join('');
-}
-async function waehleArbeit(tab){
-  if(istEinfach()) return baustelleListe();
-  if(!tabErlaubt(tab)) return;
-  if(CURRENT_PROJECT_ID){
-    try { await flushPendingProjectEdits(); if(currentProjectLock) await unlockProject(CURRENT_PROJECT_ID); } catch(e){}
-  }
-  CURRENT_BEREICH = null;
-  document.body.dataset.arbeit = tab;
-  CURRENT_PROJECT_ID = null;
-  APP_STATE = {};
-  currentProjectGroupFilter = '__all__';
-  const gate = g('bereich-gate');
-  if(gate) gate.hidden = true;
-  document.body.classList.remove('bereich-offen');
-  aktualisiereBereichsAnzeige();
-  renderMatrix();
-  if(typeof updateKPIs === 'function') updateKPIs();
-  renderProjectUI();
-  if(g('project-grid')) renderProjectGrid();
-  switchMainTab(tab);
-}
-
-// Projektauswahl mit Suche (fuer PPK und Anlagenbuch ohne offenes Projekt)
-function projektAuswahlHtml(schritt){
-  const bereit = p => { if(!schritt) return true; const s = projektSchritte(p).find(x => x.id === schritt); return !s || s.status !== 'gesperrt'; };
-  const zeit = p => String(p.updated_at || '');
-  const ids = bereichProjektIds().sort((a, b) => (bereit(PROJECTS[b]) - bereit(PROJECTS[a])) || zeit(PROJECTS[b]).localeCompare(zeit(PROJECTS[a])));
-  if(!ids.length) return '<p class="ab-klein">Keine Projekte sichtbar – ggf. muss dir der Admin Projekte zuweisen.</p>';
-  const admin = currentUserRole === 'admin';
-  return `<input type="search" class="sp-inp pa-suche" placeholder="Projekt suchen …" oninput="projektAuswahlFiltern(this.value)" autocomplete="off">
-    <div class="pa-liste">${ids.map(id => { const p = PROJECTS[id]; const ok = bereit(p); const st = p.stamm || {};
-      const grund = ok ? '' : (schritt === 'ppk' ? 'wartet auf die DC-Messung' : 'wartet auf das abgeschlossene PPK');
-      return `<button type="button" class="pa-projekt${ok ? '' : ' pa-wartet'}" data-suche="${esc(((p.name || '') + ' ' + (p.group || '') + ' ' + (st.kunde || '') + ' ' + (st.ort || '')).toLowerCase())}" ${ok || admin ? `onclick="selectProject('${id}')"` : 'disabled'}>
-      <strong>${esc(p.name || 'Unbenannt')}</strong><span>${esc([st.kunde, st.ort, BEREICHE[projektBereich(p)] ? BEREICHE[projektBereich(p)].name : '', p.group].filter(Boolean).join(' · '))}${grund ? ` · <em>${grund}${admin ? ' (als Admin trotzdem öffnen)' : ''}</em>` : ''}</span>${projektStatusHtml(p)}</button>`; }).join('')}</div>`;
-}
 function projektAuswahlFiltern(q){
   const t = String(q || '').trim().toLowerCase();
   document.querySelectorAll('.pa-projekt').forEach(b => { b.hidden = !!t && !(b.dataset.suche || '').includes(t); });
 }
 
 // ── Matrix: Module und Wechselrichter aus der Komponenten-Liste ───────────
-// Die Liste ist fuer alle lesbar, die PPK, Anlagenbuch oder Katalog haben.
 async function katalogBereit(){
   if(abKatalog.length) return;
   try { await abKatalogLaden(); } catch(_){}   // ohne Liste: eigene Eingabe
@@ -8239,76 +6080,23 @@ function modulDialog(proj){
   });
 }
 
-// ── Status je Projekt: DC-Protokoll, PPK, Anlagendoku ─────────────────────
-let ppkStatusMap = {};   // project_id -> { erstellt, fertig } – ein Eintrag heisst: PPK begonnen
-let ppkStatusGeladen = false;
-async function ppkStatusLaden(){
-  if(!supabaseClient || !currentUser || !(darf('ppk') || darf('anlagenbuch'))) return;
-  try {
-    const { data, error } = await supabaseClient.from('pv_ppk').select('project_id, erstellt:daten->>erstellt, fertig:daten->fertig');
-    if(error) throw error;
-    ppkStatusMap = {};
-    (data || []).forEach(r => { ppkStatusMap[r.project_id] = { erstellt: r.erstellt || null, fertig: r.fertig || null }; });
-    ppkStatusGeladen = true;
-  } catch(e){ console.warn('PPK-Status:', e); }
+function dcStatus(p, { done, total } = getProjectProgress(p)){
+  const signiert = !!(p.signature || p.abnahme);
+  const fertig = signiert || (total > 0 && done === total);
+  return {
+    status: fertig ? 'fertig' : (done ? 'arbeit' : 'offen'),
+    info: fertig ? (signiert ? 'unterschrieben' : 'alle Strings gemessen') : `${done} von ${total} Strings`,
+    kurz: fertig ? 'DC fertig' : `DC ${done}/${total}`
+  };
 }
 function projektStatusHtml(p){
-  const schritte = schritteFuerRolle(projektSchritte(p).filter(s => s.id === 'dc' || darf('ppk') || darf('anlagenbuch')));
-  if(!schritte.length) return '';
-  const art = { fertig: 'ok', arbeit: 'teil', offen: 'offen', gesperrt: 'wartet' };
+  const dc = dcStatus(p);
+  const art = { fertig: 'ok', arbeit: 'teil', offen: 'offen' };
+
   const pf = pflichtStand(p);
   const fotoChip = pf && pf.gesamt ? `<span class="st-chip st-${pf.fertig === pf.gesamt ? 'ok' : (pf.fertig ? 'teil' : 'offen')}" title="Pflichtfotos">Fotos ${pf.fertig}/${pf.gesamt}</span>` : '';
-  return `<span class="st-chips">${schritte.map(s => `<span class="st-chip st-${art[s.status]}" title="${esc(s.name + ': ' + s.info)}">${s.kurz}</span>`).join('')}${fotoChip}</span>`;
+  return `<span class="st-chips"><span class="st-chip st-${art[dc.status]}" title="${esc(dc.info)}">${dc.kurz}</span>${fotoChip}</span>`;
 }
-
-// ── Fertige PDFs im Projekt ablegen (pv-dokumente/<projekt>/archiv/) ──────
-const archivCache = {};
-async function pdfArchivieren(pid, art, bytes){
-  if(!supabaseClient || !currentUser || !pid) return false;
-  try {
-    const stempel = new Date().toISOString().slice(0, 19).replace(/[:T]/g, '-');
-    const { error } = await supabaseClient.storage.from(AB_BUCKET)
-      .upload(`${pid}/archiv/${stempel}_${art}.pdf`, new Blob([bytes], { type: 'application/pdf' }), { contentType: 'application/pdf', upsert: false });
-    if(error) throw error;
-    return true;
-  } catch(e){
-    console.warn('PDF ablegen:', e);
-    toast('PDF heruntergeladen – im Projekt ablegen hat nicht geklappt');
-    return false;
-  }
-}
-async function pdfArchivZeigen(boxId, pid, art, neuLaden){
-  const box = g(boxId);
-  if(!box || !supabaseClient || !currentUser) return;
-  const schluessel = pid + '|' + art;
-  if(neuLaden || !archivCache[schluessel]){
-    try {
-      const { data, error } = await supabaseClient.storage.from(AB_BUCKET)
-        .list(`${pid}/archiv`, { limit: 100, sortBy: { column: 'name', order: 'desc' } });
-      if(error) throw error;
-      archivCache[schluessel] = (data || []).filter(f => f.name && f.name.endsWith(`_${art}.pdf`)).map(f => f.name);
-    } catch(e){ archivCache[schluessel] = []; }
-  }
-  const el = g(boxId);
-  const proj = getCurrentProject();
-  if(!el || !proj || proj.id !== pid) return;
-  const liste = archivCache[schluessel];
-  const datum = n => {
-    const m = n.match(/^(\d{4})-(\d{2})-(\d{2})-(\d{2})-(\d{2})/);   // Dateiname in UTC
-    if(!m) return n;
-    const d = new Date(`${m[1]}-${m[2]}-${m[3]}T${m[4]}:${m[5]}:00Z`);
-    return `${d.toLocaleDateString('de-AT', { day: '2-digit', month: '2-digit', year: 'numeric' })} · ${d.toLocaleTimeString('de-AT', { hour: '2-digit', minute: '2-digit' })} Uhr`;
-  };
-  el.innerHTML = liste.length ? `<details class="pdf-archiv"><summary>Im Projekt abgelegt (${liste.length})</summary>
-    <ul>${liste.map(n => `<li><button type="button" class="btn btn-ghost ab-mini" data-archiv="${esc(pid + '/archiv/' + n)}">${esc(art)} vom ${esc(datum(n))}</button></li>`).join('')}</ul></details>` : '';
-}
-document.addEventListener('click', e => {
-  const b = e.target.closest && e.target.closest('[data-archiv]');
-  if(!b) return;
-  const w = window.open('', '_blank');
-  abDateiLink(b.dataset.archiv).then(u => { if(w) w.location = u; else location.href = u; })
-    .catch(err => { if(w) w.close(); toastError('PDF konnte nicht geöffnet werden', err); });
-});
 
 // ── Messgeraete (Firmendaten, einmal hinterlegen) ─────────────────────────
 function messgeraeteListe(){ return (abFirma && Array.isArray(abFirma.messgeraete)) ? abFirma.messgeraete : []; }
@@ -8354,60 +6142,6 @@ document.addEventListener('input', e => {
   m[el.dataset.mg] = el.value;
   messgeraeteSpeichern();
 });
-// PPK: Messgeraet 1 und 2 aus der Liste
-function ppkMessgeraet(n){
-  const v = ppkDaten && ppkDaten.w ? ppkDaten.w['_mg' + n] : undefined;
-  const liste = messgeraeteListe();
-  if(v === undefined){
-    if(n !== 1) return null;
-    const p = getCurrentProject();
-    const eigen = p && p.messung && p.messung.geraet;   // Geraet der DC-Messung dieses Projekts
-    return eigen ? (liste.find(m => m.sn && m.sn === eigen.sn) || { id: '_projekt', ...eigen }) : (liste[0] || null);
-  }
-  return liste.find(m => m.id === v) || null;
-}
-function ppkMessHtml(){
-  const liste = messgeraeteListe();
-  const dis = ppkDarfAendern() ? '' : ' disabled';
-  if(!liste.length) return `<p class="ab-breit ab-klein">${darf('katalog') ? 'Tipp: Messgeräte einmal im Reiter Komponenten unter Firmendaten hinterlegen, dann hier nur noch auswählen.' : 'Messgeräte kann der Admin in den Firmendaten hinterlegen – dann sind sie hier auswählbar.'}</p>`;
-  return [1, 2].map(n => { const akt = ppkMessgeraet(n); return `<label class="ab-feld ppk-komp"><span>Messgerät ${n} aus der Liste</span>
-    <select class="sp-inp" data-ppk-mg="${n}"${dis}><option value="">– keins –</option>
-    ${liste.map(m => `<option value="${esc(m.id)}"${akt && akt.id === m.id ? ' selected' : ''}>${esc(messgeraetName(m))}</option>`).join('')}</select></label>`; }).join('');
-}
-document.addEventListener('change', e => {
-  const el = e.target;
-  if(!el || !el.dataset || !el.dataset.ppkMg || !ppkDaten || !ppkDarfAendern()) return;
-  const n = el.dataset.ppkMg;
-  ppkDaten.w['_mg' + n] = el.value;
-  (n === '1' ? ['Hersteller_5', 'Type_8', 'Seriennummer'] : ['Hersteller_6', 'Type_9', 'Seriennummer_2']).forEach(k => delete ppkDaten.w[k]);
-  ppkSpeichernVerzoegert();
-  ppkZeichnen();
-});
-
-// ── Anlagenbuch speichern ohne Projekt-Schreibrecht (Server-Funktion) ─────
-async function anlagenbuchNurSpeichern(proj){
-  if(!abOffen || proj.id !== CURRENT_PROJECT_ID || !darf('anlagenbuch')) return true;   // nichts offen
-  const version = abVersion;
-  const ind = g('cloud-sync-indicator');
-  if(ind) ind.classList.add('syncing');
-  try {
-    const { data, error } = await supabaseClient.rpc('pv_anlagenbuch_speichern', { pid: proj.id, ab: proj.anlagenbuch || null, beschreibung: proj.beschreibung || '' });
-    if(error) throw error;
-    if(data){ proj.updated_at = data; proj.cloud_updated_at = data; }
-    saveProjectsLocal();
-    showSaveIndicator('saved');
-    abNachUpload(proj.id, version);
-    return true;
-  } catch(e){
-    console.warn('Anlagenbuch speichern:', e);
-    showSaveIndicator('error');
-    syncFehlschlag(proj.id);
-    return false;
-  } finally {
-    if(ind) ind.classList.remove('syncing');
-  }
-}
-
 // ── Archiv (von Hand) und Papierkorb ──────────────────────────────────────
 function papierkorbIds(){
   if(!darf('projekt_loeschen')) return [];
@@ -8565,7 +6299,7 @@ function messwerteImportieren(){
       if(!zeilen) return toast('In der Datei wurden keine Strangmessungen gefunden (Blatt „PV Prüfergebnisse“ fehlt)');
       const erg = benningLesen(zeilen);
       if(!erg.messungen.length) return toast('Keine Messwerte in der Datei gefunden');
-      if(!abFirma && (darf('ppk') || darf('anlagenbuch') || darf('katalog'))){ try { await abFirmaLaden(); } catch(_){} }
+      if(!abFirma && (darf('messwerte') || darf('export') || darf('katalog'))){ try { await abFirmaLaden(); } catch(_){} }
       importVorschau(proj, erg);
     } catch(e){
       toastError('Datei konnte nicht gelesen werden', e);
@@ -8914,7 +6648,7 @@ function bvhName(f){ const k = bvhSchluessel(f); return (bvhNamen && bvhNamen[k]
 async function bvhNamenLaden(){
   if(bvhNamen) return;
   try { bvhNamen = JSON.parse(localStorage.getItem('pv_bvh_namen')) || {}; } catch(_){ bvhNamen = {}; }
-  if(supabaseClient && currentUser && (darf('katalog') || darf('anlagenbuch') || darf('ppk'))){
+  if(supabaseClient && currentUser && (darf('katalog') || darf('einteilung'))){
     try {
       const { data } = await supabaseClient.from('pv_einstellungen').select('wert').eq('schluessel', 'bvh_namen').maybeSingle();
       if(data && data.wert) bvhNamen = { ...bvhNamen, ...data.wert };
@@ -8986,7 +6720,7 @@ async function eintLaden(){
   if(eint) return;
   try { eint = JSON.parse(localStorage.getItem(EINT_SPEICHER)); } catch(_){ eint = null; }
   if(!eint || !eint.wochen) eint = { wochen: {}, vorlage: EINTEILUNG_TRUPPS_STD.map(n => ({ name: n, leute: '' })), vorlageGeaendert: '' };
-  if(supabaseClient && currentUser && (darf('katalog') || darf('anlagenbuch') || darf('ppk'))){
+  if(supabaseClient && currentUser && (darf('katalog') || darf('einteilung'))){
     try {
       const { data } = await supabaseClient.from('pv_einstellungen').select('wert').eq('schluessel', 'einteilung').maybeSingle();
       const w = data && data.wert;
@@ -9028,7 +6762,7 @@ async function einteilungOeffnen(){
   if(!darf('einteilung')) return toast('Keine Berechtigung');
   await eintLaden();
   await bvhNamenLaden();
-  if(!abFirma && (darf('katalog') || darf('anlagenbuch') || darf('ppk'))){ try { await abFirmaLaden(); } catch(_){} }
+  if(!abFirma && (darf('katalog') || darf('einteilung'))){ try { await abFirmaLaden(); } catch(_){} }
   if(!eintWoche){ const h2 = new Date(); eintWoche = tagIso(montagVon(h2.getDay() === 6 || h2.getDay() === 0 ? new Date(h2.getTime() + 2 * 864e5) : h2)); }
   eintZeigen();
 }
@@ -9062,7 +6796,7 @@ function eintZeigen(){
       <button type="button" class="btn btn-ghost" onclick="eintWocheWechseln(7)" aria-label="Nächste Woche">${ICON.chevR}</button>
       <label class="eint-we"><input type="checkbox" id="eint-we"${w.wochenende ? ' checked' : ''}> Sa/So</label>
     </div>
-    <div class="ppk-seg eint-ansicht" role="group" aria-label="Ansicht">
+    <div class="segment-wahl eint-ansicht" role="group" aria-label="Ansicht">
       <button type="button" class="${istM ? '' : 'an'}" onclick="eintAnsichtSetzen('busse')">Nach Bussen</button>
       <button type="button" class="${istM ? 'an' : ''}" onclick="eintAnsichtSetzen('monteure')">Nach Monteuren${monteure.length ? ` (${monteure.length})` : ''}</button>
     </div>
@@ -9598,37 +7332,6 @@ async function einteilungPdf(){
   } catch(e){ toastError('PDF konnte nicht erstellt werden', e); }
 }
 
-// ── PPK: wer ist dem Projekt zugewiesen (fuer Admin/Planer) ───────────────
-let ppkZuweisungCache = {};
-async function ppkZuweisungZeigen(){
-  const el = g('ppk-zuweisung');
-  const proj = getCurrentProject();
-  if(!el || !proj || currentUserRole !== 'admin' || !darf('projekt_verwalten') || !supabaseClient || !currentUser){ if(el) el.hidden = true; return; }
-  try {
-    const { data: m } = await supabaseClient.from('pv_project_members').select('user_id').eq('project_id', proj.id);
-    const ids = (m || []).map(x => x.user_id);
-    let namen = [];
-    if(ids.length){
-      const { data: p } = await supabaseClient.from('profiles').select('id, email, display_name, role').in('id', ids);
-      namen = (p || []).sort((a, b) => (a.role === 'elektriker' ? 0 : 1) - (b.role === 'elektriker' ? 0 : 1))
-        .map(x => `${x.display_name || (x.email || '').split('@')[0]}${x.role === 'elektriker' ? ' (Elektriker)' : ''}`);
-    }
-    const akt = g('ppk-zuweisung');
-    if(!akt || getCurrentProject() !== proj) return;
-    akt.hidden = false;
-    akt.innerHTML = `<span>${namen.length ? 'Zugewiesen: <strong>' + esc(namen.join(', ')) + '</strong>' : 'Noch niemand zugewiesen – der Elektriker sieht das Projekt erst nach dem Zuweisen.'}</span>
-      <button type="button" class="btn btn-ghost ab-mini" onclick="openAssignModal('${proj.id}')">Personen zuweisen</button>`;
-  } catch(_){ el.hidden = true; }
-}
-
-// PPK "entweder – oder" (z. B. Nullung oder Fehlerstrom-Schutzschaltung):
-// gewaehlte Option = gemerkte Wahl, sonst die Option mit Ergebnis
-function ppkEntwederWahl(fd){
-  if(!fd || !ppkDaten) return null;
-  const w = ppkDaten.w || {};
-  return fd.o.find(o => o.k === w['_wahl_' + fd.k]) || fd.o.find(o => w[o.k]) || null;
-}
-
 // ══════════════════════════════════════════════════════════════════════════
 //   PROJEKTDATEN: Kunde, Adresse, Kontakt (config._stamm)
 // ══════════════════════════════════════════════════════════════════════════
@@ -9667,7 +7370,7 @@ function projektInfoZeigen(){
   const karte = stammKartenLink(st), tel = stammTelLink(st && st.telefon);
   el.hidden = false;
   const pfS = pflichtStand(p);
-  const leiste = schrittLeisteHtml(p, 'dc') + (pfS && pfS.gesamt ? `<button type="button" class="btn btn-ghost pf-knopf${pfS.fertig === pfS.gesamt ? ' pf-komplett' : ''}" onclick="pflichtfotosOeffnen()">${ICON.camera2} Pflichtfotos ${pfS.fertig}/${pfS.gesamt}</button>` : '');
+  const leiste = `<div class="pi-messung"><strong>${esc(p.name)}</strong><span>DC-Messung · ${esc(dcStatus(p).info)}</span></div>` + (pfS && pfS.gesamt ? `<button type="button" class="btn btn-ghost pf-knopf${pfS.fertig === pfS.gesamt ? ' pf-komplett' : ''}" onclick="pflichtfotosOeffnen()">${ICON.camera2} Pflichtfotos ${pfS.fertig}/${pfS.gesamt}</button>` : '');
   if(!st && !darfEdit){ el.innerHTML = leiste; return; }
   el.innerHTML = leiste + (st ? `<div class="pi-text">
       <strong>${esc([st.nr, st.kunde].filter(Boolean).join(' · ') || p.name)}</strong>
@@ -9723,96 +7426,6 @@ async function projektdatenDialog(id, event){
   setTimeout(() => { const f = ov.querySelector('[data-pd="kunde"]'); if(f) f.focus(); }, 30);
 }
 
-// ══════════════════════════════════════════════════════════════════════════
-//   ABLAUF JE PROJEKT: 1 DC-Messung → 2 AC-Pruefprotokoll → 3 Anlagendoku
-//   PPK erst nach fertiger Messung, Anlagendoku erst nach abgeschlossenem PPK.
-//   Der Admin darf jeden Schritt trotzdem oeffnen (mit Hinweis).
-// ══════════════════════════════════════════════════════════════════════════
-function dcFertig(p){
-  if(!p) return false;
-  if(p.signature || p.abnahme) return true;
-  const pr = getProjectProgress(p);
-  return pr.total > 0 && pr.done === pr.total;
-}
-function projektSchritte(p){
-  const pr = getProjectProgress(p);
-  const dc = dcFertig(p);
-  const ps = ppkStatusMap[p.id] || null;
-  const ppkF = !!(ps && ps.fertig);
-  const abF = !!(p.anlagenbuch && p.anlagenbuch.erstellt_am);
-  return [
-    { id: 'dc', tab: 'matrix', name: 'DC-Messung', status: dc ? 'fertig' : (pr.done ? 'arbeit' : 'offen'),
-      info: dc ? (p.signature || p.abnahme ? 'unterschrieben' : 'alle Strings gemessen') : `${pr.done} von ${pr.total} Strings`,
-      kurz: dc ? 'DC fertig' : `DC ${pr.done}/${pr.total}` },
-    { id: 'ppk', tab: 'ppk', name: 'AC-Prüfprotokoll', status: ppkF ? 'fertig' : (!dc ? 'gesperrt' : (ps ? 'arbeit' : 'offen')),
-      info: ppkF ? 'abgeschlossen' : (!dc ? 'nach der DC-Messung' : (ps ? 'in Arbeit' : 'bereit')),
-      kurz: ppkF ? 'PPK fertig' : (!dc ? 'PPK wartet' : (ps ? 'PPK in Arbeit' : 'PPK bereit')) },
-    { id: 'ab', tab: 'anlagenbuch', name: 'Anlagendoku', status: abF ? 'fertig' : (!ppkF ? 'gesperrt' : (p.anlagenbuch ? 'arbeit' : 'offen')),
-      info: abF ? 'erstellt' : (!ppkF ? 'nach dem PPK' : (p.anlagenbuch ? 'begonnen' : 'bereit')),
-      kurz: abF ? 'Doku fertig' : (!ppkF ? 'Doku wartet' : (p.anlagenbuch ? 'Doku begonnen' : 'Doku bereit')) }
-  ];
-}
-function schrittGesperrt(p, id){ const s = projektSchritte(p).find(x => x.id === id); return !!(s && s.status === 'gesperrt'); }
-// Klare Rollen: Bauleitung und Elektriker sehen im Ablauf nur ihre eigenen
-// Schritte und was davor fertig sein muss – nicht, was danach andere
-// erledigen (die Bauleitung also kein PPK und keine Anlagendoku).
-// Planer und Buero behalten den ganzen Ablauf im Blick. Schritte einer
-// Funktion, die noch "In Arbeit" ist, sieht nur der Admin.
-const SCHRITT_RECHT = { dc: 'messwerte', ppk: 'ppk', ab: 'anlagenbuch' };
-function schritteFuerRolle(schritte, meins = s => darf(SCHRITT_RECHT[s.id])){
-  if(currentUserRole === 'admin') return schritte;
-  const frei = schritte.filter(s => funktionFrei(SCHRITT_RECHT[s.id] || s.id));
-  if(!['site', 'elektriker'].includes(currentUserRole)) return frei;
-  let letzter = -1;
-  frei.forEach((s, i) => { if(meins(s)) letzter = i; });
-  return frei.slice(0, Math.max(letzter, 0) + 1);
-}
-function schrittLeisteHtml(p, aktuell){
-  if(!p) return '';
-  const schritte = schritteFuerRolle(projektSchritte(p));
-  return `<nav class="schritte" aria-label="Ablauf des Projekts">${schritte.map((s, i) => {
-    const klickbar = tabErlaubt(s.tab) && s.id !== aktuell && (s.status !== 'gesperrt' || currentUserRole === 'admin');
-    const symbol = s.status === 'fertig' ? ICON.check : (s.status === 'gesperrt' ? ICON.lock : String(i + 1));
-    return `${i ? `<span class="s-pfeil" aria-hidden="true">${ICON.chevR}</span>` : ''}<button type="button" class="schritt s-${s.status}${s.id === aktuell ? ' aktuell' : ''}"${klickbar ? ` onclick="switchMainTab('${s.tab}')"` : ' disabled'}${s.id === aktuell ? ' aria-current="step"' : ''}>
-      <span class="s-nr">${symbol}</span><span class="s-text"><b>${s.name}</b><small>${esc(s.info)}</small></span></button>`;
-  }).join('')}</nav>`;
-}
-function schrittGesperrtHtml(p, id){
-  const pr = getProjectProgress(p);
-  const text = id === 'ppk'
-    ? `Das AC-Prüfprotokoll wird freigeschaltet, sobald die DC-Messung fertig ist – derzeit ${pr.done} von ${pr.total} Strings gemessen.`
-    : 'Die Anlagendoku wird freigeschaltet, sobald das AC-Prüfprotokoll abgeschlossen ist.';
-  const weiter = id === 'ppk'
-    ? (tabErlaubt('matrix') ? `<button type="button" class="btn btn-primary" onclick="switchMainTab('matrix')">Zur DC-Messung</button>` : '')
-    : (tabErlaubt('ppk') ? `<button type="button" class="btn btn-primary" onclick="switchMainTab('ppk')">Zum PPK</button>` : '');
-  return `${schrittLeisteHtml(p, id)}<div class="ab-leer schritt-wartet">${ICON.lock}<h2>Noch nicht bereit</h2><p>${text}</p>
-    <div class="schritt-knoepfe">${weiter}<button type="button" class="btn btn-ghost" onclick="waehleArbeit('${id === 'ppk' ? 'ppk' : 'anlagenbuch'}')">Anderes Projekt</button></div></div>`;
-}
-async function ppkAbschliessen(){
-  const proj = getCurrentProject();
-  if(!proj || !ppkDaten || !darf('ppk')) return;
-  if(!ppkDaten.sig) return toast('Bitte zuerst als Prüfer unterschreiben (Abschnitt A5 – Datum & Unterschrift)');
-  const fs = ppkFortschritt(ppkAuto());
-  const offenHinweis = fs.erledigt < fs.gesamt ? `\n\nHinweis: ${fs.gesamt - fs.erledigt} ${fs.gesamt - fs.erledigt === 1 ? 'Abschnitt ist' : 'Abschnitte sind'} noch nicht als erledigt markiert.` : '';
-  if(!await appFrage('PPK abschließen?\n\nDas PDF wird erstellt und im Projekt abgelegt. Danach ist das PPK gegen Änderungen gesperrt und die Anlagendoku wird freigeschaltet.' + offenHinweis)) return;
-  ppkDaten.fertig = { at: new Date().toISOString(), von: anzeigeName() || (currentUser && currentUser.email) || '' };
-  ppkStatusMap[proj.id] = { ...(ppkStatusMap[proj.id] || {}), fertig: ppkDaten.fertig };
-  ppkSpeichernVerzoegert();
-  ppkZeichnen();
-  await ppkErstellen();
-  if(g('project-grid')) renderProjectGrid();
-  toast('PPK abgeschlossen – Anlagendoku ist freigeschaltet');
-}
-async function ppkWiederOeffnen(){
-  const proj = getCurrentProject();
-  if(!proj || !ppkDaten || !darf('ppk')) return;
-  if(!await appFrage('PPK wieder öffnen?\n\nEs kann dann wieder bearbeitet werden; bis zum erneuten Abschließen gilt es als „in Arbeit“.')) return;
-  delete ppkDaten.fertig;
-  ppkStatusMap[proj.id] = { ...(ppkStatusMap[proj.id] || {}), fertig: null };
-  ppkSpeichernVerzoegert();
-  ppkZeichnen();
-  if(g('project-grid')) renderProjectGrid();
-}
 
 // ══════════════════════════════════════════════════════════════════════════
 //   PFLICHTFOTOS: feste Checkliste je Projekt
@@ -10026,7 +7639,7 @@ async function pflichtPunktEntfernen(i){
 // ══════════════════════════════════════════════════════════════════════════
 //   DATENSICHERUNGEN (Admin): jede Nacht automatisch in pv_sicherung,
 //   30 Tage aufbewahrt. Hier: ansehen, herunterladen, von Hand sichern,
-//   einzelnes Projekt (und sein PPK) aus einer Sicherung zurueckholen.
+//   einzelnes Projekt aus einer Sicherung zurueckholen.
 // ══════════════════════════════════════════════════════════════════════════
 function sicherungDialog(inhalt){
   let ov = g('sicherung-dialog');
@@ -10053,7 +7666,7 @@ async function sicherungenOeffnen(){
     const { data, error } = await supabaseClient.from('pv_sicherung').select('id, erstellt, art, groesse').order('erstellt', { ascending: false }).limit(60);
     if(error) throw error;
     const liste = data || [];
-    sicherungDialog(`<p class="app-dialog-text">Jede Nacht wird automatisch alles gesichert: Projekte mit Messwerten, PPKs, Anlagenbücher, Einstellungen, Katalog und Zuweisungen. Aufbewahrt werden 30 Tage.
+    sicherungDialog(`<p class="app-dialog-text">Jede Nacht wird automatisch alles gesichert: Projekte mit Messwerten, Einstellungen, Katalog und Zuweisungen. Aufbewahrt werden 30 Tage.
       Fotos und Datenblätter liegen als Dateien im Speicher und sind hier nicht enthalten.</p>
       <div class="sich-oben"><button type="button" class="btn btn-ghost" onclick="sicherungJetzt()">Jetzt sichern</button>
         <button type="button" class="btn btn-ghost" onclick="datensicherungExport()">Aktuellen Stand herunterladen</button></div>
@@ -10099,9 +7712,8 @@ async function sicherungWiederherstellen(id){
     <input type="search" class="sp-inp pa-suche" placeholder="Projekt suchen …" oninput="projektAuswahlFiltern(this.value)" autocomplete="off">
     <div class="pa-liste sich-projekte">${projekte.map(p => {
       const live = PROJECTS[p.id] || (typeof PAPIERKORB !== 'undefined' && PAPIERKORB[p.id]);
-      const ppk = (s.daten.pv_ppk || []).some(x => x.project_id === p.id);
       return `<button type="button" class="pa-projekt" data-suche="${esc(String(p.name || '').toLowerCase())}" onclick="sicherungProjektBestaetigen('${esc(p.id)}')">
-        <strong>${esc(p.name || p.id)}</strong><span>Stand ${esc(p.updated_at ? new Date(p.updated_at).toLocaleString('de-AT', { dateStyle: 'short', timeStyle: 'short' }) : '—')}${live ? '' : ' · <em>existiert nicht mehr – wird neu angelegt</em>'}${ppk ? ' · mit PPK' : ''}</span></button>`; }).join('')}</div>
+        <strong>${esc(p.name || p.id)}</strong><span>Stand ${esc(p.updated_at ? new Date(p.updated_at).toLocaleString('de-AT', { dateStyle: 'short', timeStyle: 'short' }) : '—')}${live ? '' : ' · <em>existiert nicht mehr – wird neu angelegt</em>'}</span></button>`; }).join('')}</div>
     <div class="app-dialog-knoepfe"><button type="button" class="btn btn-ghost" onclick="sicherungenOeffnen()">Zurück</button></div>`);
 }
 async function sicherungProjektBestaetigen(pid){
@@ -10110,8 +7722,7 @@ async function sicherungProjektBestaetigen(pid){
   if(!zeile) return;
   if(pid === CURRENT_PROJECT_ID) return toast('Dieses Projekt ist gerade geöffnet – bitte zuerst ein anderes öffnen oder zur Übersicht wechseln');
   if(await projektFremdGeoeffnet(pid)) return;
-  const ppk = (s.daten.pv_ppk || []).find(x => x.project_id === pid);
-  const text = `„${zeile.name}“ auf den Stand vom ${sicherungZeit(s.erstellt)} zurücksetzen?\n\nMesswerte, Hardware, Projektdaten und Anlagenbuch werden ersetzt${ppk ? ', das PPK ebenfalls' : ''}. Der jetzige Stand bleibt in den Versionen erhalten.`;
+  const text = `„${zeile.name}“ auf den Stand vom ${sicherungZeit(s.erstellt)} zurücksetzen?\n\nMesswerte, Hardware und Projektdaten werden ersetzt. Der jetzige Stand bleibt in den Versionen erhalten.`;
   if(!await appDialog({ titel: 'Projekt zurückholen?', text, ok: 'Zurückholen', gefahr: true })) return;
   try {
     const felder = { name: zeile.name, data: zeile.data, config: zeile.config, bereich: zeile.bereich, modul_wp: zeile.modul_wp };
@@ -10124,12 +7735,7 @@ async function sicherungProjektBestaetigen(pid){
       const { error } = await supabaseClient.from('pv_projects').insert({ id: pid, ...felder, user_id: zeile.user_id || currentUser.id, pruefer: zeile.pruefer || currentUser.email });
       if(error) throw error;
     }
-    if(ppk){
-      const { error } = await supabaseClient.from('pv_ppk').upsert({ project_id: pid, daten: ppk.daten });
-      if(error) throw error;
-    }
     await fetchProjectsFromCloud();
-    if(typeof ppkStatusLaden === 'function') await ppkStatusLaden();
     if(g('project-grid')) renderProjectGrid();
     sicherungSchliessen();
     toast(`„${zeile.name}“ zurückgeholt`);
@@ -10143,8 +7749,7 @@ async function sicherungProjektBestaetigen(pid){
 //   Standard fuer Bauleitung, Elektriker und Buero: keine Reiter, keine
 //   Werkzeuge – nur die eigenen Projekte und je Projekt die Schritte mit
 //   einem grossen Knopf fuer den naechsten. Reine Anzeige ueber den
-//   bestehenden Funktionen (Messmodus, Pflichtfotos, Unterschrift, PPK,
-//   Anlagendoku) – gespeichert wird genau wie bisher.
+//   bestehenden Funktionen (Messmodus, Pflichtfotos, Unterschrift).
 //   Die Wahl gilt je Person und Geraet und ist jederzeit umschaltbar.
 // ══════════════════════════════════════════════════════════════════════════
 const ANSICHT_SPEICHER = 'pv_ansicht_v1';
@@ -10164,7 +7769,7 @@ function ansichtAnwenden(start){
   document.body.classList.toggle('einfach', einfach);
   const knopf = g('sb-ansicht'), t = g('sb-ansicht-text');
   if(knopf) knopf.hidden = false;
-  if(t) t.textContent = einfach ? 'Volle Ansicht (alle Werkzeuge)' : 'Einfache Ansicht (Baustelle)';
+  if(t) t.textContent = einfach ? 'Alle Werkzeuge' : 'Baustellenansicht';
   if(einfach) baustelleListe();
   else if(start) zeigeBereichsWahl();
 }
@@ -10196,7 +7801,6 @@ async function bsProjektSchliessen(){
 async function baustelleListe(){
   await bsProjektSchliessen();
   CURRENT_BEREICH = null;
-  delete document.body.dataset.arbeit;
   const gate = g('bereich-gate');
   if(gate) gate.hidden = true;
   document.body.classList.remove('bereich-offen');
@@ -10235,10 +7839,9 @@ function bsAktualisieren(){
 
 // Schritte eines Projekts aus Sicht der angemeldeten Person
 function bsSchritte(p){
-  const [dc, ppk, ab] = projektSchritte(p);
   const pr = getProjectProgress(p);
+  const dc = dcStatus(p, pr);
   const alleGemessen = pr.total > 0 && pr.done === pr.total;
-  const sichtbar = k => currentUserRole === 'admin' || funktionFrei(k);
   // Unterschrieben/gesperrt: Messwerte und Fotos aendert nur noch der Admin
   const zu = currentUserRole !== 'admin' && !!(p.locked || istGeschuetzt(p));
   const liste = [{ id: 'dc', name: 'DC-Messung', status: dc.status, info: dc.info, meins: darf('messwerte'), zu: zu && dc.status !== 'fertig', wer: 'die Bauleitung', knopf: 'Messen' }];
@@ -10253,19 +7856,13 @@ function bsSchritte(p){
       info: fertig ? (p.signature ? `unterschrieben von ${p.signature.name}` : 'abgeschlossen') : (alleGemessen ? 'danach sind keine Änderungen mehr möglich' : 'nach der Messung'),
       meins: true, knopf: 'Unterschreiben' });
   }
-  if(sichtbar('ppk')){
-    const bekannt = ppkStatusGeladen || darf('ppk');
-    liste.push({ id: 'ppk', name: 'AC-Prüfprotokoll (PPK)', status: bekannt ? ppk.status : 'fremd', info: bekannt ? ppk.info : '', meins: darf('ppk'), wer: 'der Elektriker', knopf: 'PPK ausfüllen' });
-  }
-  if(sichtbar('anlagenbuch')){
-    const bekannt = ppkStatusGeladen || darf('anlagenbuch');
-    liste.push({ id: 'ab', name: 'Anlagendoku', status: bekannt || ab.status === 'fertig' ? ab.status : 'fremd', info: bekannt || ab.status === 'fertig' ? ab.info : '', meins: darf('anlagenbuch'), wer: 'das Büro', knopf: 'Anlagendoku erstellen' });
-  }
-  return schritteFuerRolle(liste, s => s.meins || s.kann);
+  if(!['site', 'elektriker'].includes(currentUserRole)) return liste;
+  const letzter = liste.findLastIndex(s => s.meins || s.kann);
+  return liste.slice(0, Math.max(letzter, 0) + 1);
 }
 function bsNaechster(schritte){ return schritte.find(s => s.meins && !s.zu && s.status !== 'fertig' && s.status !== 'gesperrt' && s.status !== 'fremd') || null; }
-// Welcher Schritt sperrt? PPK und Unterschrift warten auf die Messung, die Doku aufs PPK
-const BS_SPERRE = { ppk: 'dc', sig: 'dc', ab: 'ppk' };
+// Unterschreiben erst nach der Messung.
+const BS_SPERRE = { sig: 'dc' };
 function bsSperrtVor(schritte, s){ return schritte.find(x => x.id === BS_SPERRE[s.id] && x.status !== 'fertig') || null; }
 function bsLage(p){
   const s = bsSchritte(p);
@@ -10313,7 +7910,7 @@ function bsListeHtml(){
       ? 'Dir ist noch kein Projekt zugewiesen. Sobald dich der Admin einem Projekt zuweist, erscheint es hier.'
       : 'In deinen Bereichen gibt es noch keine Projekte.'}</p></div>` : '';
   return `<div class="bs-seite">
-    <div class="bs-hallo"><h1>Meine Baustellen</h1><p>${name ? `Hallo ${esc(name)} – ` : ''}${alle.length ? 'tippe auf eine Baustelle.' : ''}</p></div>
+    <div class="bs-hallo"><h1>Meine Baustellen</h1><p>${name ? `Hallo ${esc(name)} · ` : ''}${alle.length === 1 ? '1 Projekt' : alle.length + ' Projekte'}</p></div>
     ${alle.length > 6 ? `<input type="search" class="sp-inp bs-suche" placeholder="Baustelle, Kunde oder Ort suchen" value="${esc(bsSuche)}" oninput="bsFiltern(this.value)" autocomplete="off">` : ''}
     ${leer}
     ${offen.length ? `<div class="bs-liste">${offen.map(x => bsKarteHtml(x.p)).join('')}</div>` : (alle.length ? '<div class="bs-status fertig">Alles erledigt – für dich ist gerade nichts offen.</div>' : '')}
@@ -10379,12 +7976,6 @@ async function bsAktion(id){
     const pf = pflichtStand(p);
     if(pf && pf.fertig < pf.gesamt && !await appFrage(`Es fehlen noch ${pf.gesamt - pf.fertig} Pflichtfotos.\n\nNach der Unterschrift kannst du keine Fotos und Messwerte mehr ändern. Trotzdem unterschreiben?`)) return;
     openSignatureModal();
-  } else if(id === 'ppk'){
-    switchMainTab('ppk');
-    window.scrollTo(0, 0);
-  } else if(id === 'ab'){
-    switchMainTab('anlagenbuch');
-    window.scrollTo(0, 0);
   }
 }
 
@@ -10398,8 +7989,8 @@ async function bsAktion(id){
 const ROLLEN_REIHE = ['site', 'elektriker', 'buero', 'planner', 'admin'];
 const ROLLEN_INFO = {
   site:       'Misst DC und unterschreibt das DC-Protokoll. Sieht nur Projekte, denen du die Person zuweist.',
-  elektriker: 'Füllt das AC-Prüfprotokoll (PPK) aus. Sieht nur Projekte, denen du die Person zuweist.',
-  buero:      'Erstellt die Anlagendoku. Sieht alle Projekte ihrer Bereiche.',
+  elektriker: 'Sieht Messwerte und kann Fotos in zugewiesenen Projekten ergänzen.',
+  buero:      'Sieht den Fortschritt aller Projekte in den freigeschalteten Bereichen.',
   planner:    'Legt Projekte an, plant Wechselrichter und Module, weist Personen zu. Sieht alle Projekte ihrer Bereiche.',
   admin:      'Darf alles und sieht alle Projekte.'
 };
@@ -10545,7 +8136,6 @@ async function nvZuweisung(uid, pid, an){
   } catch(e){ toastError('Zuweisung konnte nicht geändert werden', e); }
   nvZuweisenFuer = null;
   await loadAllUsers();
-  if(typeof ppkZuweisungZeigen === 'function') ppkZuweisungZeigen();
 }
 
 // Funktionen freigeben: eigener kleiner Dialog (vorher in der Benutzerverwaltung)
@@ -10567,223 +8157,6 @@ function funktionenOeffnen(){
 }
 function funktionenTaste(e){ if(e.key === 'Escape' && !document.querySelector('.app-dialog-overlay:not(#funktionen-dialog)')){ e.preventDefault(); funktionenSchliessen(); } }
 function funktionenSchliessen(){ const ov = g('funktionen-dialog'); if(ov) ov.remove(); document.removeEventListener('keydown', funktionenTaste, true); }
-
-// ── PPK: Abschnitte abhaken ───────────────────────────────────────────────
-// "Abschnitt erledigt" merkt sich das PPK (w._ok_<abschnitt>); erledigte und
-// nicht benoetigte Abschnitte sind grau und zugeklappt, auf Wunsch ausgeblendet.
-function ppkAbschnittErledigt(a, auto){ return !ppkAbschnittAn(a, auto) || !!(ppkDaten && ppkDaten.w && ppkDaten.w['_ok_' + a.schalter]); }
-function ppkFortschritt(auto){
-  const alle = PPK_TEILE.flatMap(t => t.abschnitte);
-  return { gesamt: alle.length, erledigt: alle.filter(a => ppkAbschnittErledigt(a, auto)).length };
-}
-function ppkNurOffen(){ try { return localStorage.getItem('pv_ppk_nur_offen') === '1'; } catch(_){ return false; } }
-function ppkNurOffenSetzen(an){
-  try { localStorage.setItem('pv_ppk_nur_offen', an ? '1' : '0'); } catch(_){}
-  const box = g('ppk-inhalt');
-  if(box) box.classList.toggle('nur-offen', !!an);
-}
-
-// ══════════════════════════════════════════════════════════════════════════
-//   ANLAGENBUCH <- PPK: was der Elektriker im PPK eingetragen hat, uebernehmen
-//   Beim Oeffnen automatisch in leere Felder; per Knopf auch abweichende
-//   Werte (mit Auswahl). Nur eigene PPK-Eingaben – die automatischen
-//   PPK-Werte stammen ohnehin aus dem Anlagenbuch.
-// ══════════════════════════════════════════════════════════════════════════
-let abPpk = null;
-async function abPpkLaden(pid){
-  abPpk = null;
-  if(!supabaseClient || !currentUser) return;
-  try {
-    const { data, error } = await supabaseClient.from('pv_ppk').select('daten').eq('project_id', pid).maybeSingle();
-    if(error) throw error;
-    let d = data && data.daten;
-    try { const e = JSON.parse(localStorage.getItem(PPK_SCHLUESSEL(pid)) || 'null'); if(e && e.daten) d = e.daten; } catch(_){}
-    abPpk = d && d.w ? d : null;
-  } catch(e){ console.warn('PPK fuer das Anlagenbuch:', e); }
-}
-async function abPpkPdfLaden(pid){
-  if(!supabaseClient || !currentUser) return null;
-  const { data, error } = await supabaseClient.storage.from(AB_BUCKET).list(`${pid}/archiv`, { limit: 100, sortBy: { column: 'name', order: 'desc' } });
-  if(error) throw error;
-  const f = (data || []).filter(x => x.name && x.name.endsWith('_PPK.pdf')).sort((a, b) => b.name.localeCompare(a.name))[0];
-  if(!f) return null;
-  const { data: blob, error: e2 } = await supabaseClient.storage.from(AB_BUCKET).download(`${pid}/archiv/${f.name}`);
-  if(e2) throw e2;
-  return new Uint8Array(await blob.arrayBuffer());
-}
-// [PPK-Feld, Anlagenbuch-Pfad]
-const AB_PPK_TEXT = [
-  ['Anlagenbetreiber', 'betreiber.name'], ['TelefonNr', 'betreiber.kontakt'], ['Postadresse', 'betreiber.adresse'],
-  ['Anlagenadresse', 'standort.adresse'], ['Zählpunktnummer', 'zaehlpunkt'],
-  ['Wesentliche Änderungen an der Anlage Jahr', 'aenderungen'],
-  ['Ausrichtung n Himmelsrichtung', 'modul.ausrichtung'], ['Modulneigung', 'modul.neigung'],
-  ['Aufstellungsort', 'speicher.ort'],
-  ['Leitungstype', 'kabel.dc_typ'], ['Querschnitt', 'kabel.dc_querschnitt'], ['Verlegung der Leitung', 'kabel.dc_verlegung'],
-  ['Ort Freischalteinrichtung In unmittelbarer Nähe der Module empfohlen', 'schalter.dc'],
-  ['Ort; Seite4', 'schalter.ac']
-];
-const AB_UES_KLASSE = { 'Typ 1': 'Typ I', 'Typ 2': 'Typ II', 'Typ 1+2': 'Typ I+II', 'Typ 3': 'Typ III' };
-function abPpkWerte(){
-  const w = abPpk && abPpk.w;
-  if(!w) return [];
-  const v = x => (x === undefined || x === null) ? '' : String(x).trim();
-  const an = id => w['_an_' + id] !== false;
-  const komp = id => id && abKomp(id) ? abKompName(abKomp(id)) : '';
-  const raus = [];
-  const dazu = (pfad, wert, anzeige) => { if(wert !== '' && wert !== undefined && wert !== null) raus.push({ pfad, wert, anzeige: anzeige || String(wert) }); };
-  AB_PPK_TEXT.forEach(([f, pfad]) => {
-    if(pfad === 'speicher.ort' && !an('speicher')) return;
-    let x = v(w[f]);
-    if(pfad === 'kabel.dc_querschnitt') x = x.replace(/\s*mm²?\s*$/i, '');
-    dazu(pfad, x);
-  });
-  const art = { 'Netzparallelbetrieb': 'Netzparallelbetrieb', 'Inselbetrieb (DC)': 'Inselbetrieb (DC-gekoppelt)', 'Inselbetrieb (AC)': 'Inselbetrieb (AC-gekoppelt)' }[v(w.anlagenart)];
-  if(art) dazu('betriebsart', art === 'Netzparallelbetrieb' && an('speicher') && komp(w._komp_speicher) ? 'Netzparallelbetrieb mit Speicher' : art);
-  const mo = v(w.montage);
-  if(mo) dazu('montage.text', mo === 'Sonstige' ? v(w['Modulmontage Sonstige']) : mo);
-  if(an('speicher')){
-    const bl = v(w.belueftung);
-    if(bl) dazu('speicher.lueftung', `${bl === 'statisch' ? 'Statische' : 'Mechanische'} Be- und Entlüftung`);
-    if(komp(w._komp_speicher)) dazu('speicher.komponente', w._komp_speicher, komp(w._komp_speicher));
-  }
-  if(komp(w._komp_modul)) dazu('modul.komponente', w._komp_modul, komp(w._komp_modul));
-  const ues = [w._komp_ues_dc, w._komp_ues_ac].find(komp);
-  if(ues) dazu('ueberspannung.komponente', ues, komp(ues));
-  if(komp(w._komp_wr)) Object.keys(getCurrentPlan()).forEach(wr => dazu('wr.' + wr, w._komp_wr, komp(w._komp_wr)));
-  [['ac', 'ues_ac', 'Klasse', 'uess_ac'], ['dc', 'ues_dc', 'Klasse_2', 'uess_dc']].forEach(([seite, abschnitt, klasse, befund]) => {
-    if(!an(abschnitt) || v(w[befund]) === 'nicht vorhanden') return dazu('ueberspannung.' + seite, 'nicht vorhanden');
-    const k = v(w[klasse]);
-    dazu('ueberspannung.' + seite, AB_UES_KLASSE[k] || (AB_USCHUTZ.includes(k) ? k : ''));
-  });
-  if(v(w.hinweis) === 'ja' || v(w.c_hinweis) === 'ja') dazu('r11.kennzeichnung', true, 'ja');
-  if(v(w.plan) === 'ja' || v(w.c_plan) === 'ja') dazu('r11.plan', true, 'ja');
-  if(v(w.abs_ext).startsWith('ja')) dazu('r11.notaus', true, 'ja');
-  return raus;
-}
-function abPpkSichtbar(pfad){
-  const felder = abKapitelFuer(abBereich()).flatMap(k => k.felder.map(f => f[0]));
-  return pfad.startsWith('wr.') ? felder.includes('@wr') : felder.includes(pfad);
-}
-function abPpkLeer(pfad, jetzt){
-  return jetzt === '' || jetzt === undefined || jetzt === null || (pfad === 'betriebsart' && jetzt === 'Netzparallelbetrieb');
-}
-function abPpkAuto(){
-  let n = 0;
-  abPpkWerte().forEach(x => {
-    if(!abPpkSichtbar(x.pfad)) return;
-    const jetzt = abWert(x.pfad);
-    if(jetzt === x.wert || !abPpkLeer(x.pfad, jetzt)) return;
-    abSetzen(x.pfad, x.wert); n++;
-  });
-  return n;
-}
-function abPpkLabel(pfad){
-  if(pfad.startsWith('wr.')){ const nr = pfad.slice(3), p = getCurrentPlan()[nr]; return `Wechselrichter ${(p && p.name) || 'WR ' + nr}`; }
-  const f = AB_KAPITEL.flatMap(k => k.felder).find(x => x[0] === pfad);
-  return f ? f[1] : pfad;
-}
-function abPpkAnzeige(pfad, wert){
-  if(wert === '' || wert === undefined || wert === null) return 'leer';
-  if(wert === true) return 'ja';
-  if(wert === false) return 'nein';
-  if(pfad.endsWith('komponente') || pfad.startsWith('wr.')) return abKomp(wert) ? abKompName(abKomp(wert)) : String(wert);
-  return String(wert);
-}
-function abPpkDialog(){
-  if(!abPpk) return toast('Für dieses Projekt gibt es noch kein PPK');
-  if(!abDarfAendern()) return toast('Keine Berechtigung');
-  const liste = abPpkWerte().filter(x => abPpkSichtbar(x.pfad)).map(x => ({ ...x, jetzt: abWert(x.pfad) })).filter(x => String(x.jetzt) !== String(x.wert));
-  if(!liste.length) return toast('Alles aus dem PPK steht schon im Anlagenbuch');
-  const ov = document.createElement('div');
-  ov.className = 'app-dialog-overlay';
-  ov.innerHTML = `<div class="app-dialog ab-ppk-dialog" role="dialog" aria-modal="true" aria-labelledby="abppk-titel">
-    <h2 id="abppk-titel">Aus dem PPK übernehmen</h2>
-    <p class="app-dialog-text">Diese Angaben stehen im PPK anders oder fehlen im Anlagenbuch. Abgehakte werden übernommen.</p>
-    <div class="ab-ppk-liste">${liste.map((x, i) => `<label class="ab-ppk-zeile"><input type="checkbox" data-i="${i}" checked>
-      <span><b>${esc(abPpkLabel(x.pfad))}</b><small>Anlagenbuch: ${esc(abPpkAnzeige(x.pfad, x.jetzt))}</small><small class="neu">PPK: ${esc(x.anzeige)}</small></span></label>`).join('')}</div>
-    <div class="app-dialog-knoepfe"><button type="button" class="btn btn-ghost" data-a="nein">Abbrechen</button>
-      <button type="button" class="btn btn-primary" data-a="ja">Übernehmen</button></div></div>`;
-  const zu = () => { document.removeEventListener('keydown', taste, true); ov.remove(); };
-  function taste(e){ if(e.key === 'Escape'){ e.preventDefault(); zu(); } }
-  ov.addEventListener('click', e => { if(e.target === ov) zu(); });
-  ov.querySelector('[data-a="nein"]').addEventListener('click', zu);
-  ov.querySelector('[data-a="ja"]').addEventListener('click', () => {
-    const gewaehlt = [...ov.querySelectorAll('input[data-i]:checked')].map(el => liste[Number(el.dataset.i)]);
-    gewaehlt.forEach(x => abSetzen(x.pfad, x.wert));
-    zu();
-    if(!gewaehlt.length) return;
-    abSpeichernVerzoegert();
-    abZeichnenBehalten();
-    toast(`${gewaehlt.length} ${gewaehlt.length === 1 ? 'Angabe' : 'Angaben'} aus dem PPK übernommen`);
-  });
-  document.addEventListener('keydown', taste, true);
-  document.body.appendChild(ov);
-}
-
-// ── Anlagenbuch: rechtliche Bestaetigung online unterschreiben ────────────
-// Gespeichert im Anlagenbuch (abDaten.unterschrift = { dataUrl, name, at }).
-function abUnterschriftHtml(){
-  const sig = (abDaten && abDaten.unterschrift) || {};
-  const er = abErrichter(abDaten);
-  const dis = abDarfAendern() ? '' : ' disabled';
-  const name = sig.name || er.verantwortlich || anzeigeName() || '';
-  return `<div class="ab-breit ppk-sig ab-sig">
-    <span class="ab-feld-titel">Unterschrift der verantwortlichen Person</span>
-    <label class="ab-feld ab-sig-name"><span>Name</span><input type="text" class="sp-inp" data-ab-sig-name value="${esc(name)}" autocomplete="name"${dis}></label>
-    <div class="ab-sig-flaeche${sig.dataUrl ? ' hat-sig' : ''}"><canvas data-ab-sig width="600" height="160" aria-label="Unterschriftsfeld"></canvas>
-      <span class="ab-sig-platzhalter" aria-hidden="true">${ICON.pencil} Hier unterschreiben</span></div>
-    <div class="ppk-sig-knoepfe"><span class="ab-klein">${sig.dataUrl
-      ? `${ICON.check} Unterschrieben${sig.at ? ` am ${esc(new Date(sig.at).toLocaleDateString('de-AT'))}` : ''} – steht so im Anlagenbuch.`
-      : 'Mit Finger oder Maus unterschreiben – kommt ins Feld „Unterschrift“ neben die Stampiglie.'}</span>
-      <button type="button" class="btn btn-ghost ab-mini" onclick="abSigLoeschen()"${dis}>Löschen</button></div></div>`;
-}
-function abSigEinrichten(){
-  const c = document.querySelector('#ab-inhalt canvas[data-ab-sig]');
-  if(!c) return;
-  const ctx = c.getContext('2d');
-  ctx.lineWidth = 2.4; ctx.lineCap = 'round'; ctx.strokeStyle = '#1e3a8a';
-  const sig = abDaten && abDaten.unterschrift;
-  if(sig && sig.dataUrl){ const img = new Image(); img.onload = () => ctx.drawImage(img, 0, 0, c.width, c.height); img.src = sig.dataUrl; }
-  if(!abDarfAendern()) return;
-  let zieht = false;
-  const pos = e => { const r = c.getBoundingClientRect(); const p = e.touches ? e.touches[0] : e; return [(p.clientX - r.left) * c.width / r.width, (p.clientY - r.top) * c.height / r.height]; };
-  const start = e => { zieht = true; c.parentElement.classList.add('hat-sig'); const [x, y] = pos(e); ctx.beginPath(); ctx.moveTo(x, y); e.preventDefault(); };
-  const zug = e => { if(!zieht) return; const [x, y] = pos(e); ctx.lineTo(x, y); ctx.stroke(); e.preventDefault(); };
-  const ende = () => {
-    if(!zieht) return;
-    zieht = false;
-    const feld = document.querySelector('#ab-inhalt [data-ab-sig-name]');
-    abDaten.unterschrift = { dataUrl: c.toDataURL('image/png'), name: (feld && feld.value.trim()) || abErrichter(abDaten).verantwortlich || anzeigeName() || '', at: new Date().toISOString() };
-    abSpeichernVerzoegert();
-    const info = c.closest('.ab-sig').querySelector('.ppk-sig-knoepfe .ab-klein');
-    const hinweis = document.querySelector('#ab-inhalt .ab-sig-offen');
-    if(hinweis) hinweis.remove();
-    if(info) info.innerHTML = `${ICON.check} Unterschrieben am ${esc(new Date().toLocaleDateString('de-AT'))} – steht so im Anlagenbuch.`;
-  };
-  c.addEventListener('mousedown', start); c.addEventListener('mousemove', zug); c.addEventListener('mouseup', ende); c.addEventListener('mouseleave', ende);
-  c.addEventListener('touchstart', start, { passive: false }); c.addEventListener('touchmove', zug, { passive: false }); c.addEventListener('touchend', ende);
-}
-function abSigLoeschen(){
-  if(!abDaten || !abDarfAendern()) return;
-  const c = document.querySelector('#ab-inhalt canvas[data-ab-sig]');
-  if(c) c.getContext('2d').clearRect(0, 0, c.width, c.height);
-  delete abDaten.unterschrift;
-  abSpeichernVerzoegert();
-  abZeichnenBehalten();
-}
-document.addEventListener('input', e => {
-  const el = e.target;
-  if(!el || !el.matches || !el.matches('#ab-inhalt [data-ab-sig-name]') || !abDaten || !abDarfAendern()) return;
-  if(abDaten.unterschrift){ abDaten.unterschrift.name = el.value.trim(); abSpeichernVerzoegert(); }
-});
-// Sprung zum Unterschriftsfeld (Kapitel "Rechtliche Bestaetigung")
-function abZurUnterschrift(){
-  const c = document.querySelector('#ab-inhalt canvas[data-ab-sig]');
-  if(!c) return;
-  const d = c.closest('details');
-  if(d) d.open = true;
-  c.closest('.ab-sig').scrollIntoView({ block: 'center', behavior: 'smooth' });
-}
 
 // ── Bild: Zeilen = Monteure, Spalten = Tage (jeder findet sich selbst) ───
 async function einteilungBildMonteure(){
@@ -10946,4 +8319,4 @@ function einteilungTextZeigen(){
 // App-Version (aus dem Skript-Link app.js?v=…) – steht im Menue und unten auf
 // den Bildern, damit man sieht, welcher Stand ein Bild erzeugt hat.
 const APP_VERSION = (() => { const el = document.querySelector('script[src*="js/app.js"]'); const m = el && el.src.match(/[?&]v=([\w-]+)/); return m ? m[1] : '–'; })();
-(() => { const el = document.querySelector('.sidebar-subtitle .tool-by'); if(el) el.textContent = `designed by Lukas · Version ${APP_VERSION}`; })();
+(() => { const el = document.querySelector('.sidebar-subtitle .tool-by'); if(el) el.textContent = `designed by Lukas · ${APP_VERSION}`; })();

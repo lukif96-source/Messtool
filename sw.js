@@ -4,9 +4,9 @@
 //   Updates sofort ankommen – nur ohne Verbindung aus dem Zwischenspeicher
 // * Anfragen an Supabase (Anmeldung, Projekte, Messwerte) werden NIE
 //   zwischengespeichert
-const VERSION = 'pv-matrix-v79';   // bei Aenderungen an dieser Datei hochzaehlen
+const VERSION = 'pv-matrix-v80';   // bei Aenderungen an dieser Datei hochzaehlen
 const HUELLE = ['./', './index.html', './config.js', './manifest.webmanifest',
-  './css/app.css?v=dc78', './css/pro.css?v=dc78', './js/logik.js?v=dc75', './js/app.js?v=dc79', './js/fotos.js?v=20260928c', './js/sw-registrierung.js?v=20260929b',
+  './css/app.css?v=dc80', './css/pro.css?v=dc78', './js/logik.js?v=dc75', './js/app.js?v=dc80', './js/fotos.js?v=20260928c', './js/sw-registrierung.js?v=20260929b',
   './css/solpro.css?v=dc78', './css/druck.css?v=dc79', './icons/solarpark.webp', './icons/licht.svg',
   './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png'];
 

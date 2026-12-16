@@ -688,14 +688,14 @@ function renderProjectGrid(){
     const canDelete = darf('projekt_loeschen');
 
     return `
-      <div class="project-card ${isActive ? 'active' : ''}" role="button" tabindex="0" aria-label="Projekt ${esc(proj.name)} öffnen" onclick="selectProject('${id}'); switchMainTab('matrix');" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click();}">
+      <div class="project-card ${isActive ? 'active' : ''}" role="button" tabindex="0" aria-label="Projekt ${esc(proj.name)} öffnen" onclick="selectProject('${id}'); switchMainTab('matrix');" onkeydown="if(event.target===this && (event.key==='Enter'||event.key===' ')){event.preventDefault();this.click();}">
         <div class="project-card-header">
           <div class="project-card-title">${lockedIcon}${isActive ? ICON.check + ' ' : ''}${esc(proj.name)}</div>
           <div style="display:flex; align-items:center; gap:6px; flex-shrink:0;">
             <div class="sync-status ${cloudProjectIds.has(id) ? 'synced' : 'pending'}" title="${cloudProjectIds.has(id) ? 'In der Cloud gespeichert' : 'Nur auf diesem Gerät – wird nach Anmeldung übertragen'}">${cloudProjectIds.has(id) ? ICON.checkCircle : ICON.clock}</div>
             ${canManage ? `
             <div class="pc-menu-wrap">
-              <button class="pc-menu-btn" title="Projekt-Aktionen" aria-label="Projekt-Aktionen" aria-haspopup="true" onclick="toggleProjectMenu('${id}', event)">${ICON.more}</button>
+              <button type="button" class="pc-menu-btn" title="Projekt-Aktionen" aria-label="Projekt-Aktionen" aria-controls="pc-menu-${esc(id)}" aria-expanded="false" onclick="toggleProjectMenu('${id}', event)">${ICON.more}</button>
               <div class="pc-menu" id="pc-menu-${id}" onclick="event.stopPropagation()">
                 <button onclick="projektdatenDialog('${id}', event); closeProjectMenus();">Projektdaten (Adresse, Kontakt)</button>
                 <button onclick="renameProject('${id}', event); closeProjectMenus();">Umbenennen</button>
@@ -799,25 +799,44 @@ function toggleProjectMenu(id, event){
   if(!menu) return;
   const wasOpen = menu.classList.contains('show');
   closeProjectMenus();
-  if(!wasOpen){
-    menu.classList.remove('flip-up');
-    menu.classList.add('show');
-    // Ragt das Menu unten ueber die eigene Karte ODER den sichtbaren Bereich
-    // hinaus, deckt es sonst die naechste Projektkarte darunter zu (v.a. bei
-    // schmalen Fenstern mit nur einer Spalte) — dann stattdessen nach oben
-    // aufklappen, wo in der Regel mehr Platz ist.
-    const rect = menu.getBoundingClientRect();
-    const card = menu.closest('.project-card');
-    const cardBottom = card ? card.getBoundingClientRect().bottom : Infinity;
-    if(rect.bottom > Math.min(cardBottom, window.innerHeight - 8)) menu.classList.add('flip-up');
-  }
+  if(wasOpen) return;
+
+  menu.classList.add('show');
+  const menuRect = menu.getBoundingClientRect();
+  const anker = menu.parentElement.getBoundingClientRect();
+  const abstand = menuRect.top - anker.bottom;
+  const viewport = window.visualViewport;
+  const sichtOben = viewport?.offsetTop ?? 0;
+  const sichtUnten = sichtOben + (viewport?.height ?? document.documentElement.clientHeight);
+  const kopfUnten = document.querySelector('.top-bar-mobile').getBoundingClientRect().bottom;
+  const platzUnten = sichtUnten - 8 - menuRect.top;
+  const platzOben = anker.top - abstand - Math.max(sichtOben, kopfUnten) - 8;
+  const nachOben = platzUnten < menuRect.height && platzOben > platzUnten;
+  menu.classList.toggle('flip-up', nachOben);
+  menu.style.maxHeight = `${Math.max(0, Math.floor(nachOben ? platzOben : platzUnten))}px`;
+  menu.scrollTop = 0;
+  menu.previousElementSibling.setAttribute('aria-expanded', 'true');
 }
 function closeProjectMenus(){
-  document.querySelectorAll('.pc-menu.show').forEach(m => m.classList.remove('show'));
+  document.querySelectorAll('.pc-menu.show').forEach(menu => {
+    menu.classList.remove('show', 'flip-up');
+    menu.style.removeProperty('max-height');
+    menu.previousElementSibling.setAttribute('aria-expanded', 'false');
+  });
 }
 document.addEventListener('click', e => {
   if(!e.target.closest('.pc-menu-wrap')) closeProjectMenus();
 });
+document.addEventListener('keydown', e => {
+  if(e.key !== 'Escape') return;
+  const menu = document.querySelector('.pc-menu.show');
+  if(!menu) return;
+  closeProjectMenus();
+  menu.previousElementSibling.focus();
+});
+document.addEventListener('scroll', closeProjectMenus, { passive: true });
+window.addEventListener('resize', closeProjectMenus);
+window.visualViewport?.addEventListener('resize', closeProjectMenus);
 
 // Projekt-Suche: filtert Name und Gruppe
 let projectSearchTerm = '';

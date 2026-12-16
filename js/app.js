@@ -64,6 +64,26 @@ const ICON = (() => {
     sun:     svg('<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>')
   };
 })();
+// Dieselbe Auswahl auf der Anmeldung, im Bereichswechsel und in beiden Kopfzeilen.
+const DESIGNS = { glas: 'Alpenglas', polar: 'Polarlicht', studio: 'Studio' };
+document.querySelectorAll('.design-switch').forEach(box => {
+  box.innerHTML = `<select aria-label="Design wählen" title="Design wählen">
+    ${Object.entries(DESIGNS).map(([id, name]) => `<option value="${id}">${name}</option>`).join('')}
+  </select>
+  <button type="button" aria-label="Dunkelmodus" aria-pressed="false">
+    <span data-icon="moon"></span><span data-icon="sun"></span>
+  </button>`;
+  box.querySelector('select').addEventListener('change', e => setDesign(e.target.value));
+  box.querySelector('button').addEventListener('click', toggleSunMode);
+});
+
+function setDesign(id){
+  if(!Object.prototype.hasOwnProperty.call(DESIGNS, id)) id = 'glas';
+  document.body.dataset.design = id;
+  document.querySelectorAll('.design-switch select').forEach(el => { el.value = id; });
+  try { localStorage.setItem('pv_design', id); } catch(_){}
+}
+
 document.querySelectorAll('[data-icon]').forEach(el => {
   el.innerHTML = ICON[el.dataset.icon];
 });
@@ -259,7 +279,10 @@ function setTheme(mode, silent = false){
   if(sunBtn) sunBtn.classList.toggle('active', isSun);
   if(darkBtn) darkBtn.classList.toggle('active', !isSun);
 
-  document.querySelector('.auth-theme').setAttribute('aria-pressed', String(!isSun));
+  document.querySelectorAll('.design-switch button').forEach(btn => {
+    btn.setAttribute('aria-pressed', String(!isSun));
+    btn.title = isSun ? 'Dunkelmodus einschalten' : 'Hellmodus einschalten';
+  });
 
   try { localStorage.setItem('pv_theme', isSun ? 'sun' : 'dark'); } catch(_){}
   if(!silent) toast(isSun ? 'Heller Modus' : 'Dunkler Modus');
@@ -274,6 +297,9 @@ function toggleSunMode(){
 (function restoreTheme(){
   let saved = null;
   try { saved = localStorage.getItem('pv_theme'); } catch(_){}
+  let design;
+  try { design = localStorage.getItem('pv_design'); } catch(_){}
+  setDesign(design || (saved === 'dark' ? 'polar' : 'glas'));
   if(saved === 'dark') document.body.classList.remove('sun-mode');
   document.addEventListener('DOMContentLoaded', () => {
     setTheme(saved === 'dark' ? 'dark' : 'sun', true);
@@ -4294,7 +4320,7 @@ function druckKopf(projekt, typ, datum){
 }
 
 function druckAnsicht(win, titel, inhalt, quer = false){
-  const css = new URL('css/druck.css?v=dc74', document.baseURI);
+  const css = new URL('css/druck.css?v=dc75', document.baseURI);
   win.document.write(`<!doctype html>
 <html lang="de"><head>
 <meta charset="utf-8">

@@ -4327,7 +4327,7 @@ function druckKopf(projekt, typ, datum){
 }
 
 function druckAnsicht(win, titel, inhalt, quer = false){
-  const css = new URL('css/druck.css?v=dc79', document.baseURI);
+  const css = new URL('css/druck.css?v=dc81', document.baseURI);
   win.document.write(`<!doctype html>
 <html lang="de"><head>
 <meta charset="utf-8">
@@ -4339,6 +4339,18 @@ function druckAnsicht(win, titel, inhalt, quer = false){
   <nav><span>Im Druckdialog „Als PDF speichern“ wählen</span><button onclick="window.print()">Drucken / PDF</button></nav>
   <main>${inhalt}</main>
   <script>
+    window.addEventListener('beforeprint', () => {
+      const probe = document.createElement('div');
+      probe.style.cssText = 'position:absolute;top:0;visibility:hidden;width:0;height:265mm';
+      document.body.appendChild(probe);
+      const seitenhoehe = probe.getBoundingClientRect().height;
+      probe.remove();
+      document.querySelectorAll('.wr-inhalt').forEach(seite => {
+        seite.style.removeProperty('--wr-zoom');
+        const hoehe = seite.getBoundingClientRect().height;
+        if(hoehe > seitenhoehe) seite.style.setProperty('--wr-zoom', seitenhoehe / hoehe);
+      });
+    });
     window.addEventListener('load', async () => {
       if(document.fonts) await document.fonts.ready;
       window.print();
@@ -5474,11 +5486,7 @@ function druckePruefprotokoll(optionen = {}){
     sw.n++; sw.module += Number(it.mod) || 0;
     if(st === 'COMPLETE') sw.fertig++; else sw.offen++;
     if(status[0] === 'krit') sw.krit++;
-    const f = k => ev.fields[k] ? ` class="z ${ev.fields[k]}"` : ' class="z"';
-    (proWr[wr] = proWr[wr] || []).push(`<tr>
-      <td class="id">${esc(id)}</td><td>${esc(it.planName || '—')}</td>
-      <td class="z">${zahl(it.mod)}</td><td${f('uoc')}>${zahl(it.uoc)}</td><td${f('isc')}>${zahl(it.isc)}</td><td${f('riso')}>${zahl(it.riso)}</td>
-      <td><span class="st ${status[0]}">${status[1]}</span></td><td class="note">${esc(it.note || '')}</td></tr>`);
+    (proWr[wr] = proWr[wr] || []).push({ id, it, status, felder: ev.fields });
   });
   const leistung = anzahl => (anzahl * wp / 1000).toLocaleString('de-AT', {
     minimumFractionDigits: 2, maximumFractionDigits: 2
@@ -5498,8 +5506,30 @@ function druckePruefprotokoll(optionen = {}){
     ${logo}
   </header>`;
   const geraet = messungGeraetText({ messung: { geraet: messgeraet } });
+  const bemerkungen = [];
+  const tabelle = (reihen, kompakt) => {
+    const breiten = kompakt ? [15, 19, 9, 14, 12, 14, 17] : [10, 15, 9, 10, 9, 11, 12, 24];
+    let vorher = '';
+    const zeilen = reihen.map(({ id, it, status, felder, bemerkung }) => {
+      const mppt = id.split('.')[1];
+      const trennung = vorher && vorher !== mppt ? ' class="mppt-wechsel"' : '';
+      vorher = mppt;
+      return `<tr${trennung}>
+        <td class="id">${esc(id)}</td><td>${esc(it.planName || '—')}</td>
+        <td class="z">${zahl(it.mod)}</td>${['uoc', 'isc', 'riso'].map(feld =>
+          `<td class="z ${felder[feld] || ''}">${zahl(it[feld])}</td>`).join('')}
+        <td><span class="st ${status[0]}">${status[1]}</span></td>
+        ${kompakt ? '' : `<td class="note">${esc(bemerkung)}</td>`}</tr>`;
+    }).join('');
+    return `<table>
+      <colgroup>${breiten.map(b => `<col style="width:${b}%">`).join('')}</colgroup>
+      <thead><tr><th>Klemme</th><th>Plan-String</th><th class="z">${kompakt ? 'Mod.' : 'Module'}</th>
+        <th class="z">Uoc (V)</th><th class="z">Isc (A)</th><th class="z">Riso (MΩ)</th><th>Status</th>
+        ${kompakt ? '' : '<th>Bemerkung</th>'}</tr></thead>
+      <tbody>${zeilen || '<tr><td colspan="8">Keine aktiven Strings.</td></tr>'}</tbody>
+    </table>`;
+  };
   // Auch Wechselrichter ohne aktive Strings erhalten eine eigene Seite.
-  // Auf Folgeseiten langer Messreihen wird der Tabellenkopf wiederholt.
   const wechselrichter = [...new Set([...Object.keys(plan), ...Object.keys(proWr)])]
     .sort((a, b) => Number(a) - Number(b));
   const wrHtml = wechselrichter.map(wr => {
@@ -5507,22 +5537,29 @@ function druckePruefprotokoll(optionen = {}){
     const name = plan[wr]?.name;
     const titel = name && name !== kennung ? `${kennung} · ${name}` : kennung;
     const s = wrSumme[wr] || { n: 0, fertig: 0, offen: 0, krit: 0, module: 0 };
-    const zeilen = proWr[wr]?.join('') || '<tr><td colspan="8">Keine aktiven Strings.</td></tr>';
-    return `<section class="wr"><table>
-      <colgroup><col style="width:10%"><col style="width:15%"><col style="width:9%">
-        <col style="width:10%"><col style="width:9%"><col style="width:11%"><col style="width:12%"><col></colgroup>
-      <thead>
-        <tr><td class="kopf" colspan="8">
-          ${seitenkopf(titel)}
-          <div class="wr-summe">
-            <span><b>${s.n}</b> Strings</span><span><b>${s.module}</b> Module</span>
-            <span><b>${leistung(s.module)}</b> kWp</span><span class="ok"><b>${s.fertig}</b> gemessen</span>
-            <span class="offen"><b>${s.offen}</b> offen</span><span class="krit"><b>${s.krit}</b> auffällig</span>
-          </div>
-        </td></tr>
-        <tr><th>Klemme</th><th>Plan-String</th><th class="z">Module</th><th class="z">Uoc (V)</th>
-          <th class="z">Isc (A)</th><th class="z">Riso (MΩ)</th><th>Status</th><th>Bemerkung</th></tr>
-      </thead><tbody>${zeilen}</tbody></table></section>`;
+    const kompakt = s.n > 28;
+    const anhang = [];
+    const reihen = (proWr[wr] || []).map(reihe => {
+      const text = String(reihe.it.note || '').trim();
+      if(text && (kompakt || text.length > 80 || text.includes('\n'))){
+        anhang.push({ id: reihe.id, text });
+        return { ...reihe, bemerkung: 'Siehe Anhang' };
+      }
+      return { ...reihe, bemerkung: text };
+    });
+    if(anhang.length) bemerkungen.push({ titel, anhang });
+    const haelfte = Math.ceil(reihen.length / 2);
+    return `<section class="wr"><div class="wr-inhalt">
+      ${seitenkopf(titel)}
+      <div class="wr-summe">
+        <span><b>${s.n}</b> Strings</span><span><b>${s.module}</b> Module</span>
+        <span><b>${leistung(s.module)}</b> kWp</span><span class="ok"><b>${s.fertig}</b> gemessen</span>
+        <span class="offen"><b>${s.offen}</b> offen</span><span class="krit"><b>${s.krit}</b> auffällig</span>
+      </div>
+      ${kompakt ? `<div class="wr-spalten">${tabelle(reihen.slice(0, haelfte), true)}${tabelle(reihen.slice(haelfte), true)}</div>`
+        : tabelle(reihen, false)}
+      ${kompakt && anhang.length ? '<p class="wr-hinweis">Bemerkungen im Anhang</p>' : ''}
+    </div></section>`;
   }).join('');
   const auffHtml = auffaellig.length
     ? `<section class="auff"><h2>Auffälligkeiten (${auffaellig.length})</h2><ul>${auffaellig.map(a =>
@@ -5566,7 +5603,12 @@ function druckePruefprotokoll(optionen = {}){
     <div class="foto-raster">${wrFotos.map(f => `<figure><img src="${esc(f.url)}" alt="">
       <figcaption>WR ${esc(f.wr)} · ${esc(f.name)}</figcaption></figure>`).join('')}</div>
   </section>` : '';
-  druckAnsicht(win, `Prüfprotokoll ${proj.name}`, deckblatt + wrHtml + fotos);
+  const bemerkungsAnhang = bemerkungen.length ? `<section class="bemerkungsanhang">
+    ${seitenkopf('Bemerkungen')}
+    ${bemerkungen.map(({ titel, anhang }) => `<h3>${esc(titel)}</h3><dl>${anhang.map(({ id, text }) =>
+      `<div><dt>${esc(id)}</dt><dd>${esc(text)}</dd></div>`).join('')}</dl>`).join('')}
+  </section>` : '';
+  druckAnsicht(win, `Prüfprotokoll ${proj.name}`, deckblatt + wrHtml + bemerkungsAnhang + fotos);
 }
 
 // ── Datensicherung (Admin): alle Projekte als Datei ───────────────────────

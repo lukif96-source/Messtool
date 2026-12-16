@@ -129,7 +129,22 @@ td.warn { color: #975100; font-weight: 600; }
 .st.offen { background: #fff1d2; }
 .st.krit { background: #ffe6e3; }
 .hoch .projekt-text p, .hoch .auff ul { font-size: 10pt; }
+.wr-inhalt { width: 184mm; }
 .wr table { font-size: 10.5pt; }
+.wr tbody td { padding-block: 1.15mm; }
+.wr .mppt-wechsel td { border-top: .3mm solid #b4c1c3; }
+.wr-spalten { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3mm; align-items: start; }
+.wr .wr-spalten table { font-size: 9.5pt; line-height: 1.12; }
+.wr .wr-spalten th, .wr .wr-spalten tbody td { padding: .35mm .55mm; }
+.wr .wr-spalten th { font-size: 8.5pt; }
+.wr .wr-spalten th:nth-child(3) { white-space: nowrap; }
+.wr .wr-spalten .st { font-size: 8.5pt; }
+.wr-hinweis { margin: 2mm 0 0; font-size: 9pt; color: var(--grau); }
+.bemerkungsanhang h3 { margin: 4mm 0 1mm; font-size: 11pt; break-after: avoid; }
+.bemerkungsanhang dl { margin: 0; }
+.bemerkungsanhang dl > div { display: grid; grid-template-columns: 19mm 1fr; gap: 2mm; padding: 1.2mm 0; border-top: .2mm solid var(--linie); }
+.bemerkungsanhang dt { font-weight: 700; }
+.bemerkungsanhang dd { margin: 0; white-space: pre-wrap; }
 .wr th { background: var(--fein); color: var(--tinte); font-size: 10pt; border-bottom-width: .4mm; }
 .wr .note, .wr .st { font-size: 9.5pt; }
 .wr .st { background: none; padding: 0; }
@@ -143,7 +158,8 @@ td.warn { color: #975100; font-weight: 600; }
 .sheet tbody tr:last-child { break-after: avoid; }
 .write-line { height: 4.5mm; border-bottom: .2mm solid #86989c; margin: auto; }
 @media print {
-  .wr tbody td { padding-block: 1.15mm; }
+  .wr { break-inside: avoid; }
+  .wr-inhalt { width: calc(184mm / var(--wr-zoom, 1)); zoom: var(--wr-zoom, 1); }
 }
 @media screen {
   body { background: #edf1f3; }
@@ -154,7 +170,7 @@ td.warn { color: #975100; font-weight: 600; }
   @media (max-width: 750px) {
     main > section { padding: 5mm; }
     .wr, .sheet { overflow-x: auto; }
-    table { min-width: 184mm; }
+    .sheet table { min-width: 184mm; }
     .zahlen { grid-template-columns: repeat(3, 1fr); gap: 3mm; }
     .zahlen > div + div { padding-left: 0; border-left: 0; }
     .meta { grid-template-columns: repeat(2, minmax(0,1fr)); }

@@ -3,7 +3,7 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const {
   MAT_GRUPPEN, MAT_POS, MAT_ABSCHLUSS, matZahl, matZahlText, matStand, abschlussStand,
-  matMischen, matAuswertungZeilen, matSummen, matFreiListe
+  matMischen, matAuswertungZeilen, matSummen, matFreiListe, matHatEtwas, matKwp, matKwpText
 } = require('../js/material-logik.js');
 
 test('alle 73 Positionen vom Zettel, jeder Schluessel nur einmal', () => {
@@ -118,4 +118,38 @@ test('Auswertung ueber mehrere Baustellen', () => {
   const kabel = s.find(x => x.position === 'PV-Kabel');
   assert.equal(kabel.summe, 1770);
   assert.equal(kabel.baustellen, 2);
+});
+
+test('Module: Wp, Fullblack, kWp und Kommentare', () => {
+  assert.equal(MAT_POS.jasolar.modul, true);
+  assert.equal(MAT_POS.tenka.modul, true);
+  assert.equal(MAT_POS.optimierer.modul, false);
+  assert.equal(matKwp(214, 460), 98.44);
+  assert.equal(matKwpText(matKwp(214, 460)), '98,44');
+  assert.equal(matKwp(0, 460), null);
+  assert.equal(matKwp(10, null), null);
+  // Kommentar, Wp oder Fullblack allein zaehlen nicht als Menge, halten die Gruppe aber aus "offen" heraus
+  const m = { notiz: { k2_schiene: 'Rest bleibt beim Kunden' }, wp: { jasolar: 460 }, fullblack: { tenka: false } };
+  assert.equal(matHatEtwas(m, MAT_POS.k2_schiene), true);
+  assert.equal(matHatEtwas(m, MAT_POS.jasolar), true);
+  assert.equal(matHatEtwas(m, MAT_POS.tenka), true);
+  assert.equal(matHatEtwas(m, MAT_POS.mc4), false);
+  const st = matStand(m);
+  assert.equal(st.eingetragen, 0);
+  assert.ok(!st.offen.includes('flachdach') && !st.offen.includes('geraete'));
+  // Auswertung: Module getrennt nach Wp und Fullblack
+  const projekte = [
+    { name: 'A', material: { werte: { jasolar: 214, pv_kabel: 100 }, wp: { jasolar: 460 }, fullblack: { jasolar: true }, notiz: { pv_kabel: '20 m zurück ins Lager' } } },
+    { name: 'B', material: { werte: { jasolar: 20 }, wp: { jasolar: 460 }, fullblack: { jasolar: true } } },
+    { name: 'C', material: { werte: { jasolar: 30 }, wp: { jasolar: 430 } } }
+  ];
+  const z = matAuswertungZeilen(projekte);
+  const a = z.find(x => x.baustelle === 'A' && x.schluessel === 'jasolar');
+  assert.deepEqual([a.wp, a.fullblack, a.kwp], [460, true, 98.44]);
+  assert.equal(z.find(x => x.schluessel === 'pv_kabel').notiz, '20 m zurück ins Lager');
+  assert.equal(z.find(x => x.schluessel === 'pv_kabel').wp, null);
+  const s = matSummen(z);
+  assert.deepEqual(s.filter(x => x.position.startsWith('Ja Solar')).map(x => [x.position, x.summe, x.baustellen]),
+    [['Ja Solar · 430 Wp', 30, 1], ['Ja Solar · 460 Wp · Fullblack', 234, 2]]);
+  assert.equal(matFreiListe({ frei: { f1: { name: 'Dachpappe', menge: 2, notiz: ' für Dach 2 ' } } })[0].notiz, 'für Dach 2');
 });

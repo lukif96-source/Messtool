@@ -46,6 +46,27 @@ html body.pp .mat-zeile { display: flex; align-items: center; gap: 10px; padding
 html body.pp .mat-zeile + .mat-zeile { border-top: 1px solid var(--line); }
 html body.pp .mat-name { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; font-size: 1rem; line-height: 1.25; color: var(--ink); }
 html body.pp .mat-name small { color: var(--mute); font-size: .8rem; }
+html body.pp .mat-name small:empty { display: none; }
+html body.pp .mat-name label { cursor: pointer; }
+/* Kommentar je Position */
+html body.pp .mat-notiz-knopf { display: inline-flex; align-items: flex-start; gap: 6px; max-width: 100%; min-height: 30px; margin: 2px 0 0;
+  padding: 5px 0; border: 0; background: none; color: var(--mute); font: inherit; font-size: .82rem; text-align: left; cursor: pointer; }
+html body.pp .mat-notiz-knopf .ico { width: 14px; height: 14px; flex: none; margin-top: 1px; }
+html body.pp .mat-notiz-knopf span { overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+html body.pp .mat-notiz-knopf.hat { color: var(--ink2); font-style: italic; }
+html body.pp span.mat-notiz-knopf { cursor: default; }
+/* Module: Wp und Fullblack */
+html body.pp .mat-zeile.modul { flex-wrap: wrap; }
+html body.pp .mat-modul { flex: 1 1 100%; display: flex; align-items: center; justify-content: space-between; gap: 8px 12px; flex-wrap: wrap; padding: 2px 0 4px; }
+html body.pp .mat-wp { display: flex; align-items: center; gap: 6px; }
+html body.pp .mat-wp .mat-in { width: 84px; }
+html body.pp .mat-wp span { font-size: .85rem; color: var(--mute); }
+html body.pp .mat-fb { display: flex; align-items: center; gap: 6px; }
+html body.pp .mat-fb > span { font-size: .88rem; color: var(--ink2); margin-right: 2px; }
+html body.pp .mat-fb button { min-width: 56px; height: 46px; padding: 0 10px; border-radius: 12px; border: 1.5px solid var(--line2); background: var(--pa2);
+  color: var(--ink); font: inherit; font-weight: 700; font-size: .95rem; cursor: pointer; touch-action: manipulation; }
+html body.pp .mat-fb button.an { border: 2px solid var(--brand); background: var(--brand-soft, rgba(177, 216, 59, .16)); }
+html body.pp .mat-fb button:disabled { opacity: .8; cursor: default; }
 html body.pp .mat-menge { display: flex; align-items: center; gap: 6px; flex: none; }
 html body.pp .mat-pm { width: 46px; height: 46px; padding: 0; border-radius: 12px; border: 1px solid var(--line2); background: var(--pa2);
   color: var(--ink); font: inherit; font-size: 1.55rem; line-height: 1; display: inline-flex; align-items: center; justify-content: center;

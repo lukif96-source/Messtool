@@ -10,8 +10,10 @@
 //
 // Gespeichert wird im Projekt selbst (pv_projects.config), keine eigene Tabelle:
 //   _material  = { werte: { schluessel: Zahl }, texte: { schluessel: Text },
+//                  notiz: { schluessel: Text },         // Kommentar je Position
+//                  wp: { schluessel: Zahl }, fullblack: { schluessel: true | false },   // nur Module
 //                  nicht: { gruppe: true },            // "Nicht benoetigt"
-//                  frei:  { id: { name, menge, einheit } },
+//                  frei:  { id: { name, menge, einheit, notiz } },
 //                  plan:  { schluessel: Zahl },        // geplant (kommt spaeter vom Anlagenbuch-Programm)
 //                  fertig: { von, am }, am, von }
 //   _abschluss = { punkte: { schluessel: true }, wie_geplant: true | false,
@@ -19,7 +21,7 @@
 
 const MAT_GRUPPEN = [
   { k: 'geraete', t: 'Module und Geräte', p: [
-    ['jasolar', 'Ja Solar', 'Stk'], ['tenka', 'Tenka', 'Stk'], ['optimierer', 'Optimierer', 'Stk'],
+    ['jasolar', 'Ja Solar', 'Stk', true], ['tenka', 'Tenka', 'Stk', true], ['optimierer', 'Optimierer', 'Stk'],
     ['gak', 'GAK 1MPPT/2MPPT', 'Stk'], ['smartmeter', 'Smartmeter', 'Stk'], ['rdd', 'RDD', 'Stk'],
     ['wechselrichter', 'Wechselrichter', 'text'] ] },
   { k: 'steildach', t: 'Steildach: Haken und Klemmen', p: [
@@ -62,7 +64,9 @@ const MAT_GRUPPEN = [
     ['endtuelle32', 'Endtülle DN 32', 'Stk'], ['endtuelle40', 'Endtülle DN 40', 'Stk'] ] },
   { k: 'trassen', t: 'Kabeltrassen', p: [
     ['kabeltrasse100', 'Kabeltrasse 100', 'Stk'], ['kabeltrasse200', 'Kabeltrasse 200', 'Stk'] ] }
-].map(gr => ({ k: gr.k, t: gr.t, p: gr.p.map(([k, t, e]) => ({ k, t, e, g: gr.k })) }));
+].map(gr => ({ k: gr.k, t: gr.t, p: gr.p.map(([k, t, e, modul]) => ({ k, t, e, g: gr.k, modul: !!modul })) }));
+// Module (mit Wp und Fullblack ja/nein)
+const MAT_MODUL_FELDER = ['wp', 'fullblack'];
 
 // Alle Positionen nach Schluessel, dazu die feste Reihenfolge fuer Listen und Summen
 const MAT_POS = {};
@@ -107,10 +111,24 @@ function matHatWert(m, pos){
   if(pos.e === 'text') return !!String((m.texte && m.texte[pos.k]) || '').trim();
   return (matZahl(m.werte && m.werte[pos.k]) || 0) > 0;
 }
+// Menge, Text, Kommentar, Wp oder Fullblack – irgendetwas eingetragen?
+function matHatEtwas(m, pos){
+  if(matHatWert(m, pos)) return true;
+  if(!m || !pos) return false;
+  if(String((m.notiz && m.notiz[pos.k]) || '').trim()) return true;
+  return !!pos.modul && ((matZahl(m.wp && m.wp[pos.k]) || 0) > 0 || typeof (m.fullblack || {})[pos.k] === 'boolean');
+}
+// Module: Leistung in kWp aus Stueckzahl und Wp
+function matKwp(menge, wp){
+  const n = matZahl(menge), w = matZahl(wp);
+  return n && w ? Math.round(n * w / 10) / 100 : null;
+}
+function matKwpText(kwp){ return kwp === null || kwp === undefined ? '' : kwp.toFixed(2).replace('.', ','); }
 function matFreiListe(m){
   return Object.keys((m && m.frei) || {}).sort().filter(id => m.frei[id]).map(id => {
     const f = m.frei[id];
-    return { id, name: String(f.name || '').trim(), menge: matZahl(f.menge), einheit: MAT_EINHEITEN.includes(f.einheit) ? f.einheit : 'Stk' };
+    return { id, name: String(f.name || '').trim(), menge: matZahl(f.menge), einheit: MAT_EINHEITEN.includes(f.einheit) ? f.einheit : 'Stk',
+      notiz: String(f.notiz || '').trim() };
   });
 }
 function matGruppeAnzahl(m, gr){ return gr ? gr.p.filter(pos => matHatWert(m, pos)).length : 0; }
@@ -124,7 +142,7 @@ function matStand(m){
     const n = matGruppeAnzahl(m, gr);
     eingetragen += n;
     if(m.nicht && m.nicht[gr.k]) nicht++;
-    else if(!n) offen.push(gr.k);
+    else if(!n && !gr.p.some(pos => matHatEtwas(m, pos))) offen.push(gr.k);
   });
   eingetragen += matFreiListe(m).filter(f => f.name && f.menge).length;
   const fertig = !!(m.fertig && m.fertig.am);
@@ -197,21 +215,29 @@ function matAuswertungZeilen(projekte){
     MAT_GRUPPEN.forEach(gr => gr.p.forEach(pos => {
       if(pos.e === 'text') return;
       const menge = matZahl(m.werte && m.werte[pos.k]);
-      if(menge) zeilen.push({ ...kopf, gruppe: gr.t, schluessel: pos.k, position: pos.t, menge, einheit: pos.e,
-        geplant: matZahl(m.plan && m.plan[pos.k]) });
+      if(!menge) return;
+      const wp = pos.modul ? matZahl(m.wp && m.wp[pos.k]) : null;
+      const fb = pos.modul && typeof (m.fullblack || {})[pos.k] === 'boolean' ? m.fullblack[pos.k] : null;
+      zeilen.push({ ...kopf, gruppe: gr.t, schluessel: pos.k, position: pos.t, menge, einheit: pos.e,
+        geplant: matZahl(m.plan && m.plan[pos.k]), wp, fullblack: fb, kwp: pos.modul ? matKwp(menge, wp) : null,
+        notiz: String((m.notiz && m.notiz[pos.k]) || '').trim() });
     }));
     matFreiListe(m).forEach(f => {
-      if(f.name && f.menge) zeilen.push({ ...kopf, gruppe: 'Weitere Positionen', schluessel: '', position: f.name, menge: f.menge, einheit: f.einheit, geplant: null });
+      if(f.name && f.menge) zeilen.push({ ...kopf, gruppe: 'Weitere Positionen', schluessel: '', position: f.name, menge: f.menge, einheit: f.einheit,
+        geplant: null, wp: null, fullblack: null, kwp: null, notiz: f.notiz });
     });
   });
   return zeilen;
 }
-// Summe je Position ueber alle Baustellen, in der Reihenfolge der Liste
+// Summe je Position ueber alle Baustellen, in der Reihenfolge der Liste.
+// Module getrennt nach Wp und Fullblack (z. B. "Ja Solar · 460 Wp · Fullblack").
 function matSummen(zeilen){
   const s = new Map();
   (zeilen || []).forEach(z => {
-    const k = (z.schluessel || 'frei:' + z.position.toLowerCase()) + '|' + z.einheit;
-    const e = s.get(k) || { schluessel: z.schluessel, gruppe: z.gruppe, position: z.position, einheit: z.einheit, summe: 0, baustellen: new Set() };
+    const art = [z.wp ? `${matZahlText(z.wp)} Wp` : '', z.fullblack === true ? 'Fullblack' : (z.fullblack === false ? 'nicht Fullblack' : '')].filter(Boolean);
+    const k = (z.schluessel || 'frei:' + z.position.toLowerCase()) + '|' + z.einheit + '|' + art.join('|');
+    const name = [z.position].concat(art).join(' · ');
+    const e = s.get(k) || { schluessel: z.schluessel, gruppe: z.gruppe, position: name, einheit: z.einheit, summe: 0, baustellen: new Set() };
     e.summe = Math.round((e.summe + z.menge) * 100) / 100;
     e.baustellen.add(z.baustelle);
     s.set(k, e);
@@ -225,7 +251,7 @@ function matSummen(zeilen){
 // Fuer die automatischen Tests (Node); im Browser gibt es kein "module"
 if(typeof module !== 'undefined' && module.exports){
   module.exports = {
-    MAT_GRUPPEN, MAT_POS, MAT_ABSCHLUSS, MAT_EINHEITEN, matGruppe, matZahl, matZahlText, matHatWert, matFreiListe,
+    MAT_GRUPPEN, MAT_POS, MAT_ABSCHLUSS, MAT_EINHEITEN, matGruppe, matZahl, matZahlText, matHatWert, matHatEtwas, matKwp, matKwpText, matFreiListe,
     matStand, abschlussStand, matLesen, matSchreiben, matMischen, matAuswertungZeilen, matSummen
   };
 }

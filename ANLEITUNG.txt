@@ -1,5 +1,5 @@
 ﻿SOLPRO Messtool - Update "Materialliste und Abschluss"
-Stand 22.12.2026. Aufgebaut auf dem Messtool-Stand vom 16.12.2026
+Stand 22.12.2026, 13:45. Aufgebaut auf dem Messtool-Stand vom 16.12.2026
 (letzte Änderung auf GitHub: "Jeden Wechselrichter auf einer A4-Seite darstellen").
 
 WICHTIG: Wenn seit dem 16.12. jemand am Messtool auf GitHub etwas geändert hat,
@@ -11,6 +11,11 @@ WAS IST NEU
   (ersetzen den Papierzettel).
 - Alle 73 Positionen vom Zettel, in 10 Gruppen. Jede Gruppe kann auf
   "Nicht benötigt" gestellt werden (z. B. Flachdach-UK beim Ziegeldach).
+- Module (Ja Solar, Tenka): zusätzlich Wp je Modul und Fullblack ja/nein,
+  daraus zeigt es gleich die kWp.
+- Zu jeder Position ein Kommentar (z. B. "Rest zurück ins Lager").
+- Am PC: Projekt öffnen, über der Matrix neben "Pflichtfotos" stehen
+  "Materialliste" und "Abschluss" – ein Klick, und die Liste ist offen.
 - "Weitere Positionen" für alles, was nicht auf der Liste steht.
 - Abschluss: Checkliste von der Rückseite und "Wie geplant ausgeführt?"
   mit Text zur Abweichung.
@@ -40,6 +45,7 @@ SO KOMMT ES AUF GITHUB (am PC, ca. 2 Minuten)
 
 DANACH TESTEN
 7. Messtool öffnen. Erscheint "Neue Version der App ist da", auf "Neu laden" tippen.
+   Ob die neue Version läuft, steht links oben unter "Messtool": "designed by Lukas · dc83".
 8. Als Admin eine Baustelle öffnen: Dort stehen die Schritte "Materialliste"
    und "Abschluss-Checkliste".
 9. Für die Monteure freischalten: Menü -> "Funktionen freigeben" ->

@@ -25,6 +25,7 @@ const MAT_SYNC_TEXT = {
 let matSeite = null;            // 'material' | 'abschluss' | null
 let matPid = null;              // Projekt der offenen Seite
 let matSuchtext = '';
+let matHerkunft = null;         // 'matrix', wenn am PC aus der Matrix geoeffnet
 const matAuf = new Set();       // aufgeklappte Gruppen
 let matTimer = null;
 let matSyncStand = 'ok';
@@ -55,23 +56,40 @@ function matSchritte(p){
     { id: 'abschluss', name: 'Abschluss-Checkliste', status: a.status, info: a.info, meins, kann: true, wer: 'die Monteure', knopf: 'Abschluss machen' }
   ];
 }
-function matZuruecksetzen(){ matSeite = null; matPid = null; matSuchtext = ''; document.body.classList.remove('mat-offen'); }
+function matZuruecksetzen(){ matSeite = null; matPid = null; matSuchtext = ''; matHerkunft = null; document.body.classList.remove('mat-offen'); }
 
-async function matOeffnen(art){
+// Am PC: Knoepfe neben "Pflichtfotos" ueber der Matrix – ein Klick, und die Liste ist offen
+function matInfoKnoepfe(p){
+  if(!p || !matSichtbar()) return '';
+  const m = matStand(p.material), a = abschlussStand(p.abschluss);
+  const mText = m.fertig ? 'fertig' : (m.eingetragen ? `${m.eingetragen} eingetragen` : 'offen');
+  return `<button type="button" class="btn btn-ghost pf-knopf${m.fertig ? ' pf-komplett' : ''}" onclick="matVonMatrix('material')">${ICON.box} Materialliste · ${esc(mText)}</button>
+    <button type="button" class="btn btn-ghost pf-knopf${a.fertig ? ' pf-komplett' : ''}" onclick="matVonMatrix('abschluss')">${ICON.checkCircle} Abschluss ${a.fertig ? '✓' : `${a.erledigt}/${a.gesamt}`}</button>`;
+}
+async function matVonMatrix(art){
   const p = getCurrentProject();
   if(!p || !MAT_ART[art]) return;
-  matSeite = art; matPid = p.id; matSuchtext = '';
+  bsProjektId = p.id;
+  await matOeffnen(art, 'matrix');
+}
+
+async function matOeffnen(art, herkunft){
+  const p = getCurrentProject();
+  if(!p || !MAT_ART[art]) return;
+  matSeite = art; matPid = p.id; matSuchtext = ''; matHerkunft = herkunft || null;
   matWarteAnwenden(p);
-  baustelleZeichnen();
+  if(!document.body.classList.contains('tab-baustelle')) switchMainTab('baustelle');
+  else baustelleZeichnen();
   window.scrollTo(0, 0);
   await matFrischLaden(p.id);
   if(matSeite === art && matPid === p.id) matNeu();
   if(matWarte[p.id]) matHochladenBald(p.id, 0);
 }
 async function matSchliessen(){
-  const pid = matPid;
+  const pid = matPid, herkunft = matHerkunft;
   matZuruecksetzen();
-  baustelleZeichnen();
+  if(herkunft === 'matrix'){ switchMainTab('matrix'); if(typeof projektInfoZeigen === 'function') projektInfoZeigen(); }
+  else baustelleZeichnen();
   window.scrollTo(0, 0);
   if(pid && matWarte[pid]){ clearTimeout(matTimer); await matHochladen(pid); bsAktualisieren(); }
 }
@@ -209,7 +227,7 @@ function matStandText(st){
 }
 function matKopfHtml(p, titel, unter){
   const adr = [(p.stamm || {}).kunde, typeof stammAdresse === 'function' ? stammAdresse(p.stamm || {}) : ''].filter(Boolean).join(' · ');
-  return `<button type="button" class="bs-zurueck" onclick="matSchliessen()">${ICON.chevL} Zurück zur Baustelle</button>
+  return `<button type="button" class="bs-zurueck" onclick="matSchliessen()">${ICON.chevL} ${matHerkunft === 'matrix' ? 'Zurück zur Matrix' : 'Zurück zur Baustelle'}</button>
     <div class="bs-kopf"><h1>${esc(titel)}</h1><p>${esc((unter ? [unter, p.name] : [p.name, adr]).filter(Boolean).join(' · '))}</p></div>`;
 }
 function matMaterialHtml(p){
@@ -258,10 +276,23 @@ function matGruppeHtml(m, gr, bearbeiten){
     ${auf ? `<div class="mat-zeilen">${gr.p.map(pos => matZeileHtml(m, pos, bearbeiten)).join('')}</div>` : ''}
   </section>`;
 }
-function matZeileHtml(m, pos, bearbeiten, mitGruppe){
+// Kleine Zeile unter dem Namen: Gruppe (bei der Suche), geplant, bei Modulen die kWp
+function matUnterText(m, pos, mitGruppe){
   const plan = matZahl(m.plan && m.plan[pos.k]);
-  const unter = [mitGruppe ? (matGruppe(pos.g) || {}).t : '', plan !== null ? `geplant ${matZahlText(plan)} ${pos.e}` : ''].filter(Boolean).join(' · ');
-  const name = `<label class="mat-name" for="mat-in-${pos.k}">${esc(pos.t)}${unter ? `<small>${esc(unter)}</small>` : ''}</label>`;
+  const kwp = pos.modul ? matKwp(m.werte && m.werte[pos.k], m.wp && m.wp[pos.k]) : null;
+  return [mitGruppe ? (matGruppe(pos.g) || {}).t : '', plan !== null ? `geplant ${matZahlText(plan)} ${pos.e}` : '',
+    kwp ? `= ${matKwpText(kwp)} kWp` : ''].filter(Boolean).join(' · ');
+}
+function matNotizKnopf(notiz, bearbeiten, klick, titel){
+  if(!bearbeiten) return notiz ? `<span class="mat-notiz-knopf hat">${ICON.pencil}<span>${esc(notiz)}</span></span>` : '';
+  return `<button type="button" class="mat-notiz-knopf${notiz ? ' hat' : ''}" onclick="${klick}" aria-label="Kommentar zu ${esc(titel)}">
+    ${ICON.pencil}<span>${notiz ? esc(notiz) : 'Kommentar'}</span></button>`;
+}
+function matZeileHtml(m, pos, bearbeiten, mitGruppe){
+  const unter = matUnterText(m, pos, mitGruppe);
+  const notiz = String((m.notiz && m.notiz[pos.k]) || '');
+  const name = `<div class="mat-name"><label for="mat-in-${pos.k}">${esc(pos.t)}</label>
+    <small id="mat-unter-${pos.k}">${esc(unter)}</small>${matNotizKnopf(notiz, bearbeiten, `matNotiz('${pos.k}')`, pos.t)}</div>`;
   const dis = bearbeiten ? '' : ' disabled';
   if(pos.e === 'text'){
     const t = (m.texte && m.texte[pos.k]) || '';
@@ -270,7 +301,20 @@ function matZeileHtml(m, pos, bearbeiten, mitGruppe){
         autocomplete="off" enterkeyhint="done" onchange="matWert('${pos.k}', this.value)"${dis}></div>`;
   }
   const w = matZahl(m.werte && m.werte[pos.k]);
-  return `<div class="mat-zeile">${name}
+  let modul = '';
+  if(pos.modul){
+    const wp = matZahl(m.wp && m.wp[pos.k]);
+    const fb = typeof (m.fullblack || {})[pos.k] === 'boolean' ? m.fullblack[pos.k] : null;
+    modul = `<div class="mat-modul">
+      <label class="mat-wp"><input id="mat-wp-${pos.k}" class="mat-in${wp ? ' voll' : ''}" inputmode="numeric" autocomplete="off" enterkeyhint="done" placeholder="460"
+        value="${wp ? esc(matZahlText(wp)) : ''}" aria-label="${esc(pos.t)}: Leistung je Modul in Wp" onfocus="this.select()"
+        onchange="matWp('${pos.k}', this.value)" onkeydown="if(event.key === 'Enter') this.blur()"${dis}><span>Wp</span></label>
+      <div class="mat-fb" role="group" aria-label="${esc(pos.t)}: Fullblack"><span>Fullblack</span>
+        <button type="button" class="${fb === true ? 'an' : ''}" aria-pressed="${fb === true}" onclick="matFullblack('${pos.k}', true)"${dis}>Ja</button>
+        <button type="button" class="${fb === false ? 'an' : ''}" aria-pressed="${fb === false}" onclick="matFullblack('${pos.k}', false)"${dis}>Nein</button></div>
+    </div>`;
+  }
+  return `<div class="mat-zeile${pos.modul ? ' modul' : ''}">${name}
     <div class="mat-menge">
       ${bearbeiten ? `<button type="button" class="mat-pm" onclick="matSchritt('${pos.k}', -1)" aria-label="${esc(pos.t)}: 1 weniger">−</button>` : ''}
       <input id="mat-in-${pos.k}" class="mat-in${w ? ' voll' : ''}" inputmode="decimal" autocomplete="off" enterkeyhint="done" placeholder="0"
@@ -278,7 +322,7 @@ function matZeileHtml(m, pos, bearbeiten, mitGruppe){
         onkeydown="if(event.key === 'Enter') this.blur()"${dis}>
       ${bearbeiten ? `<button type="button" class="mat-pm plus" onclick="matSchritt('${pos.k}', 1)" aria-label="${esc(pos.t)}: 1 mehr">+</button>` : ''}
       <span class="mat-einheit">${esc(pos.e)}</span>
-    </div></div>`;
+    </div>${modul}</div>`;
 }
 function matFreiHtml(m, bearbeiten){
   const liste = matFreiListe(m);
@@ -291,6 +335,7 @@ function matFreiHtml(m, bearbeiten){
       ${liste.map(f => `<div class="mat-zeile frei">
         <input type="text" id="mat-frei-${f.id}" class="mat-in text${f.name ? ' voll' : ''}" value="${esc(f.name)}" placeholder="Bezeichnung" maxlength="120"
           aria-label="Bezeichnung" autocomplete="off" onchange="matFrei('${f.id}', 'name', this.value)"${dis}>
+        ${matNotizKnopf(f.notiz, bearbeiten, `matFreiNotiz('${f.id}')`, f.name || 'weitere Position')}
         <div class="mat-menge">
           <input class="mat-in${f.menge ? ' voll' : ''}" inputmode="decimal" placeholder="0" aria-label="Menge" autocomplete="off"
             value="${f.menge ? esc(matZahlText(f.menge)) : ''}" onfocus="this.select()" onchange="matFrei('${f.id}', 'menge', this.value)"${dis}>
@@ -352,6 +397,7 @@ function matWert(k, roh){
     if(inp){ inp.value = n ? matZahlText(n) : ''; inp.classList.toggle('voll', !!n); }
     matGeaendert(p, 'material', ['werte', k]);
   }
+  matUnterZeigen(m, pos);
   // Etwas eingetragen? Dann ist die Gruppe nicht mehr "nicht benoetigt".
   if(m.nicht && m.nicht[pos.g] && matHatWert(m, pos)){
     delete m.nicht[pos.g];
@@ -368,6 +414,70 @@ function matSchritt(k, d){
   const alt = matZahl(p.material && p.material.werte && p.material.werte[k]) || 0;
   matWert(k, Math.max(0, Math.round((alt + d) * 100) / 100));
 }
+function matUnterZeigen(m, pos){
+  const el = document.getElementById('mat-unter-' + pos.k);
+  if(el) el.textContent = matUnterText(m, pos, !!matSuchtext.trim());
+}
+// Kommentar zu einer Position (Restmenge, Lagerort, warum mehr als geplant …)
+async function matNotiz(k){
+  const p = matProjekt(), pos = MAT_POS[k];
+  if(!p || !pos || !matDarf()) return;
+  const m = p.material = p.material || {};
+  const alt = String((m.notiz && m.notiz[k]) || '');
+  const neu = await appEingabe(`Kommentar: ${pos.t}\n\nZ. B. Rest zurück ins Lager, fehlt noch, anderer Typ verbaut.`, alt, { ok: 'Speichern' });
+  if(neu === null || neu === undefined) return;
+  const t = String(neu).trim().slice(0, 300);
+  if(t === alt) return;
+  m.notiz = m.notiz || {};
+  if(t) m.notiz[k] = t; else delete m.notiz[k];
+  matGeaendert(p, 'material', ['notiz', k]);
+  matGruppeNeu(p, pos.g);
+}
+async function matFreiNotiz(id){
+  const p = matProjekt();
+  if(!p || !matDarf() || !p.material || !p.material.frei || !p.material.frei[id]) return;
+  const f = p.material.frei[id];
+  const neu = await appEingabe(`Kommentar: ${f.name || 'weitere Position'}`, String(f.notiz || ''), { ok: 'Speichern' });
+  if(neu === null || neu === undefined) return;
+  f.notiz = String(neu).trim().slice(0, 300);
+  if(!f.notiz) delete f.notiz;
+  matGeaendert(p, 'material', ['frei', id]);
+  matNeu(true);
+}
+// Module: Leistung je Modul in Wp
+function matWp(k, roh){
+  const p = matProjekt(), pos = MAT_POS[k];
+  if(!p || !pos || !pos.modul || !matDarf()) return;
+  const m = p.material = p.material || {};
+  const inp = document.getElementById('mat-wp-' + k);
+  const n = matZahl(roh);
+  if(String(roh ?? '').trim() !== '' && (n === null || n < 50 || n > 1500)){
+    toast('Bitte die Leistung je Modul in Wp eintragen, z. B. 460');
+    const alt = matZahl(m.wp && m.wp[k]);
+    if(inp) inp.value = alt ? matZahlText(alt) : '';
+    return;
+  }
+  m.wp = m.wp || {};
+  if(n) m.wp[k] = n; else delete m.wp[k];
+  if(inp){ inp.value = n ? matZahlText(n) : ''; inp.classList.toggle('voll', !!n); }
+  matGeaendert(p, 'material', ['wp', k]);
+  matUnterZeigen(m, pos);
+  matZaehlerZeigen(p, pos.g);
+}
+// Module: Fullblack ja/nein – nochmal tippen nimmt die Wahl zurueck
+function matFullblack(k, v){
+  const p = matProjekt(), pos = MAT_POS[k];
+  if(!p || !pos || !pos.modul || !matDarf()) return;
+  const m = p.material = p.material || {};
+  m.fullblack = m.fullblack || {};
+  if(m.fullblack[k] === v) delete m.fullblack[k]; else m.fullblack[k] = !!v;
+  matGeaendert(p, 'material', ['fullblack', k]);
+  document.querySelectorAll(`#mat-liste .mat-fb[aria-label^="${pos.t}"] button`).forEach((b, i) => {
+    const an = m.fullblack[k] === (i === 0);
+    b.classList.toggle('an', an); b.setAttribute('aria-pressed', String(an));
+  });
+  matZaehlerZeigen(p, pos.g);
+}
 async function matNicht(gk){
   const p = matProjekt(), gr = matGruppe(gk);
   if(!p || !gr || !matDarf()) return;
@@ -377,14 +487,12 @@ async function matNicht(gk){
     delete m.nicht[gk];
     matAuf.add(gk);
   } else {
-    const voll = gr.p.filter(pos => matHatWert(m, pos));
+    const voll = gr.p.filter(pos => matHatEtwas(m, pos));
     if(voll.length && !await appDialog({ titel: `„${gr.t}“ ist schon ausgefüllt`, gefahr: true, ok: 'Ja, nicht benötigt', abbrechen: 'Abbrechen',
       text: `${voll.length === 1 ? '1 Position ist' : `${voll.length} Positionen sind`} eingetragen. Trotzdem auf „Nicht benötigt“ stellen? Die Einträge werden gelöscht.` })) return;
-    voll.forEach(pos => {
-      const teil = pos.e === 'text' ? 'texte' : 'werte';
-      if(m[teil]) delete m[teil][pos.k];
-      matGeaendert(p, 'material', [teil, pos.k]);
-    });
+    voll.forEach(pos => ['werte', 'texte', 'notiz', 'wp', 'fullblack'].forEach(teil => {
+      if(m[teil] && pos.k in m[teil]){ delete m[teil][pos.k]; matGeaendert(p, 'material', [teil, pos.k]); }
+    }));
     m.nicht[gk] = true;
     matAuf.delete(gk);
   }
@@ -541,21 +649,26 @@ function matExcel(){
   const m = p.material || {}, a = p.abschluss || {};
   const zeilen = [['Baustelle', p.name || ''], ['Kunde', (p.stamm || {}).kunde || ''],
     ['Materialliste', m.fertig ? `fertig gemeldet von ${m.fertig.von || ''}, ${matDatum(m.fertig.am)}` : 'noch nicht fertig gemeldet'], [],
-    ['Gruppe', 'Position', 'Menge', 'Einheit', 'Geplant']];
+    ['Gruppe', 'Position', 'Menge', 'Einheit', 'Geplant', 'Wp', 'Fullblack', 'kWp', 'Kommentar']];
+  const jaNein = v => v === true ? 'ja' : (v === false ? 'nein' : '');
   MAT_GRUPPEN.forEach(gr => {
-    if(m.nicht && m.nicht[gr.k]){ zeilen.push([gr.t, 'nicht benötigt', '', '', '']); return; }
+    if(m.nicht && m.nicht[gr.k]){ zeilen.push([gr.t, 'nicht benötigt']); return; }
     gr.p.forEach(pos => {
-      if(pos.e === 'text'){ const t = m.texte && m.texte[pos.k]; if(t) zeilen.push([gr.t, pos.t, t, '', '']); return; }
+      const notiz = (m.notiz && m.notiz[pos.k]) || '';
+      if(pos.e === 'text'){ const t = m.texte && m.texte[pos.k]; if(t || notiz) zeilen.push([gr.t, pos.t, t || '', '', '', '', '', '', notiz]); return; }
       const w = matZahl(m.werte && m.werte[pos.k]), pl = matZahl(m.plan && m.plan[pos.k]);
-      if(w || pl !== null) zeilen.push([gr.t, pos.t, w || 0, pos.e, pl === null ? '' : pl]);
+      const wp = pos.modul ? matZahl(m.wp && m.wp[pos.k]) : null, fb = pos.modul ? (m.fullblack || {})[pos.k] : null;
+      if(w || pl !== null || notiz || wp || typeof fb === 'boolean')
+        zeilen.push([gr.t, pos.t, w || 0, pos.e, pl === null ? '' : pl, wp || '', jaNein(fb), pos.modul ? (matKwp(w, wp) ?? '') : '', notiz]);
     });
   });
-  matFreiListe(m).forEach(f => { if(f.name) zeilen.push(['Weitere Positionen', f.name, f.menge || 0, f.einheit, '']); });
+  matFreiListe(m).forEach(f => { if(f.name) zeilen.push(['Weitere Positionen', f.name, f.menge || 0, f.einheit, '', '', '', '', f.notiz]); });
   const ab = [['Punkt', 'Erledigt']].concat(MAT_ABSCHLUSS.map(x => [x.t, a.punkte && a.punkte[x.k] ? 'ja' : 'nein']));
   ab.push([], ['Wie geplant ausgeführt?', a.wie_geplant === true ? 'ja' : (a.wie_geplant === false ? 'nein, Abweichung' : 'offen')],
     ['Anmerkungen', a.abweichung || ''], ['Gemeldet', a.fertig ? `${a.fertig.von || ''}, ${matDatum(a.fertig.am)}` : 'nein']);
   const wb = X.utils.book_new();
-  const ws1 = X.utils.aoa_to_sheet(zeilen); ws1['!cols'] = [{ wch: 28 }, { wch: 34 }, { wch: 12 }, { wch: 8 }, { wch: 10 }];
+  const ws1 = X.utils.aoa_to_sheet(zeilen);
+  ws1['!cols'] = [{ wch: 28 }, { wch: 34 }, { wch: 12 }, { wch: 8 }, { wch: 10 }, { wch: 7 }, { wch: 10 }, { wch: 9 }, { wch: 50 }];
   const ws2 = X.utils.aoa_to_sheet(ab); ws2['!cols'] = [{ wch: 40 }, { wch: 60 }];
   X.utils.book_append_sheet(wb, ws1, 'Material');
   X.utils.book_append_sheet(wb, ws2, 'Abschluss');
@@ -568,9 +681,12 @@ async function matAuswertung(){
   try { await fetchProjectsFromCloud(); } catch(_){}
   const zeilen = matAuswertungZeilen(Object.values(PROJECTS).filter(p => p && p.material));
   if(!zeilen.length) return toast('Es ist noch keine Materialliste eingetragen');
-  const ws1 = X.utils.aoa_to_sheet([['Baustelle', 'Nr.', 'Kunde', 'Ort', 'Bereich', 'Fertig gemeldet', 'Gruppe', 'Position', 'Schlüssel', 'Menge', 'Einheit', 'Geplant']]
-    .concat(zeilen.map(z => [z.baustelle, z.nr, z.kunde, z.ort, z.bereich, z.fertig, z.gruppe, z.position, z.schluessel, z.menge, z.einheit, z.geplant === null ? '' : z.geplant])));
-  ws1['!cols'] = [{ wch: 28 }, { wch: 10 }, { wch: 24 }, { wch: 16 }, { wch: 10 }, { wch: 12 }, { wch: 26 }, { wch: 30 }, { wch: 22 }, { wch: 10 }, { wch: 8 }, { wch: 10 }];
+  const jaNein = v => v === true ? 'ja' : (v === false ? 'nein' : '');
+  const ws1 = X.utils.aoa_to_sheet([['Baustelle', 'Nr.', 'Kunde', 'Ort', 'Bereich', 'Fertig gemeldet', 'Gruppe', 'Position', 'Schlüssel', 'Menge', 'Einheit', 'Geplant', 'Wp', 'Fullblack', 'kWp', 'Kommentar']]
+    .concat(zeilen.map(z => [z.baustelle, z.nr, z.kunde, z.ort, z.bereich, z.fertig, z.gruppe, z.position, z.schluessel, z.menge, z.einheit,
+      z.geplant === null ? '' : z.geplant, z.wp || '', jaNein(z.fullblack), z.kwp ?? '', z.notiz || ''])));
+  ws1['!cols'] = [{ wch: 28 }, { wch: 10 }, { wch: 24 }, { wch: 16 }, { wch: 10 }, { wch: 12 }, { wch: 26 }, { wch: 30 }, { wch: 22 }, { wch: 10 }, { wch: 8 }, { wch: 10 },
+    { wch: 7 }, { wch: 10 }, { wch: 9 }, { wch: 50 }];
   ws1['!autofilter'] = { ref: ws1['!ref'] };
   const ws2 = X.utils.aoa_to_sheet([['Gruppe', 'Position', 'Einheit', 'Summe', 'Baustellen']]
     .concat(matSummen(zeilen).map(s => [s.gruppe, s.position, s.einheit, s.summe, s.baustellen])));

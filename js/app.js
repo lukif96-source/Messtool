@@ -7466,7 +7466,9 @@ function projektInfoZeigen(){
   const foto = pfS && pfS.gesamt
     ? `<button type="button" class="btn btn-ghost pf-knopf${pfS.fertig === pfS.gesamt ? ' pf-komplett' : ''}" onclick="pflichtfotosOeffnen()">${ICON.camera2} Pflichtfotos ${pfS.fertig}/${pfS.gesamt}</button>`
     : '';
-  if(!st && !darfEdit){ el.innerHTML = messung + foto; return; }
+  // Materialliste und Abschluss direkt aus der Matrix (material.js)
+  const mat = typeof matInfoKnoepfe === 'function' ? matInfoKnoepfe(p) : '';
+  if(!st && !darfEdit){ el.innerHTML = messung + foto + mat; return; }
   const offen = el.dataset.projekt === p.id && el.querySelector('.pi-details')?.open;
   el.dataset.projekt = p.id;
   const inhalt = st ? `<div class="pi-text">
@@ -7480,7 +7482,7 @@ function projektInfoZeigen(){
     </div>`
     : `<div class="pi-text"><span>Für dieses Projekt sind noch keine Adresse und kein Kontakt hinterlegt.</span></div>
     <div class="pi-knoepfe"><button type="button" class="btn btn-ghost" onclick="projektdatenDialog('${p.id}')">${ICON.pencil} Projektdaten eintragen</button></div>`;
-  el.innerHTML = messung + foto + `<details class="pi-details"${offen ? ' open' : ''}>
+  el.innerHTML = messung + foto + mat + `<details class="pi-details"${offen ? ' open' : ''}>
     <summary class="btn btn-ghost">Projektdaten ${ICON.chevR}</summary>
     <div class="pi-inhalt">${inhalt}</div>
   </details>`;

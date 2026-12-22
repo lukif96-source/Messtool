@@ -1,0 +1,51 @@
+﻿SOLPRO Messtool - Update "Materialliste und Abschluss"
+Stand 22.12.2026. Aufgebaut auf dem Messtool-Stand vom 16.12.2026
+(letzte Änderung auf GitHub: "Jeden Wechselrichter auf einer A4-Seite darstellen").
+
+WICHTIG: Wenn seit dem 16.12. jemand am Messtool auf GitHub etwas geändert hat,
+zuerst Bescheid geben. Sonst überschreiben index.html, sw.js und js/app.js diese Änderung.
+
+
+WAS IST NEU
+- Baustellenansicht: zwei neue Schritte "Materialliste" und "Abschluss-Checkliste"
+  (ersetzen den Papierzettel).
+- Alle 73 Positionen vom Zettel, in 10 Gruppen. Jede Gruppe kann auf
+  "Nicht benötigt" gestellt werden (z. B. Flachdach-UK beim Ziegeldach).
+- "Weitere Positionen" für alles, was nicht auf der Liste steht.
+- Abschluss: Checkliste von der Rückseite und "Wie geplant ausgeführt?"
+  mit Text zur Abweichung.
+- Gespeichert wird im Projekt in Supabase. Keine neue Tabelle, kein SQL.
+- Zwei Monteure können gleichzeitig eintragen. Ohne Netz bleibt alles am Handy
+  und geht raus, sobald wieder Netz da ist.
+- Büro (Admin, Planer): "Als Excel herunterladen" je Baustelle,
+  "Materialauswertung aller Baustellen (Excel)" unter "Meine Baustellen",
+  "Link für den QR-Code kopieren".
+- Direktlink für den QR-Code:  <Adresse des Messtools>?p=<Projekt-ID>&s=material
+- Bis zur Freigabe sehen das NUR ADMINS. Für die Monteure ändert sich nichts.
+
+
+SO KOMMT ES AUF GITHUB (am PC, ca. 2 Minuten)
+1. github.com öffnen, Repository "messtool".
+2. Oben "Add file" -> "Upload files".
+3. In diesem Ordner markieren: index.html, sw.js und die Ordner css, js, tests
+   (diese Anleitung nicht). Alles ins Browserfenster ziehen.
+   Die Ordner bleiben erhalten, vorhandene Dateien werden ersetzt.
+4. Unten bei "Commit changes" als Titel:
+   Materialliste und Abschluss in der Baustellenansicht
+5. "Create a new branch for this commit and start a pull request" wählen,
+   Name z. B. materialliste -> "Propose changes" -> "Create pull request".
+6. Warten, bis die automatischen Tests grün sind (Haken).
+   Dann "Merge pull request" -> "Confirm merge". Ab jetzt ist es online.
+
+
+DANACH TESTEN
+7. Messtool öffnen. Erscheint "Neue Version der App ist da", auf "Neu laden" tippen.
+8. Als Admin eine Baustelle öffnen: Dort stehen die Schritte "Materialliste"
+   und "Abschluss-Checkliste".
+9. Für die Monteure freischalten: Menü -> "Funktionen freigeben" ->
+   "Materialliste und Abschluss (Baustellenansicht)" -> "Freigegeben".
+
+
+ZURÜCK ZUM ALTEN STAND
+Im Pull Request auf "Revert" klicken. Schon eingetragene Materiallisten
+bleiben im Projekt gespeichert.

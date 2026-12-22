@@ -101,6 +101,7 @@ const RECHTE = [
   { k: 'wr_loeschen',       g: 'Matrix',            l: 'Wechselrichter löschen',                            std: ['admin'] },
   { k: 'fotos',             g: 'Matrix',            l: 'Fotos aufnehmen und löschen',                       std: ['admin', 'planner', 'site', 'elektriker'] },
   { k: 'pflichtfotos',      g: 'Matrix',            l: 'Pflichtfotos (Checkliste) sehen und abarbeiten',    std: ['admin'] },
+  { k: 'material',          g: 'Baustelle',         l: 'Materialliste und Abschluss-Checkliste ausfüllen',  std: ['admin', 'planner', 'site', 'elektriker'] },
   { k: 'matrix_reset',      g: 'Matrix',            l: 'Matrix zurücksetzen',                               std: ['admin', 'planner'] },
   { k: 'unterschreiben',    g: 'Protokoll',         l: 'DC-Protokoll unterschreiben',                       std: ['admin', 'planner', 'site'] },
   { k: 'sperren',           g: 'Protokoll',         l: 'Protokoll sperren und entsperren',                  std: ['admin'] },
@@ -128,6 +129,7 @@ let currentUserRechte = {};
 // sie, fuer alle anderen gibt es sie nicht – egal welche Rechte sie haben.
 const FUNKTIONEN = [
   { k: 'katalog',     l: 'Komponenten (Katalog und Firmendaten)', std: 'admin' },
+  { k: 'material',    l: 'Materialliste und Abschluss (Baustellenansicht)', std: 'admin' },
 ];
 const FUNKTIONEN_CACHE = 'pv_funktionen_v1';
 let funktionStatus = (() => { try { return JSON.parse(localStorage.getItem(FUNKTIONEN_CACHE)) || {}; } catch(_){ return {}; } })();
@@ -744,7 +746,7 @@ function istGeschuetzt(p){ return !!(p && (p.geschuetzt || p.locked || p.signatu
 // Diese Schluessel gehoeren nicht zum Anlagenplan, sondern sind Metadaten
 // im selben config-Feld. Sie stehen an EINER Stelle, damit beim Speichern
 // nie wieder einer vergessen wird.
-const CONFIG_META_KEYS = ['_lock', '_group', '_signature', '_abnahme', '_freigabe', '_geschuetzt', '_beschreibung', '_anlagenbuch', '_modul', '_archiviert', '_papierkorb', '_messung', '_stamm', '_fotos_entfaellt'];
+const CONFIG_META_KEYS = ['_lock', '_group', '_signature', '_abnahme', '_freigabe', '_geschuetzt', '_beschreibung', '_anlagenbuch', '_modul', '_archiviert', '_papierkorb', '_messung', '_stamm', '_fotos_entfaellt', '_material', '_abschluss'];
 
 function buildProjectConfig(proj, fallbackEmail){
   const cfg = {};
@@ -762,6 +764,9 @@ function buildProjectConfig(proj, fallbackEmail){
   if(proj.messung) cfg._messung = proj.messung;
   if(proj.stamm) cfg._stamm = proj.stamm;
   if(proj.fotosEntfaellt && proj.fotosEntfaellt.length) cfg._fotos_entfaellt = proj.fotosEntfaellt;
+  // Materialliste und Abschluss der Baustelle (material.js)
+  if(proj.material) cfg._material = proj.material;
+  if(proj.abschluss) cfg._abschluss = proj.abschluss;
   // Unterschriften werden NIE weggeschrieben, auch nicht im entsperrten
   // Zustand. Das war die Stelle, an der beim Entsperren alles verschwand.
   if(proj.signature) cfg._signature = proj.signature;
@@ -4078,6 +4083,7 @@ async function updateProjectConfigInCloud(id) {
   const proj = PROJECTS[id];
   if (!proj) return;
   
+  if(typeof matVorSpeichern === 'function') await matVorSpeichern(id, proj);
   const configToSave = buildProjectConfig(proj, currentUser.email);
 
   try {
@@ -4475,6 +4481,8 @@ async function fetchProjectsFromCloud(){
           messung: cloudConfig._messung || null,
           stamm: cloudConfig._stamm || null,
           fotosEntfaellt: cloudConfig._fotos_entfaellt || [],
+          material: cloudConfig._material || null,
+          abschluss: cloudConfig._abschluss || null,
           model_wp: cloudProj.modul_wp || 465, 
           plan: planOnly, 
           locked: !!lockMeta.locked,
@@ -4517,6 +4525,8 @@ async function saveProjectToCloudNow(projectId, skipRender){
   try {
     const stateData = projectId === CURRENT_PROJECT_ID ? APP_STATE : (proj.measurements || generateState(proj.plan));
 
+    // Material/Abschluss traegt das Handy gezielt ein – den neuesten Stand behalten
+    if(typeof matVorSpeichern === 'function') await matVorSpeichern(projectId, proj);
     const configToSave = buildProjectConfig(proj, currentUser ? currentUser.email : null);
     const updatedAt = new Date().toISOString();
     proj.updated_at = updatedAt;
@@ -4575,6 +4585,7 @@ async function pushCloudDataManually(){
   toast('Lade hoch...');
   try {
     const stateData = APP_STATE;
+    if(typeof matVorSpeichern === 'function') await matVorSpeichern(CURRENT_PROJECT_ID, proj);
     const configToSave = buildProjectConfig(proj, currentUser.email);
     const { error } = await supabaseClient.from('pv_projects').upsert({ 
       id: CURRENT_PROJECT_ID, name: proj.name, pruefer: currentUser.email, 
@@ -4747,6 +4758,8 @@ async function onAuthenticated(user){
     updateRoleHint();
     if(currentUserRole === 'site') toggleHideInactive(true);
     ansichtAnwenden(true);
+    // Materialliste: offene Eingaben senden, Direktlink (QR-Code) oeffnen
+    if(typeof matNachAnmeldung === 'function') await matNachAnmeldung();
   } finally {
     document.body.classList.remove('app-laedt');
   }
@@ -7887,6 +7900,7 @@ async function bsProjektSchliessen(){
   renderProjectUI();
 }
 async function baustelleListe(){
+  if(typeof matZuruecksetzen === 'function') matZuruecksetzen();
   await bsProjektSchliessen();
   CURRENT_BEREICH = null;
   const gate = g('bereich-gate');
@@ -7898,12 +7912,14 @@ async function baustelleListe(){
 }
 async function bsProjektOeffnen(id){
   if(!PROJECTS[id]) return;
+  if(typeof matZuruecksetzen === 'function') matZuruecksetzen();
   if(id !== CURRENT_PROJECT_ID) await selectProject(id);
   bsProjektId = id;
   switchMainTab('baustelle');
   window.scrollTo(0, 0);
 }
 function bsZurueck(){
+  if(typeof matZuruecksetzen === 'function') matZuruecksetzen();
   bsProjektId = CURRENT_PROJECT_ID || null;
   switchMainTab('baustelle');
   window.scrollTo(0, 0);
@@ -7920,7 +7936,7 @@ function bsAktualisieren(){
   clearTimeout(bsNeuTimer);
   bsNeuTimer = setTimeout(() => {
     const a = document.activeElement;
-    if(a && a.tagName === 'INPUT' && a.closest && a.closest('#baustelle-view')) return;
+    if(a && (a.tagName === 'INPUT' || a.tagName === 'TEXTAREA') && a.closest && a.closest('#baustelle-view')) return;
     baustelleZeichnen();
   }, 60);
 }
@@ -7938,6 +7954,8 @@ function bsSchritte(p){
     info: pf.fertig === pf.gesamt ? 'alle vorhanden' : (zu ? `${pf.fertig} von ${pf.gesamt} – Protokoll ist abgeschlossen` : `${pf.fertig} von ${pf.gesamt} – es fehlen noch ${pf.gesamt - pf.fertig}`),
     // Aufgabe der Bauleitung; wer sonst Fotos darf (z. B. Elektriker), kann ergaenzen
     meins: darf('fotos') && darf('messwerte'), kann: darf('fotos'), zu: zu && pf.fertig < pf.gesamt, wer: 'die Bauleitung', knopf: 'Fotos aufnehmen' });
+  // Materialliste und Abschluss (material.js) – vor der Unterschrift
+  if(typeof matSchritte === 'function') liste.push(...matSchritte(p));
   if(darf('unterschreiben')){
     const fertig = !!(p.signature || p.abnahme || p.locked);
     liste.push({ id: 'sig', name: 'DC-Protokoll unterschreiben', status: fertig ? 'fertig' : (alleGemessen ? 'offen' : 'gesperrt'),
@@ -7968,7 +7986,7 @@ function baustelleZeichnen(){
   if(!el) return;
   const p = bsProjektId && bsProjektId === CURRENT_PROJECT_ID ? getCurrentProject() : null;
   if(bsProjektId && !p) bsProjektId = null;
-  el.innerHTML = p ? bsSeiteHtml(p) : bsListeHtml();
+  el.innerHTML = p ? ((typeof matSeiteHtml === 'function' && matSeiteHtml(p)) || bsSeiteHtml(p)) : bsListeHtml();
   bsLeisteZeigen();
 }
 
@@ -8003,6 +8021,7 @@ function bsListeHtml(){
     ${leer}
     ${offen.length ? `<div class="bs-liste">${offen.map(x => bsKarteHtml(x.p)).join('')}</div>` : (alle.length ? '<div class="bs-status fertig">Alles erledigt – für dich ist gerade nichts offen.</div>' : '')}
     ${fertig.length ? `<details class="bs-erledigt"${bsSuche ? ' open' : ''}><summary>Erledigt (${fertig.length})</summary><div class="bs-liste">${fertig.map(x => bsKarteHtml(x.p)).join('')}</div></details>` : ''}
+    ${typeof matListeExtra === 'function' ? matListeExtra() : ''}
   </div>`;
 }
 function bsFiltern(q){
@@ -8059,6 +8078,8 @@ async function bsAktion(id){
     else switchMainTab('matrix');
   } else if(id === 'fotos'){
     pflichtfotosOeffnen();
+  } else if(id === 'material' || id === 'abschluss'){
+    if(typeof matOeffnen === 'function') matOeffnen(id);
   } else if(id === 'sig'){
     if(p.signature || p.abnahme || p.locked) return pruefprotokollDialog();
     const pf = pflichtStand(p);
